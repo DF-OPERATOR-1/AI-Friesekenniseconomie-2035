@@ -1690,7 +1690,9 @@ test('een ontbrekende opleidingsbijdrage blokkeert de zichtbare instroom niet vo
   );
   assert.doesNotMatch(html, /nog instroomgegevens/);
   const { MissingInflowNotice } = await import(new URL('ScenarioResults.mjs', cache));
-  const notice = renderToStaticMarkup(React.createElement(MissingInflowNotice, { count: input.missingCount }));
+  const notice = renderToStaticMarkup(
+    React.createElement(MissingInflowNotice, { count: input.missingCount }),
+  );
   assert.match(notice, /Bij 1 opleiding ontbreken/);
   assert.doesNotMatch(html, /Nog niet berekend/);
   assert.equal(

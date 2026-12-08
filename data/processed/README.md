@@ -4,6 +4,7 @@ Deze map bevat zowel website-invoer als onderzoeksresultaten. Alleen bestanden d
 
 | Bestanden/map                                                   | Functie                                                                  | Bewaren?                                                                                          |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `werkenden_fryslan/` | Aangeleverde, vrijgegeven sectoraggregaten: aantallen werkenden, contracturen en uitstroom | Ja, ongewijzigde CSV-invoer voor lokale en GitHub-builds |
 | `ai_exposure/`, `ai_complementarity/`                           | Berekende AI-scores                                                      | Ja, website-invoer                                                                                |
 | `arbeidsmarkt/`                                                 | Oorspronkelijke SBI-voorstellen en CBS-onderzoeksrelaties                | Bewaren voor onderzoek en herleidbaarheid; zie [werkwijze](../../research/arbeidsmarkt/README.md) |
 | `occupation_sbi_semantic/`                                      | Inhoudelijke branchevoorstellen, rangschikkingen en uitsluitingscontrole | Ja, actuele website-invoer en herleidbaarheid                                                     |

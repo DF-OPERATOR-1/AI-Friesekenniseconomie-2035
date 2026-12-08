@@ -228,12 +228,13 @@ def build(refresh_sources=False):
         (ROOT/'data/published/publication_manifest.json').read_text())['files']
     # De drie door de gebruiker vrijgegeven geaggregeerde bronbestanden.
     import shutil
-    for filename in ('leeftijdsopbouw_per_sbi_aantal.csv', 'leeftijdsopbouw_per_sbi_uren.csv', 'uitstroom_tot_2035_frl.csv'):
+    from .microcbs_employment import FILES, SOURCE_DIR
+    for filename in FILES:
         review = manifest.get(filename, {})
         if review.get('approved') is True and review.get('evidence'):
             destination = ROOT / 'website/public/data/research' / filename
             destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / filename, destination)
+            shutil.copyfile(ROOT / SOURCE_DIR / filename, destination)
             if review.get('format_evidence'):
                 from .download_formats import export_formats
                 export_formats(destination, sep=',')

@@ -43,3 +43,9 @@ het nieuwe versie- en taalpad; de bestaande verwerkte cache blijft bruikbaar.
 ### Studiekeuzedatabase 26.6
 
 `raw/studiekeuzedatabase/ho_alle_isco.csv` is de lokale bron voor hbo/wo–ISCO-koppelingen. De import `research.pipeline.imports.ho_isco` maakt een gecomprimeerde weergavesnapshot voor de websitebuild. Geen CSV-publicatie van deze koppelingen of van mbo–CompetentNL-beroepskoppelingen. Bron: Landelijk Centrum Studiekeuze, Studiekeuzedatabase 26.6.
+
+## Werkenden in Fryslân
+
+De drie aangeleverde, voor publicatie vrijgegeven CSV-sectoraggregaten staan in
+[`processed/werkenden_fryslan/`](processed/werkenden_fryslan/README.md). De import
+en GitHub Actions lezen dezelfde bestanden uit deze map.

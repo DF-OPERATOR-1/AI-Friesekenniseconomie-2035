@@ -1,7 +1,7 @@
 """Broncijfers, afscherming en het ramingsjaar mogen niet veranderen."""
 from pathlib import Path
 import pytest
-from research.pipeline.imports.microcbs_employment import build, cell
+from research.pipeline.imports.microcbs_employment import build, cell, SOURCE_DIR
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -83,7 +83,7 @@ def test_every_2025_population_and_forecast_cell_matches_original_csv():
     stocks = {tuple(row['original_codes']): row for row in data['records'] if row.get('year') == 2025}
     forecasts = {tuple(row['original_codes']): row for row in data['records'] if row.get('outflow')}
     def read(name):
-        with (ROOT / name).open(encoding='utf-8-sig', newline='') as stream:
+        with (ROOT / SOURCE_DIR / name).open(encoding='utf-8-sig', newline='') as stream:
             return list(csv.DictReader(stream))
     def identity(row):
         return tuple(sorted(set(part.strip() for part in row['sbi_oorspronkelijk'].split(','))))

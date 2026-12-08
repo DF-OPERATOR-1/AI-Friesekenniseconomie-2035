@@ -74,9 +74,10 @@ test('student assumptions are placed inside the existing education inflow block'
     'utf8',
   );
   const start = source.indexOf('<h3>Instroom vanuit studie</h3>');
-  const end = source.indexOf('<h3>Werkenden en uitstroom</h3>');
+  const end = source.indexOf('Uitstroom vanuit het aantal werkenden');
+  assert.ok(start >= 0 && end > start);
   const block = source.slice(start, end);
-  assert.ok(block.includes('Historische jaarlijkse groei afgestudeerden'));
+  assert.equal((block.match(/Jaarlijkse groei of afname \(%\)/g) ?? []).length, 2);
   assert.ok(!source.includes('Volg trend per opleiding'));
   assert.ok(source.includes('Herstel historische groei'));
   assert.ok(block.includes('label="Aandeel dat naar Fryslân komt"'));

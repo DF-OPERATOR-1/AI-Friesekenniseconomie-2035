@@ -8,6 +8,7 @@ from pathlib import Path
 from .sbi_content import load_sbi_records, SECTIONS
 from .sbi_paths import SBI_SOURCE
 
+SOURCE_DIR = Path('data/processed/werkenden_fryslan')
 FILES = ('leeftijdsopbouw_per_sbi_aantal.csv', 'leeftijdsopbouw_per_sbi_uren.csv', 'uitstroom_tot_2035_frl.csv')
 AGES = ('<20', '20-40', '40-65', '65+')
 
@@ -34,8 +35,8 @@ def build(root):
         catalog[row['sbi_code'].ljust(5, '0')].append(row['sbi_code'])
     sources, tables = [], []
     for name in FILES:
-        path = root / name
-        sources.append({'file': name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
+        path = root / SOURCE_DIR / name
+        sources.append({'file': (SOURCE_DIR / name).as_posix(), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
         with path.open(encoding='utf-8-sig', newline='') as stream:
             tables.append(list(csv.DictReader(stream)))
 
