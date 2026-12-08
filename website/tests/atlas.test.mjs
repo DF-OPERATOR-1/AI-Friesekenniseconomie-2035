@@ -601,8 +601,12 @@ test('ontbrekende opleidingskoppeling is geen uitspraak over opleidingsmogelijkh
   assert.match(html, /mbo-opleidingen kunnen aansluiten/);
 });
 
-const { OccupationCourseContent, mboCoursesForOccupation, paginateOccupationCourses } =
-  await import(new URL('OccupationCourses.mjs', cache));
+const {
+  OccupationCourseContent,
+  mboCoursesForOccupation,
+  paginateOccupationCourses,
+  filterOccupationCourses,
+} = await import(new URL('OccupationCourses.mjs', cache));
 const mboRelation = (changes = {}) => ({
   code: '25132',
   course_name: '(Junior) accountmanager',
@@ -767,6 +771,87 @@ test('aantallen blijven per niveau gescheiden en onderscheiden nul, laden en bro
   assert.match(failure, /class="occupation-course-count"[^>]*>Niet beschikbaar</);
   assert.equal((failure.match(/>0 opleidingen</g) ?? []).length, 2);
 });
+test('gelijke mbo-opleidingen bundelen CREBO-edities en behouden verschillende niveaus', () => {
+  const input = [
+    mboRelation({
+      code: '25017',
+      course_name: 'Meubelmaker',
+      course_levels: ['3'],
+      years: ['2021', '2025'],
+    }),
+    mboRelation({
+      code: '25926',
+      course_name: '  Meubelmaker ',
+      course_levels: ['3'],
+      years: ['2024', '2025'],
+    }),
+    mboRelation({
+      code: '25999',
+      course_name: 'Meubelmaker',
+      course_levels: ['4'],
+      years: ['2025'],
+    }),
+    mboRelation({
+      code: '25018',
+      course_name: 'Andere opleiding',
+      course_levels: ['3'],
+    }),
+    mboRelation({
+      code: '25927',
+      course_name: 'Meubelmaker',
+      course_levels: ['3'],
+      isco: '9999',
+    }),
+  ];
+  const before = JSON.stringify(input);
+  const groups = mboCoursesForOccupation(input, '2422');
+  assert.equal(groups.length, 3);
+  const bundled = groups.find((group) => group.code === '25926');
+  assert.deepEqual(bundled.codes, ['25017', '25926']);
+  assert.equal(bundled.year, '2025');
+  assert.equal(bundled.relations.length, 2);
+  const html = render(OccupationCourseContent, {
+    isco: '2422',
+    courses: [],
+    relations: input,
+  });
+  assert.match(html, /CREBO 25017, 25926/);
+  assert.match(html, /href="#opleiding\/mbo\/25926\/2025"/);
+  assert.doesNotMatch(html, /href="#opleiding\/mbo\/25017/);
+  assert.equal(JSON.stringify(input), before);
+});
+
+test('landelijke mbo-suggesties tonen buitenregionale opleidingen zonder lokale detailroute', () => {
+  const local = mboRelation({ course_levels: ['4'], offered_in_friesland: true });
+  const outside = mboRelation({
+    code: '29999',
+    course_name: 'Landelijke mbo-opleiding',
+    course_levels: ['3'],
+    offered_in_friesland: false,
+  });
+  const sameOutside = mboRelation({
+    code: '29998',
+    course_levels: ['4'],
+    offered_in_friesland: false,
+  });
+  const groups = mboCoursesForOccupation([outside, local, sameOutside], '2422');
+  assert.equal(groups.length, 2);
+  assert.equal(groups.find((g) => g.code === '29999').year, undefined);
+  const bundled = groups.find((g) => g.code === local.code);
+  assert.deepEqual(bundled.codes, ['25132', '29998']);
+  const filtered = filterOccupationCourses(groups, '', true);
+  assert.equal(filtered.length, 1);
+  assert.equal(filtered[0].code, local.code);
+  const html = render(OccupationCourseContent, {
+    isco: '2422',
+    courses: [],
+    relations: [outside, local, sameOutside],
+  });
+  assert.match(html, /Landelijke mbo-opleiding/);
+  assert.match(html, /href="#opleiding\/mbo\/25132\/2025"/);
+  assert.doesNotMatch(html, /href="#opleiding\/mbo\/29999/);
+});
+
 test('alle bestaande mbo- en hbo/wo-koppelingen verwijzen na bundeling naar bestaande opleidingsdetails', async () => {
   const { courses } = JSON.parse(
     await fs.readFile(
@@ -774,7 +859,7 @@ test('alle bestaande mbo- en hbo/wo-koppelingen verwijzen na bundeling naar best
       'utf8',
     ),
   );
-  const { relations } = JSON.parse(
+  const { relations, national_relations } = JSON.parse(
     await fs.readFile(
       new URL('../public/data/atlas/mbo_beroep_matches.json', import.meta.url),
       'utf8',
@@ -783,7 +868,7 @@ test('alle bestaande mbo- en hbo/wo-koppelingen verwijzen na bundeling naar best
   for (const isco of new Set(relations.map((r) => r.isco))) {
     const links = mboCoursesForOccupation(relations, isco);
     assert.equal(
-      links.length,
+      new Set(links.flatMap((link) => link.codes)).size,
       new Set(relations.filter((r) => r.isco === isco).map((r) => r.code)).size,
     );
     for (const link of links)
@@ -793,6 +878,22 @@ test('alle bestaande mbo- en hbo/wo-koppelingen verwijzen na bundeling naar best
             c.education_type === 'mbo' && c.code === link.code && c.years[link.year],
         ),
       );
+  }
+  assert.ok(national_relations.length > relations.length);
+  for (const isco of new Set(national_relations.map((r) => r.isco))) {
+    const links = mboCoursesForOccupation(national_relations, isco);
+    for (const link of links) {
+      if (link.year) {
+        assert.ok(
+          courses.some(
+            (c) =>
+              c.education_type === 'mbo' && c.code === link.code && c.years[link.year],
+          ),
+        );
+      } else {
+        assert.ok(link.relations.every((r) => r.offered_in_friesland === false));
+      }
+    }
   }
   const codes = new Set(
     courses.flatMap((c) => (c.occupations ?? []).map((o) => o.code)),
@@ -947,9 +1048,6 @@ test('dezelfde opleidingsnaam verschijnt één keer en een directe koppeling gaa
   assert.equal(JSON.stringify(courses), before);
 });
 
-const { filterOccupationCourses } = await import(
-  new URL('OccupationCourses.mjs', cache)
-);
 test('zoeken filtert de volledige lijst op naam en combineert met beschikbaarheid in Fryslân', () => {
   const courses = [
     { name: 'Toegepaste Wiskunde', year: '2025' },

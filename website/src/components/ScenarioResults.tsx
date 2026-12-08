@@ -1,15 +1,28 @@
 import { RangeInfo } from './EducationInfo';
 import { SCENARIOS, formatInterval } from './scenario2035';
-import type { MarketResult, scenarioAI, selectScenarios } from './scenario2035';
-import { scenarioBalanceDisplay, scenarioResultCopy } from './scenarioPresentation';
+import type {
+  Interval,
+  MarketResult,
+  scenarioAI,
+  selectScenarios,
+} from './scenario2035';
+import {
+  isSmallAnnualInflow,
+  scenarioBalanceDisplay,
+  scenarioResultCopy,
+} from './scenarioPresentation';
 export function ScenarioResults({
   market,
+  inflow,
+  outflow,
   ai,
   scenarios,
   reason,
   ownOutflow = false,
 }: {
   market: MarketResult | null;
+  inflow: Interval | null;
+  outflow: Interval | null;
   ai: ReturnType<typeof scenarioAI> | null;
   scenarios: ReturnType<typeof selectScenarios> | null;
   reason: string;
@@ -43,26 +56,30 @@ export function ScenarioResults({
         <>
           <dl className="scenario-balance-summary">
             <div className="education-summary-card">
-              <dt>Werkenden beschikbaar in 2035</dt>
+              <dt>Verwachte instroom in 2035</dt>
               <dd>
-                {formatInterval(market.supply)}
-                <RangeInfo range={market.supply} />
+                {isSmallAnnualInflow(inflow) ? 'minder dan 1' : formatInterval(inflow)}
+                <span className="scenario-kpi-range">
+                  <RangeInfo range={inflow} />
+                </span>
               </dd>
             </div>
             <div className="education-summary-card">
-              <dt>Werkgelegenheid in 2035</dt>
+              <dt>Verwachte uitstroom in 2035</dt>
               <dd>
-                {formatInterval(
-                  market.demandRange ?? { lower: market.demand, upper: market.demand },
-                )}
-                <RangeInfo range={market.demandRange ?? null} />
+                {formatInterval(outflow)}
+                <span className="scenario-kpi-range">
+                  <RangeInfo range={outflow} />
+                </span>
               </dd>
             </div>
             <div className="education-summary-card">
               <dt>{balance.label}</dt>
               <dd>
                 {formatInterval(balance.value)}
-                <RangeInfo range={balance.value} />
+                <span className="scenario-kpi-range">
+                  <RangeInfo range={balance.value} />
+                </span>
               </dd>
             </div>
           </dl>

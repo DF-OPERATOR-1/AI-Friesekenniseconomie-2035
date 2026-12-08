@@ -313,6 +313,7 @@ export function ScenarioSectorTotals({
                         : '—'}
                   </p>
                   <RangeInfo range={occupationTotals?.outflow ?? null} />
+                  <p className="education-summary-scope">Tot 2035</p>
                 </article>
               </div>
               {professionShare !== null && (

@@ -776,8 +776,26 @@ test('shortage and surplus amounts have positive correctly ordered bounds, with 
   const uncertain = presentation.scenarioBalanceDisplay(
     market(1000, { lower: 50, upper: 200 }),
   );
-  assert.equal(uncertain.label, 'Verschil bij onzekere balans');
+  assert.equal(uncertain.label, 'Balans onzeker');
   assert.deepEqual(uncertain.value, { lower: -60, upper: 90 });
+  const positive = presentation.scenarioBalanceDisplay({
+    ...market(1000, { lower: 120, upper: 200 }),
+    balance: 'uncertain',
+    gap: { lower: 10, upper: 90 },
+  });
+  assert.deepEqual(positive, {
+    label: 'Mogelijk overschot',
+    value: { lower: 10, upper: 90 },
+  });
+  const negative = presentation.scenarioBalanceDisplay({
+    ...market(1000, { lower: 20, upper: 100 }),
+    balance: 'uncertain',
+    gap: { lower: -90, upper: -10 },
+  });
+  assert.deepEqual(negative, {
+    label: 'Mogelijk tekort',
+    value: { lower: 10, upper: 90 },
+  });
 });
 
 test('shortage explanation respects actual AI profile instead of assuming AI support for every occupation', () => {
@@ -1419,7 +1437,15 @@ test('scenarioresultaten tonen hoofdscenario, aanvullende scenario’s en ontbre
     { ...extra, juniorAutomation: true },
   );
   const html = renderToStaticMarkup(
-    React.createElement(ScenarioResults, { market, ai: high, scenarios, reason: '' }),
+    React.createElement(ScenarioResults, {
+      market,
+      inflow: { lower: 100, upper: 100 },
+      outflow: { lower: 100, upper: 100 },
+      stock: { lower: 1000, upper: 1000 },
+      ai: high,
+      scenarios,
+      reason: '',
+    }),
   );
   assert.match(
     html,
@@ -1435,7 +1461,9 @@ test('scenarioresultaten tonen hoofdscenario, aanvullende scenario’s en ontbre
   assert.ok(html.indexOf('scenario-result-notes') > html.indexOf('Wat kun je doen?'));
 
   assert.match(html, /Alle vijf scenario’s en voorwaarden/);
-  assert.match(html, /Werkenden beschikbaar in 2035/);
+  assert.match(html, /<dt>Verwachte instroom in 2035<\/dt>/);
+  assert.match(html, /<dt>Verwachte uitstroom in 2035<\/dt>/);
+  assert.doesNotMatch(html, /Hoe volgt de balans uit instroom en uitstroom/);
   const empty = renderToStaticMarkup(
     React.createElement(ScenarioResults, {
       market: null,
@@ -1611,6 +1639,9 @@ test('eigen uitstroom bij ontbrekende brondekking herstelt alle vijf scenario’
   const html = renderToStaticMarkup(
     React.createElement(ScenarioResults, {
       market,
+      inflow: { lower: 50, upper: 50 },
+      outflow: allocated.outflow,
+      stock: allocated.stock,
       ai: high,
       scenarios,
       reason: '',
@@ -1683,6 +1714,9 @@ test('een ontbrekende opleidingsbijdrage blokkeert de zichtbare instroom niet vo
   const html = renderToStaticMarkup(
     React.createElement(ScenarioResults, {
       market,
+      inflow: input.cumulative,
+      outflow: { lower: 150, upper: 159 },
+      stock: { lower: 500, upper: 509 },
       ai: high,
       scenarios,
       reason: '',

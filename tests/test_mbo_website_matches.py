@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from research.pipeline.imports.mbo_website_matches import build_mbo_matches
+from research.pipeline.imports.mbo_website_matches import build_mbo_matches, national_mbo_display
 
 
 class MboWebsiteTests(unittest.TestCase):
@@ -52,3 +52,9 @@ class MboWebsiteTests(unittest.TestCase):
             self.assertEqual(data['pending']['3'],'Kandidaten uitbreiden')
             self.assertEqual(by_code['1']['years'],['2025'])
             self.assertEqual(len(data['metadata']['sources']),3)
+            national = national_mbo_display(root,
+                {'courses': [courses['courses'][0]]}, courses['courses'])
+            flags = {r['code']: r['offered_in_friesland'] for r in national['relations']}
+            self.assertEqual(flags, {'1': True, '2': False, '4': False})
+            self.assertEqual(next(r for r in national['relations'] if r['code'] == '2')['occupation_uri'], 'cnl:y')
+            self.assertNotIn('3', flags)

@@ -851,14 +851,14 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
               <div className="scenario-aligned-columns">
                 <div className="scenario-aligned-column">
                   <article className="education-summary-card">
-                    <h3>Geschatte instroom</h3>
+                    <h3>Verwachte instroom in 2035</h3>
                     <p className="education-summary-value">
                       {isSmallAnnualInflow(cumulative)
                         ? 'minder dan 1'
                         : formatInterval(cumulative)}
                     </p>
                     <RangeInfo range={cumulative} />
-                    <p className="education-summary-scope">2035</p>
+                    <p className="education-summary-scope">2025–2035</p>
                   </article>
                   <div className="scenario-cumulative-trend">
                     {points ? (
@@ -1090,7 +1090,7 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
                           <th scope="col">Groei in Fryslân (%)</th>
                           <th scope="col">Buiten Fryslân</th>
                           <th scope="col">Groei buiten Fryslân (%)</th>
-                          <th scope="col">Instroom 2035</th>
+                          <th scope="col">Verwachte instroom in 2035</th>
                           <th scope="col">Naar dit beroep (%)</th>
                           <th scope="col">Meetellen</th>
                         </tr>
@@ -1386,6 +1386,8 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
           </section>
           <ScenarioResults
             market={market}
+            inflow={cumulative}
+            outflow={outflow}
             ai={ai}
             scenarios={scenarios}
             reason={

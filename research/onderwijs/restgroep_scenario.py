@@ -60,14 +60,18 @@ def load(root=ROOT, refresh=False, population='studenten'):
             by_course, totals = defaultdict(
                 lambda: defaultdict(list)), defaultdict(list)
             names = defaultdict(set)
+            course_levels = defaultdict(set)
             for row in rest:
                 code, year = row[code_col], row[-2]
                 by_course[code][year].append(row)
                 totals[year].append(row)
                 names[code].add(row[name_col])
+                if level == 'mbo':
+                    course_levels[code].add(row[target.index('Niveau')])
             result['levels'][level] = dict(
                 years={year: summarize(part) for year, part in sorted(totals.items())},
                 courses=[dict(code=code, name=' / '.join(sorted(names[code])),
+                              **(dict(levels=sorted(course_levels[code])) if level == 'mbo' else {}),
                               years={year: summarize(part) for year, part in sorted(years.items())})
                          for code, years in sorted(by_course.items())])
             result['sources'][level] = dict(source=source.relative_to(root).as_posix(), source_sha256=sha(source),

@@ -66,19 +66,27 @@ function EducationIcon() {
 export function mboCoursesForOccupation(relations: MboRelation[], isco: string) {
   const groups = new Map<
     string,
-    { code: string; name: string; year: string; relations: MboRelation[] }
+    {
+      code: string;
+      codes: string[];
+      name: string;
+      year?: string;
+      relations: MboRelation[];
+    }
   >();
   for (const relation of relations) {
     if (relation.isco !== isco) continue;
-    const year = [...relation.years].sort().at(-1);
-    if (!year) continue;
+    const sourceYear = [...relation.years].sort().at(-1);
+    if (!sourceYear) continue;
+    const year = relation.offered_in_friesland === false ? undefined : sourceYear;
     const group = groups.get(relation.code) ?? {
       code: relation.code,
+      codes: [relation.code],
       name: relation.course_name,
       year,
       relations: [],
     };
-    if (year > group.year) {
+    if (year && (!group.year || year > group.year)) {
       group.year = year;
       group.name = relation.course_name;
     }
@@ -90,7 +98,37 @@ export function mboCoursesForOccupation(relations: MboRelation[], isco: string) 
       group.relations.push(relation);
     groups.set(relation.code, group);
   }
-  return [...groups.values()].sort(
+  // Different CREBO editions can describe the same programme. Bundle display
+  // rows only; retain every source relation and a real, recent detail route.
+  const unique = new Map<
+    string,
+    typeof groups extends Map<string, infer T> ? T : never
+  >();
+  const preferred = [...groups.values()].sort(
+    (a, b) =>
+      (b.year ?? '').localeCompare(a.year ?? '') ||
+      [...b.relations.flatMap((r) => r.years)]
+        .sort()[0]
+        .localeCompare([...a.relations.flatMap((r) => r.years)].sort()[0]) ||
+      b.code.localeCompare(a.code),
+  );
+  for (const group of preferred) {
+    const name = group.name
+      .normalize('NFKC')
+      .trim()
+      .replace(/\s+/g, ' ')
+      .toLocaleLowerCase('nl');
+    const levels = [...new Set(group.relations.flatMap((r) => r.course_levels ?? []))]
+      .sort()
+      .join(',');
+    const key = `${levels}:${name}`;
+    const existing = unique.get(key);
+    if (existing) {
+      existing.codes = [...new Set([...existing.codes, ...group.codes])].sort();
+      existing.relations.push(...group.relations);
+    } else unique.set(key, group);
+  }
+  return [...unique.values()].sort(
     (a, b) => a.name.localeCompare(b.name, 'nl') || a.code.localeCompare(b.code),
   );
 }
@@ -169,7 +207,9 @@ export function OccupationCourseContent({
         <p>
           Ontdek welke opleidingen aansluiten bij deze beroepsgroep. Een opleiding kan
           toegang bieden tot verschillende beroepen en leidt niet automatisch tot een
-          specifiek beroep.
+          specifiek beroep. We tonen landelijke suggesties voor mbo, hbo en wo.
+          Opleidingen uit de Friese selectie zijn herkenbaar aan de onderstreepte naam
+          en hebben een detailpagina. Met het filter toon je alleen deze selectie.
         </p>
         <div
           className="occupation-course-controls"
@@ -307,14 +347,29 @@ export function OccupationCourseContent({
                           <ul className="occupation-course-links">
                             {visibleMbo.map((course) => (
                               <li key={course.code}>
-                                <a
-                                  href={`#opleiding/mbo/${course.code}/${course.year}`}
-                                >
-                                  <EducationIcon />
-                                  <span className="occupation-course-local">
-                                    {course.name}
+                                {course.year ? (
+                                  <a
+                                    href={`#opleiding/mbo/${course.code}/${course.year}`}
+                                  >
+                                    <EducationIcon />
+                                    <span className="occupation-course-local">
+                                      {course.name}
+                                      <small className="occupation-course-crebo">
+                                        CREBO {course.codes.join(', ')}
+                                      </small>
+                                    </span>
+                                  </a>
+                                ) : (
+                                  <span className="occupation-course-name">
+                                    <EducationIcon />
+                                    <span>
+                                      {course.name}
+                                      <small className="occupation-course-crebo">
+                                        CREBO {course.codes.join(', ')}
+                                      </small>
+                                    </span>
                                   </span>
-                                </a>
+                                )}
                               </li>
                             ))}
                           </ul>
@@ -413,7 +468,7 @@ export function OccupationCourses({ isco }: { isco: string }) {
       });
     loadMatches()
       .then((data) => {
-        if (active) setRelations(data.relations);
+        if (active) setRelations(data.national_relations ?? data.relations);
       })
       .catch(() => {
         if (active) setMboError(true);

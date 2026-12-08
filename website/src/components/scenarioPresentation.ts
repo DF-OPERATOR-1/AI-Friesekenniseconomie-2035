@@ -98,18 +98,21 @@ export function scenarioResultCopy(
 }
 
 export function scenarioBalanceDisplay(market: import('./scenario2035').MarketResult) {
-  if (market.balance === 'shortage')
+  if (
+    market.balance === 'shortage' ||
+    (market.balance === 'uncertain' && market.gap.upper < 0)
+  )
     return {
       label: 'Mogelijk tekort',
       value: { lower: -market.gap.upper, upper: -market.gap.lower },
     };
-  if (market.balance === 'surplus')
+  if (
+    market.balance === 'surplus' ||
+    (market.balance === 'uncertain' && market.gap.lower > 0)
+  )
     return { label: 'Mogelijk overschot', value: market.gap };
   return {
-    label:
-      market.balance === 'balanced'
-        ? 'Ongeveer in evenwicht'
-        : 'Verschil bij onzekere balans',
+    label: market.balance === 'balanced' ? 'Ongeveer in evenwicht' : 'Balans onzeker',
     value: market.gap,
   };
 }

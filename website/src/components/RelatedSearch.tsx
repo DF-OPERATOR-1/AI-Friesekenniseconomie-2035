@@ -60,7 +60,14 @@ export function RelatedSearch({
         <ul>
           {suggestions.slice(0, 6).map((suggestion) => (
             <li key={suggestion.href}>
-              <a href={suggestion.href}>
+              <a
+                href={suggestion.href}
+                onMouseDown={(event) => {
+                  // Safari does not focus links on mouse-down. Keep the input
+                  // focused so :focus-within cannot hide the link before click.
+                  if (event.button === 0) event.preventDefault();
+                }}
+              >
                 <strong>{suggestion.title}</strong>
                 <span>{suggestion.context}</span>
               </a>

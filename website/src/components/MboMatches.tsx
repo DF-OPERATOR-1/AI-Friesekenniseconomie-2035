@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 export type MboRelation = {
   code: string;
   course_name: string;
+  course_levels?: string[];
+  offered_in_friesland?: boolean;
   years: string[];
   occupation_uri: string;
   occupation: string;
@@ -25,7 +27,11 @@ export function MboSource() {
     </p>
   );
 }
-type MatchData = { relations: MboRelation[]; pending: Record<string, string> };
+type MatchData = {
+  relations: MboRelation[];
+  national_relations?: MboRelation[];
+  pending: Record<string, string>;
+};
 let cached: Promise<MatchData> | undefined;
 export function loadMatches() {
   return (cached ??= fetch(

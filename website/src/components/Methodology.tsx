@@ -455,7 +455,6 @@ export function Methodology() {
               De bestanden met leeftijdsopbouw laten per leeftijdsgroep zien hoeveel
               mensen werken en hoeveel contracturen zij samen hebben. In de grafieken
               kun je de totale contracturen of het gemiddelde per persoon bekijken.
-              Contracturen worden weergegeven in uren.
             </p>
             <p>
               Bedrijfsactiviteiten zijn ingedeeld volgens SBI 2008. Met een SBI-code
@@ -470,6 +469,13 @@ export function Methodology() {
               werknemers in 2035 naar verwachting met pensioen gaan. Met hun
               contracturen uit SPOLISBUS schatten we hoeveel arbeidsuren daardoor
               vrijkomen. Dit is een verwachting, geen vaststaand aantal.
+            </p>
+            <p>
+              De uitstroomdata zijn gebaseerd op de cumulatieve groei van het aantal
+              personen met 2025 als basisjaar. Met deze groei is al rekening gehouden
+              bij het berekenen van de uitstroom voor 2035. De aangeleverde raming wordt
+              daarom één keer verwerkt en niet opnieuw verhoogd met de ingestelde
+              werkgelegenheidsgroei.
             </p>
             <h3 id="methodologie-sbi-detail">
               Waarom zijn sommige SBI-codes samengevoegd?
@@ -848,9 +854,12 @@ export function Methodology() {
               verkend.
             </p>
             <p>
-              De verwachte uitstroom is vooraf berekend en wordt één keer meegenomen in
-              de berekening richting 2035. Bij ontbrekende uitstroomcijfers kan een
-              eigen raming worden toegevoegd.
+              De verwachte uitstroom voor 2035 is vooraf berekend op basis van de
+              cumulatieve groei van het aantal personen vanaf basisjaar 2025. Deze groei
+              is al in de uitstroomraming verwerkt. We trekken de raming één keer af en
+              vermenigvuldigen deze niet opnieuw met tien of met de ingestelde
+              werkgelegenheidsgroei. Bij ontbrekende uitstroomcijfers kan een eigen
+              raming worden toegevoegd.
             </p>
             <h3>Samenhang tussen de gegevens</h3>
             <p>

@@ -288,9 +288,10 @@ export function SectorEmployment({
             </table>
           </div>
           <p className="source-caption">
-            De uitstroomcijfers geven de verwachte uitstroom in 2035 weer. Afzonderlijke
-            en gegroepeerde bronregels worden meegenomen. Dit zijn sectorcijfers, geen
-            beroepsaantallen.
+            De uitstroomcijfers geven de verwachte uitstroom in 2035 weer. De
+            cumulatieve groei van het aantal personen vanaf basisjaar 2025 is al in deze
+            raming verwerkt. Afzonderlijke en gegroepeerde bronregels worden meegenomen.
+            Dit zijn sectorcijfers, geen beroepsaantallen.
           </p>
         </>
       )}
@@ -302,13 +303,15 @@ export function EmploymentSourceNote() {
   return (
     <p>
       Aangeleverde microCBS-bestanden: leeftijdsopbouw per SBI (aantallen en uren,
-      2018–2025) en verwachte uitstroom in 2035. Volgens de toelichting bij de bestanden
-      gaat het om mensen die in Fryslân wonen en werken. Alle drie de CSV-bestanden
-      gebruiken SBI 2008. Contracturen worden weergegeven in uren. De bedrijfseenheid is
-      nog niet opgegeven. Afgeschermde aantallen blijven onbekend. Er is geen gemeten
-      verdeling over beroepen beschikbaar. Afzonderlijke en gegroepeerde SBI-bronregels
-      worden meegenomen. Cijfers voor een samengevoegde groep worden niet over losse
-      codes verdeeld.
+      2018–2025) en verwachte uitstroom in 2035. De uitstroomraming houdt al rekening
+      met de cumulatieve groei van het aantal personen vanaf basisjaar 2025 en wordt één
+      keer verwerkt. Volgens de toelichting bij de bestanden gaat het om mensen die in
+      Fryslân wonen en werken. Alle drie de CSV-bestanden gebruiken SBI 2008.
+      Contracturen worden weergegeven in uren. De bedrijfseenheid is nog niet opgegeven.
+      Afgeschermde aantallen blijven onbekend. Er is geen gemeten verdeling over
+      beroepen beschikbaar. Afzonderlijke en gegroepeerde SBI-bronregels worden
+      meegenomen. Cijfers voor een samengevoegde groep worden niet over losse codes
+      verdeeld.
     </p>
   );
 }

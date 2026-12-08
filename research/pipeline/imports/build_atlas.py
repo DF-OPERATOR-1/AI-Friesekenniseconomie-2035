@@ -85,10 +85,11 @@ def build(refresh_sources=False):
     # maar niet de beperking tot opleidingen in de Friese selectie.
     mbo_scenario_courses = {
         c['code']: c for c in rest_students['levels']['mbo']['courses']}
-    mbo_scenario_courses.update(
-        {c['code']: c for c in rest_graduates['levels']['mbo']['courses']})
+    for c in rest_graduates['levels']['mbo']['courses']:
+        if c['code'] not in mbo_scenario_courses:
+            mbo_scenario_courses[c['code']] = c
     national_mbo = [dict(code=c['code'], education_type='mbo',
-                         years={year: dict(names=[c['name']]) for year in c['years']})
+                         years={year: dict(names=[c['name']], levels=c.get('levels', [])) for year in c['years']})
                     for c in mbo_scenario_courses.values()]
     national_mbo_matches = build_mbo_matches(ROOT, dict(courses=national_mbo))
     scenario_courses = [dict(c, years={}) for c in national]
@@ -105,8 +106,10 @@ def build(refresh_sources=False):
     (TARGET / 'ho_isco_landelijk.json').write_text(json.dumps(national_ho_display(courses,
                                                                                   national), ensure_ascii=False) + '\n')
     (TARGET / 'opleidingen.json').write_text(json.dumps(courses, ensure_ascii=False) + '\n')
-    (TARGET / 'mbo_beroep_matches.json').write_text(json.dumps(build_mbo_matches(ROOT,
-                                                                                 courses), ensure_ascii=False) + '\n')
+    local_mbo_matches = build_mbo_matches(ROOT, courses)
+    from .mbo_website_matches import national_mbo_display
+    local_mbo_matches['national_relations'] = national_mbo_display(ROOT, courses, national_mbo, build_matches=build_mbo_matches)['relations']
+    (TARGET / 'mbo_beroep_matches.json').write_text(json.dumps(local_mbo_matches, ensure_ascii=False) + '\n')
     source = ROOT / 'website/public/data/research/occupations.json'
     data = json.loads(source.read_text())
     from .common import code

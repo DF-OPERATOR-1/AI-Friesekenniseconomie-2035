@@ -61,7 +61,8 @@ def build_mbo_matches(root, courses):
         course = by_code[relation['code']]
         year = max(course['years'])
         relation.update(course_name=' / '.join(course['years'][year]['names']),
-                        years=sorted(course['years']))
+                        years=sorted(course['years']),
+                        course_levels=sorted(course['years'][year].get('levels', [])))
         unique[(relation['code'], relation['occupation_uri'], relation['isco'], relation['occupation'])] = relation
     sources = [source, review_source] + ([trial_path] if trial_path.exists() else [])
     return dict(relations=list(unique.values()), pending=pending,
@@ -73,3 +74,17 @@ def build_mbo_matches(root, courses):
                 reviewed_codes_not_in_website=sorted(set(reviews) - set(by_code))),
             sources={str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
             review_policy='Assistentbeoordeling vervangt modelvoorstellen voor dezelfde opleidingscode; niet geselecteerde kandidaten worden niet gepubliceerd.'))
+
+
+def national_mbo_display(root, local_courses, national_courses, build_matches=build_mbo_matches):
+    """Voeg landelijke suggesties toe; alleen de bestaande Friese selectie heeft detailroutes."""
+    local = {c['code']: c for c in local_courses['courses'] if c['education_type'] == 'mbo'}
+    national = {c['code']: c for c in national_courses}
+    national.update(local)
+    data = build_matches(root, dict(courses=list(national.values())))
+    for relation in data['relations']:
+        relation['offered_in_friesland'] = relation['code'] in local
+        course = national[relation['code']]
+        relation['course_levels'] = sorted(course['years'][max(course['years'])].get('levels', []))
+    data['metadata']['note'] += ' Landelijke opleidingssuggesties; detailroutes uitsluitend voor de Friese projectselectie.'
+    return data
