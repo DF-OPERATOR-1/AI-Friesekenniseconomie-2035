@@ -1,3 +1,4 @@
+import { Employment } from './components/Employment';
 import { FooterBrand, BrandArtwork } from './components/BrandLogo';
 import { AIInfluence } from './components/AIInfluence';
 import { ResearchDownloads } from './components/ResearchDownloads';
@@ -28,6 +29,7 @@ function currentTab(route: string) {
   if (profileCode(route)) return 'beroep';
   if (hash.startsWith('beroep/')) return 'onbekend';
   if (hash.startsWith('opleiding/')) return 'opleidingen';
+  if (hash.startsWith('werkgelegenheid/')) return 'werkgelegenheid';
   return navigation.some((item) => item.href === `#${hash}`)
     ? hash
     : hash === 'indicatoren'
@@ -96,7 +98,17 @@ export function App() {
             occupationName={profileOccupation(route)}
           />
         )}
-        {activeTab === 'opleidingen' && <Education route={route} />}
+        {activeTab === 'opleidingen' && (
+          <Education route={route} profiles={profiles} profilesLoading={loading} />
+        )}
+        {activeTab === 'werkgelegenheid' && (
+          <Employment
+            route={route}
+            profiles={profiles}
+            profilesLoading={loading}
+            profilesError={Boolean(error)}
+          />
+        )}
         {activeTab === 'toekomst' && <ScenarioExplorer profiles={profiles} />}
         {activeTab === 'onbekend' && (
           <section className="container section">

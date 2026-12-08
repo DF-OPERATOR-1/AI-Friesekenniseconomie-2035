@@ -1,3 +1,4 @@
+import { EducationPagination } from './EducationSourceTable';
 import { useEffect, useState } from 'react';
 import { loadMatches } from './MboMatches';
 import type { MboRelation } from './MboMatches';
@@ -73,7 +74,7 @@ export function useEducationOccupations(
           (relations ?? []).map((row) => ({
             code: row.isco,
             name: row.occupation,
-            kind: 'VOORSTEL',
+            kind: 'INHOUDELIJK',
           })),
         )
       : uniqueEducationOccupations(occupations, levels);
@@ -84,6 +85,19 @@ export function useEducationOccupations(
     loading: type === 'mbo' && relations === null && !error,
   };
 }
+export function educationOccupationPage(items: Relation[], requestedPage: number) {
+  const pages = Math.max(1, Math.ceil(items.length / 10));
+  const page = Math.max(0, Math.min(requestedPage, pages - 1));
+  const start = page * 10;
+  return {
+    items: items.slice(start, start + 10),
+    page,
+    pages,
+    start: items.length ? start + 1 : 0,
+    end: Math.min(start + 10, items.length),
+  };
+}
+
 export function EducationOccupationPanel({
   matches,
   loading,
@@ -96,10 +110,14 @@ export function EducationOccupationPanel({
   qualifications: { code: string; name: string }[];
 }) {
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(0);
+  const matchKey = matches.map((row) => `${row.code}:${row.kind}`).join('|');
+  useEffect(() => setPage(0), [matchKey]);
   const terms = query.toLocaleLowerCase('nl').trim().split(/\s+/).filter(Boolean);
   const found = matches.filter((row) =>
     terms.every((term) => row.name.toLocaleLowerCase('nl').includes(term)),
   );
+  const pagination = educationOccupationPage(found, page);
   return (
     <section className="profile-section education-careers">
       <p className="eyebrow">Beroepsgroepen</p>
@@ -118,6 +136,7 @@ export function EducationOccupationPanel({
             placeholder="Zoek op beroepsnaam"
             onChange={(event) => {
               setQuery(event.target.value);
+              setPage(0);
             }}
           />
         </label>
@@ -130,7 +149,7 @@ export function EducationOccupationPanel({
             <p className="education-result-count" role="status">
               {query
                 ? `${found.length} van ${matches.length} beroepsgroepen gevonden`
-                : `${matches.length} beroepsgroepen gekoppeld aan deze opleiding`}
+                : `${matches.length} ${matches.length === 1 ? 'beroepsgroep' : 'beroepsgroepen'} gekoppeld aan deze opleiding`}
             </p>
           )}
           {matches.length > 0 && !found.length && (
@@ -138,22 +157,23 @@ export function EducationOccupationPanel({
           )}
           {found.length > 0 && (
             <div
-              className="occupation-course-scroll education-career-scroll"
+              className="occupation-course-paged-list education-career-scroll education-career-paged-list"
               role="region"
               aria-label="Gekoppelde beroepsgroepen"
-              tabIndex={0}
               key={query}
             >
-              {['DIRECT', 'KANDIDAAT', 'VOORSTEL'].map((kind) => {
-                const items = found.filter((row) => row.kind === kind);
+              {['DIRECT', 'KANDIDAAT', 'INHOUDELIJK', 'VOORSTEL'].map((kind) => {
+                const items = pagination.items.filter((row) => row.kind === kind);
                 if (!items.length) return null;
                 return (
                   <div className="education-career-group" key={kind}>
                     {kind !== 'DIRECT' && (
                       <h3 className="occupation-course-list-label">
                         {kind === 'KANDIDAAT'
-                          ? 'Afgeleide koppelingen · kandidaten'
-                          : 'Voorgestelde koppelingen'}
+                          ? 'Afgeleide koppelingen'
+                          : kind === 'INHOUDELIJK'
+                            ? 'Inhoudelijke aansluiting'
+                            : 'Voorgestelde koppelingen'}
                       </h3>
                     )}
                     <ul className="occupation-course-links">
@@ -173,6 +193,23 @@ export function EducationOccupationPanel({
                 );
               })}
             </div>
+          )}
+          {found.length > 0 && (
+            <footer className="occupation-course-footer">
+              <p className="occupation-course-shown" role="status">
+                {pagination.start}–{pagination.end} van {found.length}{' '}
+                {found.length === 1 ? 'beroepsgroep' : 'beroepsgroepen'}
+              </p>
+              {pagination.pages > 1 && (
+                <EducationPagination
+                  label="Paginering aansluitende beroepsgroepen"
+                  page={pagination.page}
+                  pages={pagination.pages}
+                  results={found.length}
+                  onChange={setPage}
+                />
+              )}
+            </footer>
           )}
         </>
       )}

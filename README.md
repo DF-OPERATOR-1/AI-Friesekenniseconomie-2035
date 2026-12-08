@@ -61,6 +61,8 @@ Git. Ook ruwe bronnen, lokale onderzoeksdossiers, caches en projectplannen staan
 in `.gitignore`. Ze blijven lokaal bewaard.
 
 Zie [publicatie en build-input](data/published/README.md) voor de volledige indeling.
+De [SBI-leeswijzer](data/mappings/sbi/README.md) verwijst naar de lokale bron,
+koppelregels, onderzoeksuitvoer en [werkwijze](research/arbeidsmarkt/README.md).
 
 ## Beschikbare gegevens
 

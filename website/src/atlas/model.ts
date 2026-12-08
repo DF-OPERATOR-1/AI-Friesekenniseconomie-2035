@@ -39,7 +39,78 @@ export interface SpecificOccupation {
   skills: OccupationItem[];
   knowledge_areas?: OccupationItem[];
 }
+export interface ActivityContentReview {
+  status: 'supporting' | 'excluded';
+  reason: string;
+  reviewed_at: string;
+  method: string;
+}
+export interface OccupationSector {
+  content_review?: ActivityContentReview;
+  code: string;
+  label: string;
+  version: string;
+  evidence:
+    'mogelijk_via_brc' | 'gemeten_via_eenduidige_brc' | 'inhoudelijke_kandidaat';
+  sources: string[];
+  division: { code: string; label: string };
+  section: { code: string; label: string };
+  occupation?: string;
+  occupation_uri?: string;
+  review_status?: 'te_beoordelen';
+  activities?: string;
+  exclusions?: string;
+  match_fields?: string[];
+  match_keywords?: string[];
+  match_method?:
+    | 'woord_tfidf'
+    | 'inhoudelijk_beredeneerd'
+    | 'directe_beroepsnaam'
+    | 'embedding_cosine';
+  similarity_score?: number;
+  semantic_rank?: number;
+  model_version?: string;
+  threshold?: number;
+  exclusion_similarity?: number | null;
+  exclusion_check?: string;
+  checked_exclusions?: string;
+  relationship_kind?: 'inhoudelijke_aansluiting' | 'mogelijke_ondersteuning';
+  relationship_status?: string;
+  rationale?: string;
+  explanation?: string;
+  branch_activity?: string;
+  work_activity?: string;
+  reasoning_route?: string;
+  occupation_excerpt?: string;
+  source_line?: number | null;
+}
+export interface EscoSectorSuggestion {
+  occupation: string;
+  occupation_uri: string;
+  esco_uri: string;
+  esco_label: string;
+  esco_isco: string;
+  isco_difference: boolean;
+  occupation_link_method: string;
+  nace_code: string;
+  nace_label: string;
+  sbi_candidates: {
+    content_review?: ActivityContentReview;
+    code: string;
+    label: string;
+    version: string;
+    activities?: string;
+    exclusions?: string;
+    needs_exclusion_review?: boolean;
+    relationship_kind?: string;
+    review_status?: string;
+  }[];
+  translation_status: string;
+  source_url: string;
+}
 export interface OccupationProfile {
+  esco_sector_suggestions?: EscoSectorSuggestion[];
+  sectors?: OccupationSector[];
   cbs_relevance?: {
     note: string;
     source_url: string;

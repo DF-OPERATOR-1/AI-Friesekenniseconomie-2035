@@ -242,10 +242,34 @@ const references: Record<ReferenceTopic, ReactNode> = {
     </>
   ),
   labour: (
-    <li>
-      UWV. (2026). <em>Vacaturemarkt - Data Fryslan</em> [Aangeleverde Excelwerkmap,
-      ontvangen in 2026].
-    </li>
+    <>
+      <li>
+        Centraal Bureau voor de Statistiek. (z.d.). <em>WoonbasePopulatiePersonen</em>{' '}
+        [Microdatabestand; gebruikte jaren: 2018–2025].{' '}
+        <a href="https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/microdata-zelf-onderzoek-doen/maatwerk-microdatabestanden/maatwerk-microdatabestanden/woonbase/woonbase-basisbestanden">
+          Woonbase: basisbestanden en documentatie
+        </a>
+        .
+      </li>
+      <li>
+        Centraal Bureau voor de Statistiek. (z.d.).{' '}
+        <em>SPOLISBUS: Banen en lonen volgens Polisadministratie</em> [Microdatabestand;
+        gebruikte jaren: 2018–2025].{' '}
+        <a href="https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/microdata-zelf-onderzoek-doen/microdatabestanden/spolisbus-banen-en-lonen-volgens-polisadministratie">
+          SPOLISBUS: bron en documentatie
+        </a>
+        .
+      </li>
+      <li>
+        Centraal Bureau voor de Statistiek. (z.d.).{' '}
+        <em>BETAB: Activiteiten en grootteklasse van bedrijven</em> [Microdatabestand;
+        gebruikte jaren: 2018–2025].{' '}
+        <a href="https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/microdata-zelf-onderzoek-doen/microdatabestanden/betab-activiteiten-en-grootteklasse-van-bedrijven">
+          BETAB: bron en documentatie
+        </a>
+        .
+      </li>
+    </>
   ),
   validation: (
     <li>

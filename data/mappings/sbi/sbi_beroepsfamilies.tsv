@@ -1,0 +1,347 @@
+isco_codes	sbi_codes	explanation	keywords
+0110,0210,0310	8422	Je werkt bij de krijgsmacht en voert militaire taken uit. Dat past bij defensie.	Defensie|Militaire inzet|Veiligheid
+1111,1112	8411	Je bereidt overheidsbesluiten voor of geeft leiding aan openbaar bestuur. Dat past bij een gemeente, provincie of landelijke overheid.	Openbaar bestuur|Overheidsbeleid
+1114	9411,9420,93196	Je vertegenwoordigt de belangen van leden en geeft richting aan hun organisatie. Dat past bij een belangen- of beroepsorganisatie.	Belangenbehartiging|Bestuur|Leden
+1120,1211,1212	70101	Je stuurt een onderneming of een centrale stafafdeling aan. Deze aansluiting geldt bij een hoofdkantoor dat diensten levert aan bedrijven binnen hetzelfde concern.	Bedrijfsleiding|Concernstaf|Organisatie
+1213	70221	Je verbetert de organisatie en de manier waarop een bedrijf werkt. Dat past bij organisatieadvies; bij een interne functie hangt de SBI-code van de werkgever af.	Organisatie|Bedrijfsprocessen|Advies
+1219	8211,8110,69209,6832	Je organiseert ondersteunende bedrijfsactiviteiten. De gekozen branche past als jouw organisatie juist deze diensten levert.	Bedrijfsondersteuning|Coördinatie
+1221	7311,4690,70101	Je organiseert verkoop of marketing en onderhoudt zakelijke relaties. De aansluiting geldt bij een organisatie die deze handels- of marketingactiviteiten uitvoert.	Verkoop|Marketing|Klantrelaties
+1222	7021,7311	Je helpt een organisatie om duidelijk met klanten en publiek te communiceren. Dat past bij communicatieadvies of reclame.	Communicatie|Public relations|Campagnes
+1223	72192,72199,86924	Je organiseert onderzoek, analyses of productontwikkeling. Dat past bij een onderzoeksorganisatie of laboratorium binnen jouw vakgebied.	Onderzoek|Ontwikkeling|Laboratorium
+1311	0210	Je organiseert het beheer en de productie van bos. Dat past bij bosbouw.	Bosbeheer|Bosbouw
+1312	0321,0322	Je organiseert het kweken en verzorgen van vis. Dat past bij een viskwekerij; de precieze branche hangt af van zout of zoet water.	Viskweek|Aquacultuur
+1321	2013,2319,10822,1091,2562,3011,3109	Je organiseert een industrieel productieproces. Deze aansluiting geldt bij een fabriek die de genoemde producten maakt.	Productie|Procesbeheer|Leidinggeven
+1322	0910	Je organiseert werkzaamheden rond het winnen van olie of gas. Dat past bij ondersteuning van olie- en gaswinning.	Olie en gas|Winning|Werkvoorbereiding
+1323	4120,4211,4291,4322,4399	Je organiseert bouwprojecten en stuurt de uitvoering aan. Dat past bij een aannemer binnen dit type bouwwerk.	Bouw|Uitvoering|Projectleiding
+1324	52291,52109,4941	Je organiseert het vervoer, de opslag of de levering van goederen. Dat past bij logistieke dienstverleners.	Logistiek|Vervoer|Opslag
+1330	6202,6201,6203	Je organiseert de ontwikkeling of het beheer van ICT. Dat past bij een ICT-dienstverlener; bij een interne afdeling geldt de branche van de werkgever.	ICT|Ontwikkeling|Beheer
+1341	8891	Je organiseert de opvang en begeleiding van kinderen. Dat past bij een kinderopvangorganisatie.	Kinderopvang|Begeleiding
+1342	86102,88101,86921	Je organiseert zorg en geeft leiding aan zorgmedewerkers. Dat past bij een zorginstelling in het betreffende werkgebied.	Zorg|Organisatie|Behandeling
+1343	8710,87302	Je organiseert de zorg voor ouderen. Dat past bij een verpleeghuis of verzorgingshuis.	Ouderenzorg|Verpleging|Verzorging
+1344	88992,88991	Je organiseert hulp en begeleiding bij sociale of opvoedingsproblemen. Dat past bij maatschappelijk werk of jeugdzorg.	Maatschappelijke hulp|Jeugdzorg
+1345	8520,8531,8532,8541,8542,8560	Je organiseert onderwijs en ondersteunt leraren en leerlingen. Dat past bij een onderwijsinstelling van het betreffende niveau.	Onderwijs|Schoolleiding
+1346	64194,6622,6512,5310	Je geeft leiding aan een kantoor voor financiële diensten of postdiensten. De aansluiting hangt af van de activiteit van dat kantoor.	Dienstverlening|Kantoorleiding
+1349	8010,7410,9102,7112	Je organiseert specialistische diensten. De aansluiting geldt bij een organisatie die de gekozen dienst daadwerkelijk aanbiedt.	Specialistische diensten|Leidinggeven
+1411	5510	Je organiseert het verblijf en de ontvangst van gasten. Dat past bij een hotel of vergelijkbare logiesaccommodatie.	Logies|Gastvrijheid
+1412	56101,5630,5629	Je organiseert het bereiden en serveren van eten en drinken. Dat past bij een horecabedrijf of cateraar.	Horeca|Eten en drinken
+1420	4690,4719,4791	Je organiseert de inkoop en verkoop van producten. Dat past bij een handelsbedrijf met dit verkoopkanaal en assortiment.	Handel|Inkoop|Verkoop
+1431	93299,90041,9311	Je organiseert sport, cultuur of recreatie voor bezoekers. Deze branche past bij de activiteit van de accommodatie die je beheert.	Recreatie|Cultuur|Sport
+1439	45112,7911,7711,8220	Je organiseert dienstverlening aan klanten. Deze branche past als jouw bedrijf de genoemde dienst aanbiedt.	Klantdiensten|Organisatie
+2111	72199	Je onderzoekt natuurkundige verschijnselen en ontwikkelt nieuwe kennis. Dat past bij natuurwetenschappelijk onderzoek.	Natuurkunde|Onderzoek
+2112	7112,72199	Je onderzoekt het weer en maakt weersverwachtingen. Dat past bij meteorologische dienstverlening of meteorologisch onderzoek.	Meteorologie|Weer|Onderzoek
+2113	72199,71202	Je onderzoekt stoffen en chemische processen. Dat past bij chemisch onderzoek of materiaalonderzoek in een laboratorium.	Chemie|Laboratorium|Onderzoek
+2114	7112,72199	Je onderzoekt de bodem en de opbouw van de aarde. Dat past bij geologisch onderzoek en technisch advies.	Geologie|Bodem|Onderzoek
+2120	7220,66292,72192	Je ontwikkelt rekenmodellen of onderzoekt gegevens en risico's. De aansluiting hangt af van jouw toepassing: wiskundig onderzoek, technische ontwikkeling of actuariële advisering.	Modellen|Wiskunde|Onderzoek
+2131	7211,72199	Je onderzoekt organismen en biologische processen. Dat past bij biologisch of biotechnologisch onderzoek.	Biologie|Organismen|Onderzoek
+2132	0161,0240,7112	Je adviseert over landbouw, bosbouw of visserij. Dat past bij een dienstverlener die deze bedrijven met vakkennis ondersteunt.	Landbouw|Natuur|Advies
+2133	7490,71203	Je onderzoekt de invloed van activiteiten op het milieu en adviseert over verbetering. Dat past bij milieuadvies en milieuonderzoek.	Milieu|Onderzoek|Advies
+2141	7112	Je ontwerpt en verbetert productieprocessen. Dat past bij technisch ontwerp en advies voor industriële bedrijven.	Productieprocessen|Techniek|Ontwerp
+2142,2143,2144,2145,2146,2149,2151,2152,2153	7112	Je ontwerpt technische oplossingen en beoordeelt hoe systemen of bouwwerken functioneren. Dat past bij een ingenieurs- of technisch adviesbureau binnen jouw vakgebied.	Techniek|Ontwerp|Advies
+2161	71111	Je ontwerpt gebouwen en vertaalt wensen naar bouwplannen. Dat past bij een architectenbureau.	Architectuur|Gebouwen|Ontwerp
+2162	7112	Je ontwerpt de inrichting van landschap en buitenruimte. Dat past bij landschapsarchitectuur en technisch ruimtelijk advies.	Landschap|Buitenruimte|Ontwerp
+2163	74102	Je ontwerpt producten of kleding en werkt vorm en gebruik uit. Dat past bij industrieel en productontwerp.	Productontwerp|Vormgeving
+2164,2165	7112	Je brengt de ruimte in kaart of maakt plannen voor de inrichting ervan. Dat past bij ruimtelijk ontwerp, landmeting en technisch advies.	Ruimtelijke inrichting|Kaarten|Ontwerp
+2166	74101	Je maakt visuele ontwerpen en vertaalt een boodschap naar beeld. Dat past bij grafisch en communicatieontwerp.	Grafisch ontwerp|Communicatie|Beeld
+2211	8621	Je onderzoekt en behandelt patiënten als huisarts. Dat past bij een huisartsenpraktijk.	Huisartsenzorg|Patiënten|Behandeling
+2212	8622,8610	Je onderzoekt en behandelt patiënten binnen een medisch specialisme. Dat past bij een specialistische praktijk of ziekenhuis.	Medische zorg|Onderzoek|Behandeling
+2221,3221	86102,88101,8710	Je verleent verpleegkundige zorg en begeleidt patiënten. Dat past bij een zorginstelling waar deze zorg wordt aangeboden.	Verpleging|Patiëntenzorg
+2222,3222	86911	Je begeleidt zwangerschap, bevalling en kraamperiode. Dat past bij verloskundige zorg.	Zwangerschap|Bevalling|Verloskunde
+2230,3230	86919	Je begeleidt of behandelt mensen met een alternatieve of traditionele behandelwijze. Dat past bij een praktijk voor alternatieve zorg.	Behandeling|Alternatieve zorg
+2240,3253	86921,86923	Je helpt patiënten met basiszorg en gezondheidsvoorlichting. Dat past bij een gezondheidscentrum of preventieve gezondheidszorg.	Basiszorg|Gezondheid|Voorlichting
+2250,3240	7500	Je onderzoekt, verzorgt of behandelt dieren en ondersteunt diergeneeskundige zorg. Dat past bij een dierenartsenpraktijk.	Dieren|Diergeneeskunde
+2261,3251	8623	Je behandelt of verzorgt het gebit en helpt patiënten met mondgezondheid. Dat past bij een tandartspraktijk.	Mondzorg|Gebit|Patiënten
+2262,3213	4773	Je verstrekt geneesmiddelen en begeleidt veilig gebruik ervan. Dat past bij een apotheek.	Geneesmiddelen|Medicatieveiligheid|Apotheek
+2263	86922	Je onderzoekt gezondheidsrisico's op het werk en helpt uitval te voorkomen. Dat past bij arbobegeleiding en re-integratie.	Arbeid en gezondheid|Preventie
+2264,3255	86912	Je helpt mensen hun beweging en lichamelijk functioneren te verbeteren. Dat past bij een fysiotherapiepraktijk.	Bewegen|Herstel|Behandeling
+2265,2266,2267,2269	86919	Je onderzoekt of behandelt een specifieke beperking of gezondheidsvraag. Dat past bij een paramedische praktijk binnen jouw specialisme.	Paramedische zorg|Behandeling
+2310	8541,8542	Je geeft onderwijs aan studenten of begeleidt hun onderzoek. Dat past bij een hogeschool of universiteit.	Hoger onderwijs|Lesgeven|Onderzoek
+2320	85321	Je leidt studenten op voor een beroep en begeleidt hun vakontwikkeling. Dat past bij middelbaar beroepsonderwijs.	Beroepsonderwijs|Vakvaardigheden|Lesgeven
+2330	8531	Je geeft les aan leerlingen in het voortgezet onderwijs. Dat past bij een middelbare school.	Voortgezet onderwijs|Lesgeven
+2341	85201	Je geeft les aan kinderen in de basisschoolleeftijd. Dat past bij basisonderwijs.	Basisonderwijs|Lesgeven
+2342	8891,85201	Je stimuleert de ontwikkeling van jonge kinderen. Deze aansluiting hangt af van de setting: kinderopvang of een basisschool.	Jonge kinderen|Ontwikkeling
+2351,2359	8560	Je helpt leerlingen, leraren of scholen om het onderwijs beter te organiseren. Dat past bij dienstverlening voor het onderwijs.	Onderwijsbegeleiding|Leren|Advies
+2352	85203	Je geeft onderwijs aan leerlingen die extra ondersteuning nodig hebben. Dat past bij speciaal onderwijs.	Speciaal onderwijs|Ondersteuning
+2353	85599	Je geeft taalonderwijs buiten het reguliere schoolonderwijs. Dat past bij aanvullende opleidingen en cursussen.	Talen|Onderwijs|Cursussen
+2354,2355	85522	Je leert anderen muziek of kunst maken. Dat past bij kunstzinnige vorming en cultureel onderwijs.	Kunstonderwijs|Vaardigheden
+2356,2424	85592	Je traint mensen in kennis en vaardigheden voor hun werk. Dat past bij bedrijfsopleiding en training.	Training|Werkvaardigheden
+2411	6920	Je controleert financiële informatie of verzorgt financiële verantwoording. Dat past bij accountancy en administratieve dienstverlening.	Accountancy|Financiën|Verantwoording
+2412,2413	6612,6630	Je onderzoekt financiële keuzes en adviseert over beleggingen. Dat past bij beleggingsadvies en vermogensbeheer.	Financieel advies|Beleggingen
+2421	70221	Je onderzoekt hoe een organisatie werkt en adviseert over verbetering. Dat past bij organisatieadvies.	Organisatie|Analyse|Verbetering
+2422	8411,8412,8413	Je bereidt beleid voor en adviseert over publieke vraagstukken. Dat past bij openbaar bestuur binnen het betreffende beleidsterrein.	Overheidsbeleid|Advies
+2423	7810,7830	Je begeleidt personeelskeuzes, loopbanen of instroom van medewerkers. Dat past bij arbeidsbemiddeling en personeelsdiensten.	Personeel|Loopbaan|Arbeidsbemiddeling
+2431	7311,7320	Je onderzoekt de markt of ontwikkelt marketingactiviteiten. Dat past bij marktonderzoek of reclame en marketing.	Marketing|Markt|Klanten
+2432	7021	Je helpt organisaties hun verhaal aan publiek en belanghebbenden over te brengen. Dat past bij communicatie- en publicrelationsadvies.	Communicatie|Public relations
+2433	4669,46462,4675	Je adviseert klanten over specialistische producten en verzorgt de verkoop. Deze aansluiting geldt bij een handelsbedrijf in jouw productgroep.	Technische verkoop|Productadvies
+2434	4651,4652	Je verkoopt ICT-producten en adviseert over de toepassing. Dat past bij de handel in computer- of communicatieapparatuur.	ICT|Productadvies|Verkoop
+2511,2529	6202	Je analyseert ICT-vraagstukken en adviseert over systemen of informatiebeveiliging. Dat past bij ICT-advies en ondersteuning.	ICT|Analyse|Advies
+2512,2513,2514,2519	6201	Je ontwikkelt, programmeert of test software. Dat past bij softwareontwikkeling en het bouwen van websites en toepassingen.	Software|Programmeren|Ontwikkeling
+2521	6311,6203	Je richt databanken in of beheert gegevenssystemen. Dat past bij gegevensverwerking of het beheer van computerfaciliteiten.	Databanken|Gegevens|Beheer
+2522,2523,3511,3513	6203	Je houdt computersystemen en netwerken beschikbaar en veilig. Dat past bij het beheer van computerfaciliteiten.	Systemen|Netwerken|Beheer
+2611	69101	Je adviseert en vertegenwoordigt cliënten in juridische zaken. Dat past bij een advocatenkantoor.	Recht|Juridisch advies
+2612	84231	Je beoordeelt juridische geschillen en past het recht toe. Dat past bij rechtspraak.	Rechtspraak|Recht
+2619	69102,69103,69105,84231	Je onderzoekt juridische vraagstukken en ondersteunt procedures of advisering. De branche hangt af van jouw juridische specialisme.	Juridische zaken|Advies
+2621	91019,91021	Je beheert archieven of collecties en maakt ze toegankelijk. Dat past bij een archief of museum.	Collecties|Erfgoed|Archieven
+2622	91011	Je beheert informatiebronnen en helpt mensen informatie te vinden. Dat past bij een bibliotheek.	Bibliotheek|Informatie
+2631,2632,2633	7220	Je onderzoekt mens, maatschappij, geschiedenis of economie. Dat past bij sociaalwetenschappelijk of geesteswetenschappelijk onderzoek.	Maatschappij|Onderzoek
+2634	86913	Je onderzoekt gedrag en begeleidt mensen bij psychische of ontwikkelingsvragen. Dat past bij een psychologenpraktijk.	Psychologie|Gedrag|Begeleiding
+2635,3412	88992,88991	Je helpt mensen bij sociale, persoonlijke of opvoedingsproblemen. Dat past bij maatschappelijk werk of jeugdzorg.	Begeleiding|Sociale hulp
+2636,3413	94911	Je begeleidt geloofsactiviteiten of helpt een religieuze gemeenschap. Dat past bij een religieuze organisatie.	Religie|Gemeenschap|Begeleiding
+2641	9003	Je schrijft teksten of maakt eigen literaire werken. Dat past bij schrijven en scheppende kunst.	Schrijven|Teksten
+2642	6391,5813,5814	Je verzamelt nieuws en maakt journalistieke verhalen. Dat past bij een persbureau of nieuwsuitgever.	Journalistiek|Nieuws
+2643	7430	Je vertaalt teksten of helpt mensen elkaar in verschillende talen te begrijpen. Dat past bij vertaal- en tolkdiensten.	Talen|Vertalen|Tolken
+2651	9003	Je maakt eigen beeldende werken. Dat past bij beeldende en scheppende kunst.	Beeldende kunst|Vormgeving
+2652,2653,2655,2659	90011	Je maakt of verzorgt een optreden voor publiek. Dat past bij podiumkunst.	Optreden|Podiumkunst
+2654	5911,90012,6010,5920	Je ontwikkelt en organiseert artistieke producties. De aansluiting hangt af van het medium: film, televisie, radio, muziek of theater.	Productie|Media|Kunst
+2656	6010,6020	Je presenteert programma's en spreekt een publiek toe via media. Dat past bij een radio- of televisieomroep.	Presentatie|Omroep
+3111,3116,3141	71202,72199	Je voert metingen, proeven of analyses uit. Dat past bij technisch laboratoriumonderzoek of natuurwetenschappelijk onderzoek in jouw vakgebied.	Laboratorium|Metingen|Analyse
+3112,3113,3114,3115,3117,3118	7112	Je werkt technische plannen uit en ondersteunt ontwerp of uitvoering. Dat past bij een ingenieursbureau of technisch ontwerpbureau.	Techniek|Tekeningen|Ontwerp
+3119	70221,74102,9319	Je onderzoekt werkprocessen of menselijk functioneren en zoekt verbeteringen. De branche hangt af van jouw technische of sportgerichte toepassing.	Analyse|Verbetering|Techniek
+3121	0910,0990	Je bewaakt de uitvoering en veiligheid bij winning van delfstoffen. Dat past bij ondersteuning van mijnbouw of olie- en gaswinning.	Winning|Toezicht|Veiligheid
+3122	2562,2013,1812	Je coördineert productiewerk en bewaakt kwaliteit en planning. De aansluiting geldt bij een productiebedrijf in het betreffende vakgebied.	Productie|Kwaliteit|Coördinatie
+3123	4120,4211,4291	Je stuurt de dagelijkse uitvoering op een bouwplaats aan. Dat past bij een aannemer voor dit soort bouwprojecten.	Bouw|Uitvoering|Toezicht
+3131	3511	Je bedient en bewaakt installaties die elektriciteit produceren. Dat past bij elektriciteitsproductie.	Energie|Installaties|Procesbeheer
+3132	3700,3821	Je bedient installaties die afvalwater of afval behandelen. Dat past bij afvalwaterbehandeling of afvalverwerking.	Waterzuivering|Afval|Procesbeheer
+3133	2013,2014	Je regelt en bewaakt chemische productieprocessen. Dat past bij een chemische fabriek.	Chemische processen|Productie
+3134	19201	Je bewaakt processen waarin aardolie wordt geraffineerd. Dat past bij aardolieraffinage.	Raffinage|Procesbeheer
+3135	2410	Je regelt processen waarin ijzer en staal worden gemaakt. Dat past bij de ijzer- en staalindustrie.	Metaal|Procesbeheer
+3139	1711,2562,1413	Je bedient en bewaakt geautomatiseerde productieprocessen. De aansluiting hangt af van het product en materiaal dat je verwerkt.	Procesbeheer|Automatisering|Productie
+3142	0161,72191	Je ondersteunt landbouwkundige productie of onderzoek. Dat past bij landbouwdiensten en agrarisch onderzoek.	Landbouw|Productie|Onderzoek
+3143	0240	Je ondersteunt het beheer van bos en natuur. Dat past bij dienstverlening voor de bosbouw.	Bos|Natuurbeheer
+3151,3152	5020,5040,5222	Je zorgt voor de techniek, navigatie of veilige afhandeling van schepen. Dat past bij scheepvaart of maritieme dienstverlening.	Scheepvaart|Navigatie|Techniek
+3153	5110,5121	Je bestuurt een vliegtuig en zorgt voor een veilige vlucht. Dat past bij personen- of goederenvervoer door de lucht.	Luchtvaart|Vliegen
+3154,3155	5223	Je ondersteunt veilige vliegbewegingen of luchtvaartnavigatie. Dat past bij dienstverlening voor de luchtvaart.	Luchtvaart|Veiligheid|Navigatie
+3211,3212	86924,86102	Je maakt medische beelden, voert laboratoriumonderzoek uit of ondersteunt medische diagnostiek. Dat past bij diagnostiek in een ziekenhuis of medisch laboratorium.	Diagnostiek|Medisch onderzoek
+3214	3250	Je maakt of past prothesen en medische hulpmiddelen aan. Dat past bij het vervaardigen van medische hulpmiddelen of tandtechniek.	Hulpmiddelen|Prothesen|Maatwerk
+3252	86929	Je ondersteunt gezondheidszorg met medische informatie of voorlichting. Dat past bij zorgondersteunende diensten.	Zorginformatie|Ondersteuning
+3254	47782	Je meet of adviseert over het zien en levert optische hulpmiddelen. Dat past bij een optiekzaak.	Optiek|Zien|Hulpmiddelen
+3256,3259	86102,86919	Je ondersteunt medisch of paramedisch onderzoek en behandeling. De aansluiting hangt af van de zorgpraktijk of instelling waarin je werkt.	Zorg|Onderzoek|Ondersteuning
+3257	71203,86922,8413	Je onderzoekt of controleert veiligheid en gezondheids- of milieurisico's. Dat past bij inspectie, keuring of arbeidsgezondheidszorg.	Inspectie|Veiligheid|Milieu
+3258	86925	Je helpt patiënten tijdens spoedzorg en ambulancevervoer. Dat past bij ambulancediensten.	Spoedzorg|Ambulance
+3311	6612	Je begeleidt of verricht handel in effecten en valuta. Dat past bij financiële bemiddeling en effectenhandel.	Effecten|Financiële handel
+3312	6492,66193	Je beoordeelt of bemiddelt kredieten en leningen. Dat past bij kredietverstrekking of kredietbemiddeling.	Krediet|Leningen
+3313,4311,4313	69209,69203	Je verwerkt financiële gegevens of verzorgt de loonadministratie. Dat past bij een administratie- of boekhoudkantoor.	Administratie|Financiën
+3314	7320,7220	Je verzamelt en analyseert cijfers of onderzoeksgegevens. Dat past bij marktonderzoek of statistisch onderzoek.	Cijfers|Statistiek|Onderzoek
+3315	6621,6831,7490	Je bepaalt waarden of beoordeelt schade. De aansluiting hangt af van het object: verzekeringsschade, vastgoed of andere bezittingen.	Taxatie|Schade|Waarde
+3321	6622	Je adviseert klanten over verzekeringen en bemiddelt bij het afsluiten ervan. Dat past bij assurantiebemiddeling.	Verzekeringen|Advies|Bemiddeling
+3322,3323,3324	4619,4690	Je brengt vraag en aanbod bij elkaar of organiseert de handel in producten. Deze aansluiting geldt bij handelsbemiddeling of groothandel.	Handel|Inkoop|Verkoop
+3331,4323	52291	Je organiseert de verzending en afhandeling van goederen. Dat past bij een expediteur of andere logistieke tussenpersoon.	Logistiek|Planning|Goederen
+3332	8230	Je organiseert bijeenkomsten, congressen of zakelijke evenementen. Dat past bij congres- en beursorganisatie.	Evenementen|Organisatie
+3333	7810,78201	Je helpt werkgevers en werkzoekenden elkaar te vinden. Dat past bij arbeidsbemiddeling of een uitzendbureau.	Werk|Bemiddeling|Personeel
+3334	6831,6832	Je bemiddelt bij vastgoedtransacties of beheert gebouwen voor eigenaren. Dat past bij makelaardij of vastgoedbeheer.	Vastgoed|Bemiddeling|Beheer
+3339	82992,7311,9002	Je brengt klanten, producten of optredens bij elkaar. De aansluiting hangt af van je werk: veilingen, reclame of bemiddeling in de culturele sector.	Bemiddeling|Organisatie
+3341,4110	8211	Je organiseert of verricht ondersteunende kantoortaken. Dat past bij bedrijven die administratieve diensten voor andere organisaties uitvoeren.	Kantoor|Administratie
+3342	6910	Je ondersteunt juridische professionals met dossiers, correspondentie en afspraken. Dat past bij een rechtskundige dienstverlener.	Juridische ondersteuning|Dossiers
+3343,4120,4131,4419	8219	Je verzorgt correspondentie, verslagen of secretariële ondersteuning. Dat past bij secretariële dienstverlening.	Secretariaat|Correspondentie
+3344	86102,8622	Je verzorgt afspraken en administratie voor medische behandelaars. Dat past bij een ziekenhuis of specialistische praktijk.	Medisch secretariaat|Patiëntadministratie
+3351,3352	8411	Je voert overheidstaken uit rond belasting, accijnzen of douane. Dat past bij algemeen overheidsbestuur.	Overheid|Belasting|Toezicht
+3353	8430,8412	Je helpt bij de uitvoering van sociale regelingen. Dat past bij sociale verzekeringen of openbaar bestuur voor welzijn.	Sociale zekerheid|Uitvoering
+3354	8411	Je beoordeelt aanvragen en vergunningen namens de overheid. Dat past bij openbaar bestuur.	Vergunningen|Overheid
+3355	8424	Je onderzoekt strafbare feiten en ondersteunt de handhaving van de wet. Dat past bij politie.	Politie|Onderzoek|Handhaving
+3359	8413,8412	Je controleert of publieke regels worden nageleefd of ondersteunt de uitvoering van overheidstaken. Dat past bij openbaar bestuur op het betreffende terrein.	Overheid|Inspectie|Uitvoering
+3411	6910,8423	Je ondersteunt juridische procedures of de uitvoering van recht. Dat past bij rechtskundige diensten of justitie.	Recht|Dossiers|Ondersteuning
+3421	93191	Je beoefent sport op professioneel niveau. Dat past bij beroepssport.	Sport|Training|Prestaties
+3422	85519,9319	Je begeleidt sporters bij training en wedstrijden. Dat past bij sportonderwijs of sportbegeleiding.	Sport|Training|Coaching
+3423	9313,85519	Je begeleidt mensen bij bewegen, fitness of recreatieve sport. Dat past bij een fitnesscentrum of sportonderwijs.	Bewegen|Fitness|Begeleiding
+3431	74201	Je maakt foto's en werkt aan beeldproducties. Dat past bij fotografie.	Fotografie|Beeld
+3432	74103	Je ontwerpt de inrichting van ruimten en maakt ideeën zichtbaar. Dat past bij interieur- en ruimtelijk ontwerp.	Interieur|Ruimte|Ontwerp
+3433	91021,91011	Je ondersteunt het beheer en de presentatie van collecties. Dat past bij een museum of bibliotheek.	Collecties|Presentatie
+3434,5120	56101,5629	Je bereidt maaltijden en organiseert keukenwerk. Dat past bij een restaurant of cateringbedrijf.	Koken|Maaltijden|Keuken
+3435	9002,5912	Je zorgt dat een voorstelling of audiovisuele productie technisch en praktisch kan worden uitgevoerd. Dat past bij productieondersteuning voor podiumkunst of film.	Productieondersteuning|Techniek|Podium
+3512	6209,6202	Je helpt gebruikers met ICT-problemen en toepassingen. Dat past bij ICT-ondersteuning en implementatie.	ICT|Gebruikersondersteuning
+3514	6311,6201	Je maakt of onderhoudt websites en online toepassingen. Dat past bij webontwikkeling of webhosting.	Websites|Webbeheer
+3521	5912,9002,6010	Je verzorgt beeld-, geluid- of uitzendtechniek. Dat past bij audiovisuele productieondersteuning of een omroep.	Beeld|Geluid|Techniek
+3522	6110,6120	Je ondersteunt telecommunicatieverbindingen en de bijbehorende techniek. Dat past bij een telecomaanbieder.	Telecommunicatie|Verbindingen
+4132	6311	Je voert gegevens in en controleert of ze correct zijn verwerkt. Dat past bij gegevensverwerking.	Gegevensinvoer|Controle
+4211	64194,5310	Je helpt klanten aan de balie van een bank of postkantoor. De branche hangt af van de diensten die dat kantoor aanbiedt.	Baliediensten|Klanten
+4212	9200	Je begeleidt kansspelen of verwerkt inzetten. Dat past bij een casino of andere kansspelaanbieder.	Kansspelen|Inzetten
+4213	64922	Je verstrekt geldleningen tegen onderpand. Dat past bij kredietverstrekking.	Krediet|Onderpand
+4214	8291	Je helpt openstaande vorderingen te innen. Dat past bij incassodiensten.	Vorderingen|Incasso
+4221	7911,7912,7990	Je adviseert reizigers of organiseert en reserveert reizen. Dat past bij reisbemiddeling, reisorganisatie of toeristische informatie.	Reizen|Reserveren|Advies
+4222	8220	Je neemt vragen of meldingen aan en helpt bellers verder. Deze aansluiting geldt bij een callcenter; een gespecialiseerde meldkamer kan een andere branche hebben.	Telefonisch contact|Hulp|Meldingen
+4223,4225,4226	8211	Je ontvangt bezoekers, verbindt gesprekken door of geeft informatie. Dat past bij ondersteunende kantoordiensten voor andere organisaties.	Ontvangst|Informatie|Contact
+4224,4229	5510	Je ontvangt hotelgasten en helpt met reserveringen of vragen. Dat past bij een hotel.	Hotel|Gastontvangst
+4227	7320	Je verzamelt antwoorden en gegevens voor onderzoek. Dat past bij markt- en opinieonderzoek.	Enquêtes|Onderzoeksgegevens
+4312	6512,64194,8430	Je verwerkt gegevens rond financiële diensten of uitkeringen. De aansluiting hangt af van de financiële instelling of uitvoeringsorganisatie.	Financiële administratie|Uitvoering
+4321	52109	Je verwerkt goederen- en voorraadgegevens in een magazijn. Dat past bij opslag en distributie.	Voorraad|Magazijn|Administratie
+4322	7112,8211	Je plant en bereidt productie- of bouwwerk voor. Deze aansluiting geldt bij een technisch bureau of een organisatie die deze ondersteuning als dienst aanbiedt.	Werkvoorbereiding|Planning|Techniek
+4411	91011	Je helpt bezoekers en ondersteunt het beheer van bibliotheekmaterialen. Dat past bij een bibliotheek.	Bibliotheek|Bezoekers
+4412	5310,53201	Je sorteert of bezorgt post. Dat past bij een postbedrijf.	Post|Sorteren|Bezorgen
+4413	1813,5819	Je controleert teksten en bereidt publicaties voor. Dat past bij de voorbereiding of uitgave van drukwerk.	Teksten|Correctie|Publicaties
+4415	91019,8219	Je ordent documenten en helpt ze te bewaren of terug te vinden. Dat past bij archiefbeheer of documentondersteuning.	Documenten|Archief
+4416	7830	Je ondersteunt personeelsadministratie en personeelsplanning. Deze aansluiting geldt bij een bedrijf dat personeelsdiensten levert.	Personeel|Administratie|Planning
+5111	5110,5010,4939	Je begeleidt reizigers en zorgt voor veiligheid en service tijdens de reis. De branche hangt af van het vervoermiddel.	Reizigers|Service|Veiligheid
+5112	4910,4931	Je begeleidt reizigers in het openbaar vervoer en controleert vervoerbewijzen. Dat past bij personenvervoer per spoor of stadsvervoer.	Openbaar vervoer|Reizigers
+5113	7990,7912	Je informeert en begeleidt bezoekers of reizigers. Dat past bij toeristische dienstverlening of reisorganisatie.	Toerisme|Begeleiding
+5131	56101,5621	Je bedient gasten en helpt bij de inrichting en verzorging van eetgelegenheden. Dat past bij restaurants of catering.	Bediening|Gastvrijheid
+5132	5630	Je bereidt en serveert dranken aan gasten. Dat past bij een café of bar.	Dranken|Gastvrijheid
+5141	96021	Je verzorgt en modelleert het haar van klanten. Dat past bij een kapperszaak.	Haarverzorging|Kapper
+5142	96022	Je verzorgt het uiterlijk en adviseert over persoonlijke verzorging. Dat past bij een schoonheidssalon of vergelijkbare verzorgingspraktijk.	Schoonheidsverzorging|Uiterlijk
+5151	8121,5510	Je organiseert schoonmaak en huishoudelijke werkzaamheden. Dat past bij een schoonmaakbedrijf of een hotelafdeling voor huishoudelijke diensten.	Schoonmaak|Huishoudelijke diensten
+5152,5162,9111	9700	Je ondersteunt een particulier huishouden met huishoudelijke of persoonlijke diensten. Dat past bij een huishouden dat personeel in dienst heeft.	Huishoudelijke hulp|Particuliere diensten
+5153	8110	Je houdt gebouwen bruikbaar en helpt bij praktische facilitaire vragen. Dat past bij gebouwgebonden facilitaire diensten.	Gebouwbeheer|Facilitair
+5161,5169	9609	Je biedt persoonlijke diensten die niet onder een afzonderlijke zorg- of beroepsbranche vallen. Deze SBI-post beschrijft zulke persoonlijke dienstverlening.	Persoonlijke diensten
+5163	9603	Je verzorgt of ondersteunt de uitvaart en de dienstverlening rond overlijden. Dat past bij uitvaartverzorging of een crematorium.	Uitvaart|Verzorging
+5164	9609,91041,93125	Je verzorgt of begeleidt dieren. De aansluiting hangt af van de setting: dierverzorging, dierentuin of manege.	Dierenverzorging|Begeleiding
+5165	8553	Je leert of beoordeelt veilig rijden. Dat past bij rijonderwijs en rijexamens.	Rijvaardigheid|Verkeersveiligheid
+5211,9520	4781,4789	Je verkoopt producten vanuit een kraam of op straat. Dat past bij markt- en straathandel.	Markt|Verkoop
+5212	56102	Je bereidt of verkoopt eten voor directe consumptie op straat. Dat past bij eetkramen en fastfoodverkoop.	Eten|Straatverkoop
+5221,5222,5223	4719	Je verkoopt producten in een winkel of geeft leiding aan winkelmedewerkers. De precieze branche hangt af van het assortiment van de winkel.	Detailhandel|Productadvies|Verkoop
+5230	4711,93299	Je verkoopt toegangsbewijzen of rekent aankopen af. De aansluiting hangt af van de winkel of publiekslocatie waar je werkt.	Kassa|Kaartverkoop
+5241	7490	Je presenteert producten of kleding als model. Dat past bij specialistische dienstverlening voor modellen.	Presentatie|Modellen
+5242,9510	7311	Je brengt producten of campagnes onder de aandacht van publiek. Dat past bij reclame- en promotiediensten.	Promotie|Publiek|Campagnes
+5243	47991	Je verkoopt producten rechtstreeks aan de deur. Dat past bij colportage.	Verkoop|Huis aan huis
+5244	8220	Je benadert klanten telefonisch en verwerkt commerciële vragen. Dat past bij een callcenter of telefonische verkoopdienst.	Telefonische verkoop|Klanten
+5245	4730	Je verkoopt brandstof en helpt klanten bij een tankstation. Dat past bij een benzinestation.	Brandstof|Tankstation
+5246	56102,5629	Je verstrekt eenvoudige maaltijden of snacks aan klanten. Dat past bij fastfoodverkoop of een bedrijfsrestaurant.	Maaltijden|Uitgifte
+5249	7711,82999	Je verhuurt voertuigen of ondersteunt een verkooplocatie. De branche hangt af van de dienst die je aanbiedt.	Verhuur|Dienstverlening
+5311	8891	Je verzorgt en begeleidt kinderen in een opvangsituatie. Dat past bij kinderopvang.	Kinderen|Opvang
+5312	8520,8532,85599	Je helpt leerlingen of ondersteunt leraren tijdens het leren. De aansluiting hangt af van de school of onderwijsdienst waar je werkt.	Leerlingen|Ondersteuning
+5321,5329	8710,86102	Je helpt patiënten of bewoners met dagelijkse verzorging of ondersteunt het zorgproces. Dat past bij een zorginstelling.	Verzorging|Zorgondersteuning
+5322	88101	Je helpt mensen thuis met zorg en dagelijkse activiteiten. Dat past bij thuiszorg.	Thuiszorg|Verzorging
+5411	8425	Je voorkomt en bestrijdt brand en helpt bij incidenten. Dat past bij de brandweer.	Brandweer|Incidenten|Veiligheid
+5412	8424	Je bewaakt de openbare orde en helpt wetten te handhaven. Dat past bij politie.	Politie|Openbare orde
+5413	84232	Je bewaakt en begeleidt mensen in een justitiële inrichting. Dat past bij gevangeniswezen en justitie.	Justitie|Bewaking|Begeleiding
+5414	8010	Je beschermt personen, gebouwen of bezoekers. Dat past bij particuliere beveiliging, ook als een beveiligingsbedrijf op een andere locatie werkt.	Beveiliging|Toezicht
+5419	8424,5221,93111	Je houdt toezicht op veiligheid of begeleidt verkeer en bezoekers. De aansluiting hangt af van je toezichtsgebied en de organisatie waarvoor je werkt.	Veiligheid|Toezicht
+6111	0111,0113	Je teelt en oogst akkerbouwgewassen of groenten. Dat past bij een agrarisch teeltbedrijf in het betreffende gewas.	Teelt|Gewassen|Oogst
+6112	0124,0125	Je teelt en verzorgt fruitgewassen. Dat past bij fruitteelt.	Fruit|Teelt|Oogst
+6113	0130,0119	Je kweekt of verzorgt bloemen, planten en bomen. Dat past bij een kwekerij; tuinonderhoud voor klanten is een afzonderlijke branche.	Planten|Kwekerij|Teelt
+6114	0119	Je verbouwt verschillende gewassen. De gekozen teeltbranche past bij het gewas waarmee je werkt.	Gewassen|Teelt
+6121	0141,0142	Je houdt en verzorgt runderen voor melk of vlees. Dat past bij een rundveehouderij.	Vee|Verzorging
+6122	0147	Je houdt en verzorgt pluimvee. Dat past bij een pluimveebedrijf.	Pluimvee|Verzorging
+6123	01499	Je houdt bijen of andere kleine landbouwhuisdieren. Dat past bij het fokken en houden van overige dieren.	Dierhouderij|Bijen
+6129	0149	Je fokt of houdt dieren die buiten de gebruikelijke rundvee- en pluimveebranche vallen. Dat past bij overige dierhouderij.	Dieren|Fokkerij
+6130	0150	Je combineert gewassenteelt met het houden van dieren. Dat past bij een gemengd landbouwbedrijf.	Landbouw|Teelt|Dierhouderij
+6210	0210,0220	Je beheert bos of oogst hout. Dat past bij bosbouw of exploitatie van bossen.	Bos|Hout|Beheer
+6221	0321,0322	Je kweekt en verzorgt vis of schaaldieren. Dat past bij een kwekerij in zout of zoet water.	Viskweek|Aquacultuur
+6222	0312,0311	Je vangt vis in binnenwateren of kustwateren. De aansluiting hangt af van het water waarin je vist.	Visserij|Vangst
+6223	0311	Je vangt vis op zee. Dat past bij zee- en kustvisserij.	Zeevisserij|Vangst
+6224	0170	Je jaagt of vangt wilde dieren. Dat past bij jacht.	Jacht|Wildbeheer
+7111	4120	Je voert verschillende bouwwerkzaamheden uit of organiseert kleine bouwprojecten. Dat past bij een bouw- en aannemersbedrijf.	Bouw|Uitvoering
+7112	43993	Je metselt of voegt bouwwerken. Dat past bij metsel- en voegwerk.	Metselen|Voegen
+7113	2370	Je bewerkt natuursteen en maakt onderdelen op maat. Dat past bij natuursteenbewerking.	Natuursteen|Bewerking
+7114	4399	Je verwerkt beton en werkt betonnen constructies af. Dat past bij gespecialiseerd bouwwerk.	Beton|Constructies
+7115	4332	Je maakt en monteert houten onderdelen op de bouwplaats. Dat past bij bouwtimmeren.	Timmerwerk|Montage
+7119	43999	Je voert gespecialiseerd werk uit aan de ruwbouw. Dat past bij gespecialiseerde bouwwerkzaamheden.	Ruwbouw|Uitvoering
+7121	4391	Je brengt dakbedekking aan of maakt dakconstructies. Dat past bij dakdekken.	Daken|Dakbedekking
+7122	4333	Je legt vloeren of bekleedt wanden met tegels. Dat past bij afwerking van vloeren en wanden.	Vloeren|Tegels|Afwerking
+7123	4331	Je brengt pleister- en stucwerk aan. Dat past bij stukadoren.	Stucwerk|Afwerking
+7124	4329	Je brengt isolatie aan om warmte, geluid of brand te beheersen. Dat past bij gespecialiseerde bouwinstallatie.	Isolatie|Bouw
+7125	4334	Je plaatst en vervangt glas in gebouwen. Dat past bij glaszetten.	Glas|Montage
+7126,7127	4322	Je installeert en onderhoudt leidingen, sanitair of klimaatinstallaties. Dat past bij loodgieterswerk en installatie van verwarmings- en luchtbehandelingsapparatuur.	Installaties|Leidingen|Klimaat
+7131	4334	Je schildert gebouwen of beschermt oppervlakken. Dat past bij schilderwerk.	Schilderen|Onderhoud
+7132	2561,45204	Je brengt lak- en verflagen aan op producten of voertuigen. De aansluiting hangt af van het oppervlak en product dat je behandelt.	Lak|Oppervlaktebehandeling
+7133	8122	Je reinigt bouwwerken en moeilijk bereikbare oppervlakken. Dat past bij gespecialiseerde reiniging van gebouwen.	Gebouwreiniging|Schoonmaak
+7211	2451,2452,2454	Je maakt gietvormen of giet metalen onderdelen. De aansluiting hangt af van het metaal waarmee je werkt.	Metaalgieten|Vormen
+7212,7213,7214	2511,2562	Je maakt en verbindt metalen onderdelen of constructies. Dat past bij constructiewerk of algemene metaalbewerking.	Metaal|Constructies|Bewerking
+7215	3322,43999	Je monteert hijsconstructies of werkt met kabelverbindingen. De aansluiting hangt af van montage in een industriële of bouwkundige omgeving.	Montage|Kabels|Hijsconstructies
+7221	2550	Je vormt metaal door smeden of persen. Dat past bij metaalvormgeving.	Smeden|Persen|Metaal
+7222	2573	Je maakt en onderhoudt gereedschappen, mallen of matrijzen. Dat past bij gereedschapproductie.	Gereedschap|Matrijzen
+7223,7224	2562	Je bewerkt metalen onderdelen met machines of slijpt ze op maat. Dat past bij algemene metaalbewerking.	Metaalbewerking|Machines|Precisie
+7231	45112,4520	Je onderhoudt en repareert auto's. Dat past bij een garage of gespecialiseerd autoreparatiebedrijf.	Auto's|Onderhoud|Reparatie
+7232	3316	Je onderhoudt en repareert vliegtuigen. Dat past bij vliegtuigonderhoud.	Vliegtuigen|Onderhoud
+7233	3312	Je onderhoudt en repareert industriële of landbouwmachines. Dat past bij machineonderhoud.	Machines|Onderhoud|Reparatie
+7234	9529	Je onderhoudt en repareert fietsen en vergelijkbare vervoermiddelen. Dat past bij reparatie van consumentenartikelen.	Fietsen|Reparatie
+7311	2651,3313	Je maakt of repareert nauwkeurige instrumenten. De aansluiting hangt af van productie of reparatie van het instrument.	Instrumenten|Precisie
+7312	3220,9529	Je maakt, repareert of stemt muziekinstrumenten. Dat past bij instrumentenbouw of reparatie.	Muziekinstrumenten|Maatwerk
+7313	3212	Je bewerkt edelmetalen en stenen en maakt sieraden. Dat past bij de vervaardiging van juweliersartikelen.	Sieraden|Edelmetalen
+7314	2341	Je vormt en bakt voorwerpen van klei. Dat past bij de vervaardiging van aardewerk.	Keramiek|Aardewerk
+7315	2319,2312	Je vormt, snijdt of slijpt glas. Dat past bij glasproductie en glasbewerking.	Glas|Vormen|Bewerking
+7316	74101,2561	Je brengt letters, afbeeldingen of decoraties aan op producten. De aansluiting hangt af van grafische vormgeving of bewerking van het materiaal.	Decoratie|Beeld|Bewerking
+7317	1629	Je maakt voorwerpen van hout, kurk of vlechtmateriaal. Dat past bij ambachtelijke hout- en vlechtwerkproductie.	Hout|Vlechtwerk|Ambacht
+7318	1399,1512	Je maakt ambachtelijke artikelen van textiel of leer. De aansluiting hangt af van het materiaal.	Textiel|Leer|Ambacht
+7319	32999	Je maakt ambachtelijke producten die niet onder een specifiekere productgroep vallen. Deze restbranche is alleen passend wanneer zo'n specifiekere SBI-post ontbreekt.	Ambacht|Vervaardiging
+7321	1813	Je maakt tekst en beeld gereed om gedrukt te worden. Dat past bij prepress en premedia.	Drukvoorbereiding|Tekst en beeld
+7322	1812	Je drukt teksten en afbeeldingen op materiaal. Dat past bij een drukkerij.	Drukken|Drukwerk
+7323	1814	Je bindt boeken of werkt drukwerk af. Dat past bij grafische afwerking.	Drukwerk|Binden|Afwerking
+7411	4321	Je legt elektrische installaties in gebouwen aan. Dat past bij elektrotechnische bouwinstallatie.	Elektriciteit|Installaties
+7412	3314,3324	Je monteert, onderhoudt of repareert elektrische apparatuur. De aansluiting hangt af van installatie of reparatie.	Elektrische apparatuur|Montage|Onderhoud
+7413	4222,3512	Je legt of onderhoudt elektriciteitsnetten en verbindingen. Dat past bij kabelinfrastructuur of netbeheer.	Energienetten|Kabels|Onderhoud
+7421	3313,9521	Je installeert of repareert elektronische apparatuur. De aansluiting hangt af van professioneel gebruik of consumentenelektronica.	Elektronica|Reparatie
+7422	9511,9512,4222	Je installeert of repareert computers, communicatieapparatuur of hun verbindingen. De branche hangt af van het soort apparatuur en de werkzaamheden.	ICT-apparatuur|Installatie|Onderhoud
+7511	1011,1013,47221	Je verwerkt vlees of vis en maakt producten voor verkoop. De aansluiting hangt af van het product en van productie of winkelverkoop.	Vlees of vis|Verwerking
+7512	1071	Je maakt brood of vers banket. Dat past bij een brood- of banketbakkerij.	Brood|Banket|Bakken
+7513	1051	Je verwerkt melk tot zuivelproducten. Dat past bij zuivelproductie.	Melk|Zuivel
+7514	1039	Je verwerkt groente of fruit tot houdbare producten. Dat past bij groente- en fruitverwerking.	Groente en fruit|Verwerking
+7515	71201	Je beoordeelt de kwaliteit van voedingsmiddelen of dranken. Deze aansluiting geldt bij een organisatie die keuringen en controles uitvoert.	Voeding|Kwaliteit|Controle
+7516	1200	Je verwerkt tabak en maakt tabaksproducten. Dat past bij de tabaksindustrie.	Tabak|Verwerking
+7521	1610	Je bewerkt en behandelt hout voor verder gebruik. Dat past bij primaire houtbewerking.	Hout|Bewerking
+7522	3109	Je maakt meubels en werkt houten onderdelen op maat. Dat past bij meubelproductie.	Meubels|Hout|Maatwerk
+7523	1623	Je bedient houtbewerkingsmachines en maakt houten onderdelen. Dat past bij de vervaardiging van timmerwerk.	Hout|Machines|Timmerwerk
+7531,7532,7533	1413	Je maakt, snijdt of herstelt kleding. Dat past bij kledingproductie; herstel voor klanten kan onder reparatie vallen.	Kleding|Patronen|Naaien
+7534	9524,3109	Je bekleedt meubels en vervangt bekleding. De aansluiting hangt af van meubelherstel of productie.	Meubels|Stoffering
+7535	1511	Je bereidt en bewerkt huiden, leer of bont. Dat past bij leerlooien en bontbewerking.	Leer|Bont|Bewerking
+7536	1520,9523	Je maakt of repareert schoenen en lederwaren. De aansluiting hangt af van productie of herstel.	Schoenen|Leer
+7541	4291	Je voert onder water werkzaamheden aan bouwwerken of installaties uit. Deze aansluiting geldt bij civieltechnisch werk onder water.	Duiken|Onderwaterwerk
+7542	4311,0990	Je gebruikt springstoffen bij sloop of winning. De branche hangt af van sloopwerk of mijnbouwondersteuning.	Springstoffen|Sloop|Winning
+7543	71202	Je keurt materialen of producten en controleert de kwaliteit. Dat past bij technische keuring en controle.	Kwaliteit|Keuring|Materialen
+7544	8129	Je bestrijdt ongedierte of ontsmet ruimten en materialen. Dat past bij gespecialiseerde reinigings- en bestrijdingsdiensten.	Ongedierte|Ontsmetting
+7549	32502,2670	Je slijpt en maakt optische hulpmiddelen. De aansluiting hangt af van contactlenzen of andere optische onderdelen.	Optiek|Lenzen|Precisie
+8111	0812,0899	Je wint delfstoffen of werkt in een groeve. De aansluiting hangt af van de grondstof die wordt gewonnen.	Delfstoffen|Winning
+8112	2399	Je bedient installaties die mineralen of gesteente verwerken. Deze aansluiting geldt bij verwerking tot minerale producten.	Mineralen|Verwerking
+8113	0910,4313	Je verricht boringen in de bodem. De aansluiting hangt af van grondonderzoek of ondersteuning van olie- en gaswinning.	Boringen|Bodem
+8114	2361,2351	Je bedient machines voor cement, beton of steenproducten. De aansluiting hangt af van het materiaal dat wordt geproduceerd.	Cement|Steen|Productie
+8121	2410,2562	Je bedient installaties die metaal produceren of bewerken. De aansluiting hangt af van het productieproces.	Metaal|Productie
+8122	2561	Je behandelt metalen oppervlakken en brengt beschermende lagen aan. Dat past bij oppervlaktebehandeling van metaal.	Metaal|Coatings
+8131	2013,2014	Je bedient machines voor chemische productie. De aansluiting hangt af van de stoffen die worden gemaakt.	Chemie|Productie
+8132	2059	Je maakt chemische of fotografische producten. Deze aansluiting geldt voor productie van fotografische chemicaliën of vergelijkbare producten.	Fotografische producten|Chemie
+8141	2219	Je maakt producten van rubber. Dat past bij rubberverwerking.	Rubber|Productie
+8142	2229	Je maakt of bewerkt kunststofproducten. De aansluiting geldt wanneer het niet om een specifiekere kunststofbranche gaat.	Kunststof|Productie
+8143	1721	Je maakt verpakkingen of andere producten van papier en karton. Dat past bij de betreffende papierverwerkende fabriek.	Papier|Karton|Verpakking
+8151	1310	Je bereidt en spint textielvezels. Dat past bij het bewerken en spinnen van vezels.	Textiel|Vezels|Spinnen
+8152	1320,1391	Je maakt stoffen door weven, breien of haken. De aansluiting hangt af van de productietechniek.	Textiel|Stoffen
+8153	1413	Je bedient naaimachines voor kleding. Dat past bij kledingproductie.	Kleding|Naaimachines
+8154	1330	Je bleekt, verft of behandelt textiel. Dat past bij textielveredeling.	Textiel|Veredeling
+8155	1511	Je bedient machines voor het bereiden van leer of bont. Dat past bij leerlooien en bontbewerking.	Leer|Bont|Bewerking
+8156	1520	Je bedient machines die schoenen en schoenonderdelen maken. Dat past bij schoenproductie.	Schoenen|Productie
+8157,9121	96011	Je wast en verzorgt textiel. Dat past bij een wasserij.	Textiel|Wassen
+8159	1392,1399	Je maakt textielproducten met machines. De aansluiting hangt af van het artikel dat wordt geproduceerd.	Textielproducten|Machines
+8160	1089,1091,1107	Je bedient machines voor voedsel, dranken of veevoer. De aansluiting hangt af van het product dat de fabriek maakt.	Voeding|Productie
+8171	1711,1712	Je maakt papierpulp of papier. Dat past bij papier- en pulpproductie.	Papier|Pulp
+8172	16101	Je bedient machines voor zagen en primaire houtbewerking. Dat past bij een houtzagerij.	Hout|Zagen
+8181	2313,2341	Je bedient installaties die glas of aardewerk maken. De aansluiting hangt af van het materiaal.	Glas|Aardewerk|Productie
+8182	3530,35111	Je bedient stoominstallaties of ketels. De aansluiting geldt bij de productie van warmte, stoom of elektriciteit.	Stoom|Energie|Installaties
+8183	8292	Je bedient machines die producten verpakken en etiketteren. Deze aansluiting geldt bij verpakken als dienst voor andere bedrijven.	Verpakken|Etiketteren
+8189	3291	Je maakt borstels met machines. Dat past bij de vervaardiging van borstelwaren.	Borstels|Productie
+8211	2829,2830	Je zet onderdelen van machines en werktuigen in elkaar. De aansluiting hangt af van de machine die je assembleert.	Machines|Assemblage
+8212	2712,2612	Je assembleert elektrische of elektronische onderdelen. De aansluiting hangt af van de apparatuur die wordt gemaakt.	Elektronica|Assemblage
+8219	1623,2223	Je zet onderdelen samen tot houten of kunststofproducten. De aansluiting hangt af van het materiaal en het eindproduct.	Assemblage|Onderdelen
+8311	4910,4920	Je bestuurt treinen of rangeert spoorvoertuigen. De aansluiting hangt af van personen- of goederenvervoer per spoor.	Spoor|Treinen
+8312	5221	Je ondersteunt de veilige beweging van treinen op het spoor. Dat past bij dienstverlening voor vervoer over land.	Spoor|Veiligheid
+8321	53202	Je bezorgt goederen met een motorvoertuig op twee wielen. Dat past bij koeriersdiensten.	Bezorgen|Koeriers
+8322	4932,53202,4941	Je vervoert personen of goederen met een auto of bestelwagen. De aansluiting hangt af van taxi-, bestel- of goederenvervoer.	Vervoer|Chauffeur
+8331	4931,4939	Je vervoert reizigers met een bus of tram. De aansluiting hangt af van stadsvervoer of ander personenvervoer over de weg.	Personenvervoer|Bus|Tram
+8332	4941	Je vervoert goederen met een vrachtwagen. Dat past bij goederenvervoer over de weg.	Goederenvervoer|Vrachtwagen
+8341	0161,0240	Je werkt met mobiele landbouw- of bosbouwmachines. De aansluiting hangt af van landbouwwerk of bosbouwwerk.	Machines|Landbouw|Bosbouw
+8342	4312	Je verplaatst en bewerkt grond met machines. Dat past bij grondverzet.	Grondverzet|Machines
+8343	5224,43999	Je verplaatst lasten met kranen of hijsmiddelen. De aansluiting hangt af van overslagwerk of hijswerk op een bouwplaats.	Hijsen|Kranen|Lasten
+8344	52109	Je verplaatst goederen met een heftruck. Deze aansluiting geldt bij opslag en distributie.	Magazijn|Goederen|Heftruck
+8350	5020,5040	Je ondersteunt het varen en het werk aan boord van schepen. De aansluiting hangt af van zeevaart of binnenvaart.	Scheepvaart|Dekwerk
+9112	8121	Je maakt gebouwen en hun interieur schoon. Deze aansluiting geldt bij schoonmaakdiensten, ook wanneer die op locatie worden uitgevoerd.	Schoonmaak|Gebouwen
+9122	45205,8129	Je reinigt voertuigen van binnen of buiten. De aansluiting hangt af van auto's of andere vervoermiddelen.	Voertuigen|Reiniging
+9123	81221	Je reinigt ramen en glazen gevels. Dat past bij glazenwassen.	Glas|Reiniging
+9129	81229,3700	Je reinigt industriële installaties, gebouwen of riolen. De aansluiting hangt af van gespecialiseerd schoonmaakwerk of rioolreiniging.	Industriële reiniging|Schoonmaak
+9211	0113,0121	Je helpt bij het telen of oogsten van gewassen. De aansluiting hangt af van het gewas waarmee je werkt.	Teelt|Oogst
+9212	0141,0142	Je ondersteunt de verzorging van landbouwhuisdieren. De aansluiting hangt af van het soort vee.	Vee|Verzorging
+9213	0150	Je helpt bij werkzaamheden op een gemengd landbouwbedrijf. Dat past bij teelt in combinatie met dierhouderij.	Landbouw|Ondersteuning
+9214	0130,0113	Je helpt bij het kweken en oogsten van bloemen, planten of groenten. De aansluiting hangt af van het gewas.	Tuinbouw|Gewassen
+9215	0210	Je helpt bij bosbouw en bosonderhoud. Dat past bij bosbouw.	Bos|Onderhoud
+9216	0311,1020	Je helpt bij het vangen, verwerken of sorteren van vis en schaaldieren. De aansluiting hangt af van werk aan boord of visverwerking.	Vis|Verwerking
+9311	0812,0899	Je helpt bij de winning van delfstoffen. De aansluiting hangt af van het materiaal dat wordt gewonnen.	Winning|Delfstoffen
+9312	4211,4291,4312	Je helpt bij de aanleg of het onderhoud van wegen, spoor en waterwerken. De aansluiting hangt af van het bouwwerk.	Infrastructuur|Uitvoering
+9313	4120	Je ondersteunt het werk op een bouwplaats. Dat past bij een bouw- en aannemersbedrijf.	Bouw|Ondersteuning
+9321	8292	Je verpakt en maakt producten gereed voor verzending. Deze aansluiting geldt wanneer verpakking als dienst voor andere bedrijven wordt uitgevoerd.	Verpakken|Producten
+9329	32999	Je ondersteunt het maken van producten. Deze branche past alleen bij sociale werkvoorziening of een bedrijf dat overige, niet specifieker ingedeelde goederen maakt.	Productie|Ondersteuning
+9331	53202	Je bezorgt goederen met een fiets of brommer. Dat past bij koeriersdiensten.	Bezorgen|Koerier
+9332	4939	Je vervoert personen met een door dieren getrokken voertuig. Dat past bij ander personenvervoer over de weg.	Personenvervoer|Koets
+9333	5224,52109,4942	Je verplaatst, laadt of lost goederen. De aansluiting hangt af van overslag, magazijnwerk of verhuizingen.	Goederen|Laden en lossen
+9334	4711	Je vult winkelvoorraden aan en helpt de winkel op orde te houden. Deze aansluiting geldt bij een supermarkt of vergelijkbare winkel.	Winkel|Voorraad
+9411	56102,5629	Je bereidt eenvoudige maaltijden voor directe consumptie. De aansluiting hangt af van fastfood of catering.	Maaltijden|Bereiding
+9412	56101,5629	Je ondersteunt de keuken en verzorgt de afwas of voorbereiding. Dat past bij een restaurant of cateringkeuken.	Keuken|Ondersteuning
+9611	3811	Je zamelt afval in en houdt inzamelpunten bruikbaar. Dat past bij afvalinzameling.	Afval|Inzameling
+9612	3832,4677	Je sorteert herbruikbare materialen of handelt in afvalstoffen. De aansluiting hangt af van recyclingvoorbereiding of handel.	Materialen|Recycling
+9613	8129	Je houdt straten en openbare ruimten schoon. Dat past bij overige reinigingsdiensten.	Straatreiniging|Buitenruimte
+9621	53202,5510,9311	Je bezorgt spullen of helpt bezoekers met bagage en praktische diensten. De aansluiting hangt af van bezorging, hotelservice of sportaccommodaties.	Service|Bezorging
+9622	4339	Je verricht kleine onderhouds- en afwerkingsklussen aan gebouwen. Deze aansluiting geldt bij bouwkundig onderhoud en afwerking.	Onderhoud|Klussen
+9623	82999,77391	Je leest meters af, telt verkeersbewegingen of verzorgt automaten. De aansluiting hangt af van de praktische dienst die jouw organisatie levert.	Meten|Service|Automaten
+9629	93211,5914,90041	Je ontvangt bezoekers en helpt bij recreatieve of culturele activiteiten. De aansluiting hangt af van een pretpark, bioscoop of theater.	Bezoekers|Recreatie|Cultuur

@@ -1,0 +1,51 @@
+{
+  "definition": "Alle landelijke DUO-studentenbroncellen minus de bestaande projectselectie; geen herinterpretatie van filters.",
+  "note": "Restgroep is geen bewijs van woonplaats, nationaliteit, exacte studielocatie of verhuisbereidheid. Ook niet-geselecteerde nulcellen blijven behouden.",
+  "files": {
+    "mbo": {
+      "source": "data/raw/onderwijs/03.-studenten-per-instelling-plaats-sectorkamer-type-mbo-opleiding-niveau-geslacht-2021-2025.csv",
+      "source_sha256": "bc9c66c92974aeeca5e4e8c12f8d7052f088b3bcf8cd8422e46c68fd9d1f693e",
+      "selection": "data/processed/onderwijs/studenten_mbo_friesland.csv",
+      "selection_sha256": "078b726b6cbaf600ea881e1944a76d539525703e6feba3078c86ecc45f63ce3b",
+      "national_cells": 204100,
+      "selected_cells": 6556,
+      "rest_cells": 197544,
+      "partition_verified": true,
+      "rest_value_status": {
+        "positief": 56260,
+        "nul": 103885,
+        "afgeschermd": 37399
+      }
+    },
+    "hbo": {
+      "source": "data/raw/onderwijs/01a.-ingeschrevenen-hbo-2025.csv",
+      "source_sha256": "7cf4307d65250d37f66179f9e34e9be5da80f652d2f2367bb31a02aa8c3a2542",
+      "selection": "data/processed/onderwijs/studenten_hbo_friesland.csv",
+      "selection_sha256": "f5e944e4cd90a01bfcdd278f2c62c83704ea6f6e0a1f4dd4deb971a275a3937e",
+      "national_cells": 22265,
+      "selected_cells": 1520,
+      "rest_cells": 20745,
+      "partition_verified": true,
+      "rest_value_status": {
+        "positief": 17287,
+        "nul": 1860,
+        "afgeschermd": 1598
+      }
+    },
+    "wo": {
+      "source": "data/raw/onderwijs/01b.-ingeschrevenen-wo-domein-wo-2025.csv",
+      "source_sha256": "527df0d9944a071610516bb602aea56de65957821a3dbcace8173f964a21dd0b",
+      "selection": "data/processed/onderwijs/studenten_wo_friesland.csv",
+      "selection_sha256": "1840dae68dc6613f4fa00122337808a00c1b8dffef0346aa429c9697510f5ec5",
+      "national_cells": 15655,
+      "selected_cells": 120,
+      "rest_cells": 15535,
+      "partition_verified": true,
+      "rest_value_status": {
+        "positief": 12480,
+        "afgeschermd": 1528,
+        "nul": 1527
+      }
+    }
+  }
+}

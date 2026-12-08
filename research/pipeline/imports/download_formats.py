@@ -6,14 +6,14 @@ from pathlib import Path
 import pandas as pd
 
 
-def export_formats(source):
+def export_formats(source, *, sep=";"):
     source = Path(source)
-    frame = pd.read_csv(source, sep=';', encoding='utf-8-sig', dtype=str,
+    frame = pd.read_csv(source, sep=sep, encoding='utf-8-sig', dtype=str,
                         keep_default_na=False)
     for column in frame:
         values = frame[column]
         # Identificatiecodes blijven tekst, ook wanneer ze uitsluitend cijfers bevatten.
-        identifier = 'code' in column.lower() or column.upper() == 'GEMEENTENUMMER'
+        identifier = 'code' in column.lower() or column.upper() == 'GEMEENTENUMMER' or column.lower() in ('sbi_aggregatie', 'sbi_oorspronkelijk')
         numeric = values.str.fullmatch(r'-?\d+(?:[,.]\d+)?') | values.eq('')
         if not identifier and numeric.all() and values.ne('').any():
             frame[column] = pd.to_numeric(values.str.replace(',', '.', regex=False), errors='coerce').astype(float)

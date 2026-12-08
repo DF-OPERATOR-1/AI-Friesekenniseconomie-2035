@@ -18,7 +18,10 @@ De openbare websitebestanden staan onder `website/public/data/` en in de build o
 
 | Map | Inhoud |
 |---|---|
-| `raw/cbs/` | CBS ISCO-codelijsten en ISCO–BRC-schakelschema |
+| `raw/cbs/` | CBS ISCO-codelijsten, ISCO–BRC-schakelschema en lokale SBI-bronnen |
+| `raw/cbs/sbi2008/` | Aangeleverde SBI-toelichting met herkomst en hash |
+| `mappings/sbi/` | Beredeneerde SBI-koppelregels en sectienamen |
+| `processed/arbeidsmarkt/` | Afgeleide SBI-voorstellen, CBS-relaties en controleoverzichten |
 | `raw/cbs/archive/` | Eerdere bronvariant, uitsluitend voor herleidbaarheid |
 | `raw/esco/v1.2.1/nl/` | Alle 18 originele Nederlandstalige ESCO-CSV-bestanden |
 | `raw/competentnl/` | CompetentNL-beroepen, opleidingen en competentierelaties |

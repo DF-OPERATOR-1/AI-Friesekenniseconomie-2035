@@ -1,4 +1,15 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { RangeInfo } from './EducationInfo';
+import { HoSource } from './HoOccupations';
+import { ScenarioResults } from './ScenarioResults';
+import { allocateSectorTotals } from './sectorTotals';
+import type { SectorTotalsState } from './sectorTotals';
+import { relevantActivityRows } from './OccupationSectors';
+import { ScenarioSectorTotals } from './ScenarioSectorTotals';
+import { knownScenarioGraduateSources } from './scenarioAvailability';
+import { knownScenarioEmploymentSources } from './sectorTotals';
+import type { EmploymentData } from './SectorEmployment';
+import type { CountsState } from './EducationCounts';
+import { lazy, Suspense, useEffect, useMemo, useState, useCallback } from 'react';
 import { PerceptualChart } from './PerceptualChart';
 import type { OccupationProfile } from '../atlas/model';
 import { searchProfiles } from '../atlas/search';
@@ -8,11 +19,7 @@ import {
   formatScenarioCountInput,
   normalizeScenarioCountInput,
   isSmallAnnualInflow,
-  scenarioResultCopy,
-  scenarioBalanceDisplay,
 } from './scenarioPresentation';
-import { resolveLabourValue, resetLabourValue } from './scenarioLabour';
-import type { LabourSources, LabourOverrides, LabourKey } from './scenarioLabour';
 import { useEducationCounts, selectEducationPopulation } from './EducationCounts';
 import {
   courseCountCodes,
@@ -21,43 +28,38 @@ import {
   courseCodeFamily,
 } from './Education';
 import type { EducationData } from './Education';
-import { loadMatches } from './MboMatches';
+import { loadMatches, MboSource } from './MboMatches';
 import type { MboRelation } from './MboMatches';
 import type { EducationType } from './educationTrendData';
 import {
+  SCENARIO_DEFAULTS,
   linkedScenarioCourses,
-  educationBaseline,
+  scenarioCourseIncluded,
   educationCountsAtYear,
-  availableScenarioProfiles,
   parseAssumption,
   courseAllocation,
-  projectGraduates,
   aggregateProjections,
+  scenarioInflowTotals,
   addIntervals,
-  scenarioAI,
-  calculateMarket,
-  selectScenarios,
-  SCENARIOS,
   formatInterval,
+  scenarioAI,
+  calculateScenarioMarket,
+  selectScenarios,
 } from './scenario2035';
 import type { ScenarioEducation, AllocationOverrides } from './scenario2035';
+import { restCourseBaseline, studentTrendGrowth } from './restStudents2035';
+import type { RestStudentData } from './restStudents2035';
+import { projectGraduateScope } from './graduateScenario';
 const ForecastChart = lazy(() =>
   import('./ScenarioForecastChart').then((module) => ({
     default: module.ScenarioForecastChart,
   })),
 );
-const EMPTY_LABOUR = {
-  stock: '',
-  outflow: '',
-  demand: '',
-  effect: '0',
-  junior: false,
-  related: '',
-  shortage: '',
-  confirmed: false,
-  reason: '',
+const DEFAULT_SCENARIO = {
+  share: '100',
+  growth: '',
 };
-type LabourForm = typeof EMPTY_LABOUR;
+type ScenarioSettings = typeof DEFAULT_SCENARIO;
 function PercentageInput({
   value,
   onChange,
@@ -181,38 +183,80 @@ function NumberField({
     </label>
   );
 }
-export function ScenarioExplorer({
-  profiles,
-  labourSources = {},
-}: {
-  profiles: OccupationProfile[];
-  labourSources?: LabourSources;
-}) {
+export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }) {
   const [selected, setSelected] = useState(''),
     [query, setQuery] = useState(''),
     [group, setGroup] = useState('');
   const [searchOpen, setSearchOpen] = useState(true);
+  const [settingsByProfile, setSettingsByProfile] = useState<
+    Record<string, ScenarioSettings>
+  >({});
+  const [sourceTotals, setSourceTotals] = useState<Record<string, SectorTotalsState>>(
+    {},
+  );
+  const settings = settingsByProfile[selected] ?? DEFAULT_SCENARIO;
+  const setSetting = <K extends keyof ScenarioSettings>(
+    key: K,
+    value: ScenarioSettings[K],
+  ) =>
+    setSettingsByProfile((current) => ({
+      ...current,
+      [selected]: { ...(current[selected] ?? DEFAULT_SCENARIO), [key]: value },
+    }));
+  const onSectorTotals = useCallback(
+    (totals: SectorTotalsState) =>
+      setSourceTotals((current) => ({ ...current, [selected]: totals })),
+    [selected],
+  );
   const [courseFilter, setCourseFilter] = useState<EducationType | ''>('');
   const [courseQuery, setCourseQuery] = useState('');
   const [editingEducation, setEditingEducation] = useState(false);
-  const [sourceYear, setSourceYear] = useState('');
   const [explanationTarget, setExplanationTarget] = useState<HTMLDivElement | null>(
     null,
   );
   const [sources, setSources] = useState<{
       local: ScenarioEducation[];
+      national: ScenarioEducation[];
     } | null>(null),
     [sourceError, setSourceError] = useState(false);
   const mbo = useEducationCounts('mbo'),
     hbo = useEducationCounts('hbo'),
     wo = useEducationCounts('wo');
-  const [growth, setGrowth] = useState('0'),
-    [regional, setRegional] = useState('100'),
-    [tolerance] = useState('5');
+  const [restData, setRestData] = useState<RestStudentData | null>(null);
+  const [restError, setRestError] = useState(false);
+  const [studentGrowthOverrides, setStudentGrowthOverrides] = useState<
+    Record<string, string>
+  >({});
+  const [arrivalShare, setArrivalShare] = useState(
+    String(SCENARIO_DEFAULTS.arrivalShare),
+  );
+  const [localStudentShare, setLocalStudentShare] = useState(
+    String(SCENARIO_DEFAULTS.stayShare),
+  );
+  const [localStudentGrowth, setLocalStudentGrowth] = useState<Record<string, string>>(
+    {},
+  );
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${import.meta.env.BASE_URL}data/atlas/restgroep_afgestudeerden.json`, {
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) throw Error();
+        return response.json() as Promise<RestStudentData>;
+      })
+      .then((data) => {
+        if (data.schema_version !== 1 || data.unit !== 'diplomaregistraties')
+          throw Error();
+        setRestData(data);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setRestError(true);
+      });
+    return () => controller.abort();
+  }, []);
   const [allocations, setAllocations] = useState<AllocationOverrides>({});
   const [excluded, setExcluded] = useState<Record<string, boolean>>({});
-  const [labourCases] = useState<Record<string, LabourForm>>({});
-  const [labourOverrides, setLabourOverrides] = useState<LabourOverrides>({});
   useEffect(() => {
     const controller = new AbortController();
     Promise.all([
@@ -223,8 +267,15 @@ export function ScenarioExplorer({
         return response.json() as Promise<EducationData>;
       }),
       loadMatches(),
+      fetch(
+        `${import.meta.env.BASE_URL}data/atlas/scenario_opleidingen_landelijk.json`,
+        { signal: controller.signal },
+      ).then((response) => {
+        if (!response.ok) throw Error();
+        return response.json() as Promise<{ courses: ScenarioEducation[] }>;
+      }),
     ])
-      .then(([data, matches]) => {
+      .then(([data, matches, national]) => {
         if (controller.signal.aborted) return;
         const local = data.courses.map((course) => {
           const countCodes = courseCountCodes(data, course);
@@ -251,198 +302,359 @@ export function ScenarioExplorer({
               course.education_type === 'mbo'
                 ? matches.relations
                     .filter((row: MboRelation) => codes.includes(row.code))
-                    .map((row: MboRelation) => ({ code: row.isco, kind: 'VOORSTEL' }))
+                    .map((row: MboRelation) => ({
+                      code: row.isco,
+                      kind: 'INHOUDELIJK',
+                    }))
                 : course.occupations,
           };
         });
-        setSources({ local });
+        setSources({ local, national: national.courses });
       })
       .catch(() => {
         if (!controller.signal.aborted) setSourceError(true);
       });
     return () => controller.abort();
   }, []);
-  const availableProfiles = useMemo(
+  const [employmentData, setEmploymentData] = useState<EmploymentData | null>(null);
+  const [employmentError, setEmploymentError] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${import.meta.env.BASE_URL}data/atlas/microcbs_werkgelegenheid.json`, {
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) throw Error('Werkendencijfers niet beschikbaar');
+        return response.json() as Promise<EmploymentData>;
+      })
+      .then(setEmploymentData)
+      .catch(() => {
+        if (!controller.signal.aborted) setEmploymentError(true);
+      });
+    return () => controller.abort();
+  }, []);
+  const graduateStates = [mbo[1], hbo[1], wo[1]];
+  const eligibilityError =
+    sourceError ||
+    employmentError ||
+    restError ||
+    graduateStates.some((state) => state.state === 'error');
+  const eligibilityReady = Boolean(
+    sources &&
+    restData &&
+    employmentData &&
+    graduateStates.every((state) => state.state === 'ready'),
+  );
+  const linkedByProfile = useMemo(
     () =>
-      sources
-        ? availableScenarioProfiles(profiles, sources.local).filter(
-            (row) => row.map_exposure !== null && row.ai_complementarity.value !== null,
-          )
-        : [],
+      new Map(
+        profiles.map((profile) => [
+          profile.isco_code,
+          sources
+            ? linkedScenarioCourses(
+                sources.local,
+                sources.national,
+                profile.isco_code,
+                true,
+                true,
+              )
+            : [],
+        ]),
+      ),
     [profiles, sources],
   );
+  const availableProfiles = useMemo(() => {
+    if (
+      !sources ||
+      !restData ||
+      !employmentData ||
+      !graduateStates.every((state) => state.state === 'ready')
+    )
+      return [];
+    // Indexeer de grote DUO-tabellen eenmaal; zoek niet per beroep de hele CSV door.
+    const byCode = new Map<string, Map<string, CountsState['rows']>>();
+    (['mbo', 'hbo', 'wo'] as const).forEach((type, i) => {
+      const rows = new Map<string, CountsState['rows']>();
+      const field =
+        type === 'mbo' ? 'Erkende opleiding code' : 'OPLEIDINGSCODE ACTUEEL';
+      for (const row of graduateStates[i].rows) {
+        const code = row[field];
+        const values = rows.get(code) ?? [];
+        values.push(row);
+        rows.set(code, values);
+      }
+      byCode.set(type, rows);
+    });
+    const courseCache = new Map<string, boolean>();
+    const hasInflow = (course: ReturnType<typeof linkedScenarioCourses>[number]) => {
+      const cached = courseCache.get(course.key);
+      if (cached !== undefined) return cached;
+      const year = Number(
+        Object.keys(restData.levels[course.type].years).sort().at(-1),
+      );
+      const outside = restCourseBaseline(restData, course, year);
+      const outsideFirst = restCourseBaseline(restData, course, 2021);
+      const codes = Array.isArray(course.countCodes)
+        ? course.countCodes
+        : [course.countCodes ?? course.code];
+      const rows = selectEducationPopulation(
+        codes.flatMap((code) => byCode.get(course.type)?.get(code) ?? []),
+        course.type,
+        course.countCodes ?? course.code,
+        course.countScopes,
+      );
+      const atYear = (value: number) =>
+        !course.localYear
+          ? { year: value, lower: 0, upper: 0 }
+          : educationCountsAtYear(
+              rows,
+              course.type,
+              course.countCodes ?? course.code,
+              value,
+              course.countPeriods,
+            );
+      const known = knownScenarioGraduateSources(
+        atYear(year),
+        atYear(2021),
+        outside,
+        outsideFirst,
+      );
+      courseCache.set(course.key, known);
+      return known;
+    };
+    return profiles.filter(
+      (profile) =>
+        !profile.cbs_relevance &&
+        profile.map_exposure !== null &&
+        profile.ai_complementarity.value !== null &&
+        knownScenarioEmploymentSources(
+          relevantActivityRows(
+            profile.sectors ?? [],
+            profile.esco_sector_suggestions ?? [],
+          ),
+          employmentData.records,
+        ) &&
+        (linkedByProfile.get(profile.isco_code) ?? []).some(hasInflow),
+    );
+  }, [
+    profiles,
+    sources,
+    restData,
+    employmentData,
+    linkedByProfile,
+    mbo[1].state,
+    mbo[1].rows,
+    hbo[1].state,
+    hbo[1].rows,
+    wo[1].state,
+    wo[1].rows,
+  ]);
   const profile = availableProfiles.find((row) => row.isco_code === selected);
   const options = searchProfiles(availableProfiles, query).filter(
     (row) => !group || row.isco_code.startsWith(group),
   );
-  const linked = useMemo(
-    () =>
-      sources && profile
-        ? linkedScenarioCourses(sources.local, [], selected).filter(
-            (course) => course.localYear,
-          )
-        : [],
-    [sources, profile, selected],
-  );
+  const linked = profile ? (linkedByProfile.get(selected) ?? []) : [];
   const local = linked;
   const availableCounts = (type: EducationType) =>
     type === 'mbo' ? mbo : type === 'hbo' ? hbo : wo;
-  const globalGrowth = parseAssumption(growth, -100, 100),
-    share = parseAssumption(regional, 0, 100);
-  const modelRows = useMemo(
-    () =>
-      local.map((course) => {
-        const entry = availableCounts(course.type)[1];
-        const codes = course.countCodes ?? course.code;
-        const selectedRows = (rows: typeof entry.rows) =>
-          selectEducationPopulation(rows, course.type, codes, course.countScopes);
-        const baseline =
-          entry.state === 'ready'
-            ? educationBaseline(
-                selectedRows(entry.rows),
-                course.type,
-                codes,
-                course.countPeriods,
-              )
-            : null;
-        const studentEntry = availableCounts(course.type)[0];
-        const students =
-          studentEntry.state === 'ready' && baseline
-            ? educationCountsAtYear(
-                selectedRows(studentEntry.rows),
-                course.type,
-                codes,
-                baseline.year,
-                course.countPeriods,
-              )
-            : null;
-        const rate = parseAssumption(growth, -100, 100);
-        const allocation = courseAllocation(course, selected, allocations);
-        const included = !excluded[`${selected}:${course.key}`];
-        const projection =
-          included &&
-          baseline &&
-          rate !== null &&
-          share !== null &&
-          globalGrowth !== null &&
-          allocation.value !== null &&
-          !allocation.error
-            ? projectGraduates(baseline, rate, allocation.value, share)
-            : null;
-        return {
-          course,
-          baseline,
-          students,
-          studentState: studentEntry.state,
-          rate,
-          allocation,
-          included,
-          projection,
-          state: entry.state,
-        };
-      }),
-    [linked, mbo, hbo, wo, growth, selected, allocations, excluded, regional],
-  );
-  const visibleCourses = filterScenarioCourses(modelRows, courseFilter, courseQuery);
-  const sourceYears = [
-    ...new Set(
-      ['mbo', 'hbo', 'wo']
-        .flatMap((type) =>
-          availableCounts(type as EducationType)[1].rows.map((row) => row.Jaar),
-        )
-        .filter(
-          (year) =>
-            /^20\d{2}$/.test(year) && Number(year) >= 2021 && Number(year) <= 2025,
-        ),
-    ),
-  ]
-    .sort()
-    .reverse();
-  const displayCourses = visibleCourses.map((row) => {
-    if (!sourceYear) return { ...row, displayYear: row.baseline?.year };
-    const codes = row.course.countCodes ?? row.course.code;
-    const selectedCounts = (index: number) => {
-      const entry = availableCounts(row.course.type)[index];
-      return entry.state === 'ready'
-        ? educationCountsAtYear(
-            selectEducationPopulation(
-              entry.rows,
+  const baseModelRows = linked.map((course) => ({
+    course,
+    allocation: courseAllocation(course, selected, allocations),
+    included: scenarioCourseIncluded(course, selected, excluded),
+    state: availableCounts(course.type)[1].state,
+  }));
+  const arrivalRate = parseAssumption(arrivalShare, 0, 100);
+  const localStudentRate = parseAssumption(localStudentShare, 0, 100);
+  const restRows = baseModelRows.map((row) => {
+    const baseYear = restData
+      ? Number(Object.keys(restData.levels[row.course.type].years).sort().at(-1))
+      : 2024;
+    const baseline = restData
+      ? restCourseBaseline(restData, row.course, baseYear)
+      : null;
+    const first = restData ? restCourseBaseline(restData, row.course, 2021) : null;
+    const trend = studentTrendGrowth(first, baseline);
+    const rate =
+      studentGrowthOverrides[row.course.key] !== undefined
+        ? parseAssumption(studentGrowthOverrides[row.course.key], -100)
+        : (trend?.value ?? null);
+    const projection = row.included
+      ? projectGraduateScope(baseline, rate, row.allocation.value, arrivalRate)
+      : null;
+    const entry = availableCounts(row.course.type)[1];
+    const localCounts = (year: number) =>
+      !row.course.localYear
+        ? { year, lower: 0, upper: 0 }
+        : entry.state === 'ready'
+          ? educationCountsAtYear(
+              selectEducationPopulation(
+                entry.rows,
+                row.course.type,
+                row.course.countCodes ?? row.course.code,
+                row.course.countScopes,
+              ),
               row.course.type,
-              codes,
-              row.course.countScopes,
-            ),
-            row.course.type,
-            codes,
-            Number(sourceYear),
-            row.course.countPeriods,
-          )
-        : null;
-    };
+              row.course.countCodes ?? row.course.code,
+              year,
+              row.course.countPeriods,
+            )
+          : null;
+    const localStudents = localCounts(baseYear);
+    const localFirst = localCounts(2021);
+    const localTrend = studentTrendGrowth(localFirst, localStudents);
+    const localRate =
+      localStudentGrowth[row.course.key] !== undefined
+        ? parseAssumption(localStudentGrowth[row.course.key], -100)
+        : (localTrend?.value ?? null);
+    const localProjection = row.included
+      ? projectGraduateScope(
+          localStudents,
+          localRate,
+          row.allocation.value,
+          localStudentRate,
+        )
+      : null;
+    const localAllocated = localProjection?.at(-1)?.inflow ?? null;
+    const allocated = projection?.at(-1)?.inflow ?? null;
     return {
       ...row,
-      baseline: selectedCounts(1),
-      students: selectedCounts(0),
-      displayYear: Number(sourceYear),
+      baseYear,
+      localProjection,
+      outsideProjection: projection,
+      projection: aggregateProjections(
+        [localProjection, projection].filter((part) => part !== null),
+      ),
+      projectionComplete: localProjection !== null && projection !== null,
+      key: row.course.key,
+      course: row.course,
+      first,
+      trend,
+      rate,
+      localStudents,
+      localFirst,
+      localTrend,
+      localRate,
+      localAllocated,
+      baseline,
+      allocated,
+      included: row.included,
     };
   });
-  const included = modelRows.filter((row) => row.included),
-    projected = included.filter((row) => row.projection);
-  const complete = included.length > 0 && projected.length === included.length;
-  const points = aggregateProjections(projected.map((row) => row.projection!));
-  const last = points?.at(-1),
-    cumulative = points ? addIntervals(points.map((point) => point.inflow)) : null;
-  const ai = profile ? scenarioAI(profiles, profile) : null;
-  const labourValues = Object.fromEntries(
-    (['stock', 'outflow', 'demand'] as const).map((key) => [
-      key,
-      resolveLabourValue(
-        labourSources[selected]?.[key],
-        labourOverrides[selected]?.[key],
-      ),
-    ]),
-  ) as Record<LabourKey, ReturnType<typeof resolveLabourValue>>;
-  const labour = {
-    ...(labourCases[selected] ?? EMPTY_LABOUR),
-    stock: labourValues.stock.value,
-    outflow: labourValues.outflow.value,
-    demand: labourValues.demand.value,
-  };
-  const setLabourValue = (key: LabourKey, value: string) =>
-    setLabourOverrides((current) => ({
-      ...current,
-      [selected]: { ...current[selected], [key]: value },
-    }));
-  const market = complete
-    ? calculateMarket(
-        {
-          source: Object.values(labourValues).every((value) => value.origin === 'data')
-            ? 'data'
-            : 'user',
-          stock: parseAssumption(labour.stock),
-          outflow: parseAssumption(labour.outflow),
-          demand: parseAssumption(labour.demand),
-          tolerance: parseAssumption(tolerance, 0, 100),
-          aiEffect: parseAssumption(labour.effect, -100, 100),
-        },
-        cumulative,
-      )
+  const modelRows = restRows.map((row) => ({
+    ...row,
+    baseline: row.localStudents,
+    rate: row.localRate,
+  }));
+  const restIncluded = restRows.filter((row) => row.included);
+  const graduateSourceYears = [
+    ...new Set(restIncluded.map((row) => row.baseYear)),
+  ].sort();
+  const graduateYearLabel = graduateSourceYears.length
+    ? graduateSourceYears.length === 1
+      ? String(graduateSourceYears[0])
+      : `${graduateSourceYears[0]}–${graduateSourceYears.at(-1)}`
+    : 'Bronjaar onbekend';
+
+  const localStudentRows = restIncluded.filter((row) => row.localStudents);
+  const outsideStudentRows = restIncluded.filter((row) => row.baseline);
+  const localStudentTotal = localStudentRows.length
+    ? addIntervals(localStudentRows.map((row) => row.localStudents!))
     : null;
-  const related = availableProfiles.find(
-    (row) => row.isco_code === labour.related && row.isco_code !== selected,
+  const outsideStudentTotal = outsideStudentRows.length
+    ? addIntervals(outsideStudentRows.map((row) => row.baseline!))
+    : null;
+
+  const historicalRows = restIncluded.filter(
+    (row) => row.trend && row.first && row.baseline,
   );
+  const weightedGrowth = (rows: typeof restRows, isLocal: boolean) => {
+    const weight = rows.reduce((sum, row) => {
+      const first = isLocal ? row.localFirst : row.first;
+      return sum + (first!.lower + first!.upper) / 2;
+    }, 0);
+    return weight
+      ? {
+          value:
+            rows.reduce((sum, row) => {
+              const first = isLocal ? row.localFirst : row.first;
+              return (
+                sum +
+                ((isLocal ? row.localTrend! : row.trend!).value *
+                  (first!.lower + first!.upper)) /
+                  2
+              );
+            }, 0) / weight,
+        }
+      : null;
+  };
+  const historicalGrowth = weightedGrowth(historicalRows, false);
+  const localHistoricalRows = restIncluded.filter(
+    (row) => row.localTrend && row.localFirst && row.localStudents,
+  );
+  const localHistoricalGrowth = weightedGrowth(localHistoricalRows, true);
+
+  const visibleCourses = filterScenarioCourses(modelRows, courseFilter, courseQuery);
+  const displayCourses = visibleCourses.map((row) => ({
+    ...row,
+    displayYear: row.baseYear,
+  }));
+  const included = modelRows.filter((row) => row.included);
+  const {
+    points,
+    cumulative,
+    missingCount: missingInflowCount,
+  } = scenarioInflowTotals(modelRows);
+  const invalidInflowInput =
+    arrivalRate === null ||
+    localStudentRate === null ||
+    included.some(
+      (row) =>
+        row.allocation.value === null ||
+        (studentGrowthOverrides[row.course.key] !== undefined &&
+          parseAssumption(studentGrowthOverrides[row.course.key], -100) === null) ||
+        (localStudentGrowth[row.course.key] !== undefined &&
+          parseAssumption(localStudentGrowth[row.course.key], -100) === null),
+    );
+  const inflowReady = cumulative !== null && !invalidInflowInput;
+  const totals = sourceTotals[selected];
+  const allocated = allocateSectorTotals(
+    totals ?? null,
+    parseAssumption(settings.share, 0, 100),
+  );
+  const stock = allocated?.stock ?? null;
+  const outflow = allocated?.outflow ?? null;
+  const sourceReady = Boolean(totals?.ready && totals.selectedCount > 0);
+  const growth =
+    settings.growth === ''
+      ? (totals?.annualGrowth ?? 0)
+      : parseAssumption(settings.growth, -100, 100);
+  const market =
+    inflowReady && sourceReady
+      ? calculateScenarioMarket(stock, outflow, cumulative, growth, 5, 0, 'annual')
+      : null;
+  const ai = profile ? scenarioAI(profiles, profile) : null;
   const scenarios = ai
-    ? selectScenarios(market, ai, last?.inflow ?? null, {
-        juniorAutomation: labour.junior,
-        relatedCode: related?.isco_code ?? '',
+    ? selectScenarios(market, ai, points?.at(-1)?.inflow ?? null, {
+        juniorAutomation: false,
+        relatedCode: '',
         selectedCode: selected,
-        relatedShortage: parseAssumption(labour.shortage),
-        relatedConfirmed: labour.confirmed,
+        relatedShortage: null,
+        relatedConfirmed: false,
       })
     : null;
-  const resultCopy = scenarios?.main
-    ? scenarioResultCopy(scenarios.main.id, ai!)
-    : null;
-  const balanceDisplay = market ? scenarioBalanceDisplay(market) : null;
+  const reason = !inflowReady
+    ? 'Voor de opleidingsinstroom ontbreken nog geldige cijfers of aannames.'
+    : !sourceReady
+      ? 'Selecteer ten minste één SBI-activiteit met beschikbare broncijfers.'
+      : parseAssumption(settings.share, 0, 100) === null
+        ? 'Vul het beroepsaandeel hierboven in.'
+        : !stock || !outflow
+          ? !stock
+            ? 'Controleer de SBI-selectie: er ontbreken werkendencijfers of er zijn overlappende broncodes.'
+            : 'Vul een eigen uitstroomraming in voor deze SBI-selectie.'
+          : growth === null
+            ? 'Vul een jaarlijkse groei of afname tussen −100 en 100% in.'
+            : 'De uitstroom kan niet groter zijn dan het aantal werkenden.';
   return (
     <section className="container section scenario-page future-page">
       <p className="eyebrow">Toekomstverkenning Fryslân</p>
@@ -451,7 +663,8 @@ export function ScenarioExplorer({
       </h1>
       <p className="scenario-intro">
         We combineren gegevens over opleidingen, arbeidsmarkt en AI om mogelijke
-        ontwikkelingen richting 2035 in beeld te brengen.
+        ontwikkelingen richting 2035 in beeld te brengen. Je kunt alleen beroepen kiezen
+        waarvoor instroom- en uitstroomcijfers beschikbaar zijn.
       </p>
       <div
         className="research-controls scenario-selection"
@@ -464,7 +677,7 @@ export function ScenarioExplorer({
             id="scenario-occupation-search"
             type="search"
             value={query}
-            placeholder="Bijvoorbeeld verpleegkundigen of 2221"
+            placeholder="Zoek een beroep of ISCO-code"
             aria-expanded={searchOpen}
             aria-controls="scenario-occupation-results"
             autoComplete="off"
@@ -527,11 +740,11 @@ export function ScenarioExplorer({
             ))}
           </select>
         </label>
-        {searchOpen && sources && (
+        {searchOpen && eligibilityReady && (
           <div id="scenario-occupation-results" className="scenario-search-results">
             <p className="scenario-assumption" role="status">
               {options.length
-                ? `${options.length} beroepsgroepen met gekoppelde opleidingen in Fryslân beschikbaar. Kies een beroep:`
+                ? `${options.length} beroepsgroepen beschikbaar. Kies een beroep:`
                 : 'Geen beroepen gevonden binnen dit filter.'}
             </p>
             <ul aria-label="Gevonden beroepen">
@@ -555,31 +768,31 @@ export function ScenarioExplorer({
           </div>
         )}
       </div>
-      {!sources && !sourceError && (
-        <p role="status">Friese opleidingen en beroepsgroepen laden…</p>
+      {!eligibilityReady && !eligibilityError && (
+        <p role="status">Cijfers voor instroom en uitstroom laden…</p>
       )}
-      {sourceError && (
+      {eligibilityError && (
         <p role="alert">
-          De Friese opleidingsgegevens konden niet worden geladen. Vernieuw de pagina om
-          het opnieuw te proberen.
+          De cijfers voor instroom en uitstroom konden niet worden geladen. Vernieuw de
+          pagina om het opnieuw te proberen.
         </p>
       )}
-      {sources && profiles.length > 0 && !availableProfiles.length && (
+      {eligibilityReady && profiles.length > 0 && !availableProfiles.length && (
         <p role="status">
-          Er zijn geen beroepsgroepen met een beschikbaar AI-profiel en gekoppelde mbo-,
-          hbo- of wo-opleidingen in de Friese DUO-selectie beschikbaar.
+          Er zijn geen beroepsgroepen waarvoor zowel instroom als uitstroom beschikbaar
+          is.
         </p>
       )}
       {!profile && (
         <aside className="scenario-search-intro">
           <h2>Wat laat deze verkenning zien?</h2>
           <p>
-            Brongegevens vormen de basis. Met een rekentool laten we zien hoe een beroep
-            zich richting 2035 kan ontwikkelen.
+            Bekijk de mogelijke instroom vanuit opleidingen en de broncijfers voor
+            werkenden en verwachte uitstroom. De SBI-selectie pas je zelf aan.
           </p>
         </aside>
       )}
-      {profile && ai && (
+      {profile && (
         <>
           <section
             className="scenario-profession-card"
@@ -604,172 +817,191 @@ export function ScenarioExplorer({
             className="profile-section scenario-explore"
             aria-labelledby="scenario-explore-title"
           >
-            <h2 id="scenario-explore-title">Rekentool arbeidsmarktbeeld 2035</h2>
+            <h2 id="scenario-explore-title">
+              Scenarioberekening instroom en uitstroom
+            </h2>
             <div className="scenario-workspace-block scenario-education-summary">
               <div className="scenario-block-heading">
-                <h3>Instroom vanuit opleidingen</h3>
-                <span className="scenario-badge">Rekentool · DUO</span>
+                <h3>Instroom vanuit studie</h3>
               </div>
-              <p className="scenario-assumption">
-                Berekende potentiële instroom in 2035
-              </p>
-              <p className="scenario-inflow-value" aria-live="polite">
-                <strong>
-                  {isSmallAnnualInflow(last?.inflow ?? null)
-                    ? 'minder dan 1'
-                    : formatInterval(last?.inflow ?? null)}
-                </strong>{' '}
-                <span>per jaar</span>
-              </p>
-              <div className="scenario-inflow-extra">
-                <div className="scenario-input-grid">
-                  <NumberField
-                    label="Jaarlijkse groei afgestudeerden"
-                    suffix="%"
-                    value={growth}
-                    min={-100}
-                    max={100}
-                    onChange={setGrowth}
-                    help="Bij 0% blijft het aantal afgestudeerden elk jaar gelijk. Dit geldt voor alle gekozen opleidingen."
-                  />
-                  <NumberField
-                    label="Welk deel blijft in Fryslân?"
-                    suffix="%"
-                    value={regional}
-                    max={100}
-                    onChange={setRegional}
-                    help="Bij 100% rekenen we met alle afgestudeerden. Kies een lager percentage als je verwacht dat een deel buiten Fryslân gaat werken."
-                  />
-                </div>
-                {(globalGrowth === null || share === null) && (
-                  <p role="alert">
-                    Vul een groei tussen −100 en 100% en een beschikbaar aandeel tussen
-                    0 en 100% in.
-                  </p>
-                )}
-              </div>
-              <details className="scenario-inflow-settings">
-                <summary>Hoe is dit berekend?</summary>
-                <p>
-                  We gebruiken de meest recente DUO-cijfers om te berekenen hoeveel
-                  mensen tot 2035 afstuderen. Daarbij houden we rekening met de
-                  verwachte jaarlijkse groei, het aandeel dat in dit beroep gaat werken
-                  en hoeveel daarvan beschikbaar komt voor Fryslân.
-                </p>
-                <div className="scenario-calculation-example">
-                  <h4>Berekening voor {profile.title}</h4>
-                  <p className="scenario-assumption">
-                    We tonen afgeronde aantallen en percentages. Voor de berekening
-                    gebruiken we de precieze waarden.
-                  </p>
-                  <ul>
-                    {modelRows
-                      .filter((row) => row.included)
-                      .map(({ course, baseline, rate, allocation, projection }) => (
-                        <li key={course.key}>
-                          <strong>{course.name}</strong>
-                          {baseline &&
-                          rate !== null &&
-                          allocation.value !== null &&
-                          share !== null &&
-                          projection ? (
-                            <>
-                              <p>
-                                {formatInterval(baseline)} × (1 +{' '}
-                                {formatScenarioPercentage(rate)} / 100)
-                                <sup>{2035 - baseline.year}</sup> × (
-                                {formatScenarioPercentage(allocation.value)} / 100) × (
-                                {formatScenarioPercentage(share)} / 100) ≈{' '}
-                                <strong>
-                                  {isSmallAnnualInflow(projection.at(-1)!.inflow)
-                                    ? 'minder dan 1'
-                                    : formatInterval(projection.at(-1)!.inflow)}{' '}
-                                  per jaar
-                                </strong>
-                              </p>
-                              <small>
-                                DUO-afgestudeerden {baseline.year} × groei tot 2035 ×
-                                aandeel richting dit beroep × beschikbaarheid voor
-                                Fryslân.
-                              </small>
-                            </>
-                          ) : (
-                            <p>
-                              De berekening is nog niet mogelijk: er ontbreken geldige
-                              broncijfers of instellingen.
-                            </p>
-                          )}
-                        </li>
-                      ))}
-                  </ul>
-                  <p>
-                    <strong>Instroom in 2035:</strong> de som van de meetellende
-                    opleidingen ≈ {formatInterval(last?.inflow ?? null)} personen per
-                    jaar.
-                  </p>
-                  <p>
-                    <strong>Cumulatieve instroom:</strong> de jaarlijkse instroom
-                    opgeteld over 2025–2035 ≈ {formatInterval(cumulative)} personen.
-                  </p>
-                  {!complete && (
-                    <p className="scenario-assumption">
-                      De uitkomsten zijn nog onvolledig.
+              <div className="scenario-aligned-columns">
+                <div className="scenario-aligned-column">
+                  <article className="education-summary-card">
+                    <h3>Geschatte instroom</h3>
+                    <p className="education-summary-value">
+                      {isSmallAnnualInflow(cumulative)
+                        ? 'minder dan 1'
+                        : formatInterval(cumulative)}
                     </p>
-                  )}
+                    <RangeInfo range={cumulative} />
+                    <p className="education-summary-scope">2035</p>
+                  </article>
+                  <div className="scenario-cumulative-trend">
+                    {points ? (
+                      <Suspense fallback={<p role="status">Trend laden…</p>}>
+                        <ForecastChart points={points} cumulative />
+                      </Suspense>
+                    ) : (
+                      <p className="scenario-assumption">
+                        Instroomgrafiek niet beschikbaar.
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <p className="source-caption">
-                  Volledige{' '}
-                  <a
-                    className="scenario-analysis-link"
-                    href="#methodologie/methodologie-scenario"
+                <div className="scenario-aligned-column">
+                  <article className="education-summary-card">
+                    <h3>Afgestudeerden in Fryslân</h3>
+                    <p className="education-summary-value">
+                      {formatInterval(localStudentTotal)}
+                    </p>
+                    <RangeInfo range={localStudentTotal} />
+                    <p className="education-summary-scope">{graduateYearLabel}</p>
+                  </article>
+                  <div className="scenario-student-scope scenario-student-scope-local">
+                    <h4>Afgestudeerden in Fryslân</h4>
+                    <div className="scenario-input-grid">
+                      <label className="scenario-field">
+                        <span>Historische jaarlijkse groei afgestudeerden (%)</span>
+                        <input
+                          type="text"
+                          readOnly
+                          aria-label="Historische jaarlijkse groei afgestudeerden in Fryslân"
+                          value={
+                            localHistoricalGrowth
+                              ? localHistoricalGrowth.value.toLocaleString('nl-NL', {
+                                  maximumFractionDigits: 1,
+                                })
+                              : 'Niet berekenbaar'
+                          }
+                        />
+                      </label>
+                      <NumberField
+                        label="Aandeel dat in Fryslân blijft"
+                        suffix="%"
+                        value={localStudentShare}
+                        max={100}
+                        onChange={setLocalStudentShare}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="scenario-aligned-column">
+                  <article className="education-summary-card">
+                    <h3>Afgestudeerden buiten Fryslân</h3>
+                    <p className="education-summary-value">
+                      {formatInterval(outsideStudentTotal)}
+                    </p>
+                    <RangeInfo range={outsideStudentTotal} />
+                    <p className="education-summary-scope">{graduateYearLabel}</p>
+                  </article>
+                  <div className="scenario-student-scope scenario-student-scope-outside">
+                    <h4>Afgestudeerden buiten Fryslân</h4>
+                    <div className="scenario-input-grid">
+                      <label className="scenario-field">
+                        <span>Historische jaarlijkse groei afgestudeerden (%)</span>
+                        <input
+                          type="text"
+                          readOnly
+                          aria-label="Historische jaarlijkse groei afgestudeerden buiten Fryslân"
+                          value={
+                            historicalGrowth
+                              ? historicalGrowth.value.toLocaleString('nl-NL', {
+                                  maximumFractionDigits: 1,
+                                })
+                              : 'Niet berekenbaar'
+                          }
+                        />
+                      </label>
+                      <NumberField
+                        label="Aandeel dat naar Fryslân komt"
+                        suffix="%"
+                        value={arrivalShare}
+                        max={100}
+                        onChange={setArrivalShare}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="scenario-inflow-extra">
+                {(arrivalRate === null || localStudentRate === null) && (
+                  <p role="alert">Aandeel naar en in Fryslân: 0 tot 100%.</p>
+                )}
+                {restError ? (
+                  <p role="alert">Diplomagegevens niet geladen.</p>
+                ) : !restData ? (
+                  <p role="status">Diplomagegevens laden…</p>
+                ) : null}
+              </div>
+              <div className="scenario-education-toolbar">
+                <div className="scenario-education-action">
+                  <button
+                    type="button"
+                    className="scenario-edit-button"
+                    aria-expanded={editingEducation}
+                    aria-controls="scenario-distribution-editor"
+                    onClick={() => setEditingEducation((open) => !open)}
                   >
-                    Methodologie
-                  </a>
-                </p>
-              </details>
-              <div className="scenario-cumulative-trend">
-                {points ? (
-                  <Suspense fallback={<p role="status">Trend laden…</p>}>
-                    <ForecastChart points={points} cumulative />
-                  </Suspense>
-                ) : (
-                  <p className="scenario-assumption">Cumulatieve instroom: onbekend.</p>
-                )}
-                {!complete && (
-                  <p className="scenario-assumption">
-                    Onvolledige berekening: alleen berekenbare, meetellende opleidingen
-                    zijn opgenomen.
+                    {editingEducation ? 'Bewerken sluiten' : 'Verdeling aanpassen'}
+                  </button>
+                </div>
+                <details className="scenario-inflow-settings">
+                  <summary>Hoe is dit berekend?</summary>
+                  <p>
+                    Startscenario: 70% blijft in Fryslân werken en 0% komt van buiten
+                    Fryslân. Het beroepsaandeel wordt gelijk verdeeld over de directe
+                    bronkoppelingen. Alle percentages zijn aanpasbare scenario-aannames,
+                    geen gemeten uitstroompercentages.
                   </p>
-                )}
+                  <p>
+                    Jaarlijkse instroom = afgestudeerden in het bronjaar × (1 +
+                    jaarlijkse groei / 100)^(doeljaar − bronjaar) × beroepsaandeel / 100
+                    × regionaal aandeel / 100.
+                  </p>
+                  <p>
+                    De bron loopt voor mbo tot 2025 en voor hbo/wo tot 2024. Historische
+                    groei is berekend vanaf 2021 tot het eigen laatste bronjaar. Groei
+                    en regionale aandelen zijn scenario-aannames; afgeschermde aantallen
+                    blijven bandbreedtes.
+                  </p>
+                  <p>
+                    We gebruiken de meest recente DUO-cijfers om te berekenen hoeveel
+                    mensen tot 2035 afstuderen. Daarbij houden we rekening met de
+                    verwachte jaarlijkse groei, het aandeel dat in dit beroep gaat
+                    werken en hoeveel daarvan beschikbaar komt voor Fryslân.
+                  </p>
+                  <p>
+                    Per opleiding worden de bijdragen uit afgestudeerden binnen en
+                    buiten Fryslân afzonderlijk berekend en vervolgens opgeteld. De
+                    grafieken en arbeidsmarktbalans gebruiken dezelfde gezamenlijke
+                    jaarlijkse instroom.
+                  </p>
+                  <p className="source-caption">
+                    Volledige{' '}
+                    <a
+                      className="scenario-analysis-link"
+                      href="#methodologie/methodologie-scenario"
+                    >
+                      Methodologie
+                    </a>
+                  </p>
+                </details>
               </div>
-              <p className="scenario-course-count">
-                {local.length} gekoppelde{' '}
-                {local.length === 1 ? 'opleiding' : 'opleidingen'}
-              </p>
-              {!complete && (
-                <p role="status" className="scenario-assumption">
-                  {included.length === 0
-                    ? 'Laat minimaal één opleiding meetellen om de instroom te berekenen.'
-                    : `Voor ${included.length - projected.length} meetellende opleiding(en) ontbreken geldige cijfers of aannames.`}
-                </p>
-              )}
-              <div className="scenario-education-action">
-                <button
-                  type="button"
-                  className="scenario-edit-button"
-                  aria-expanded={editingEducation}
-                  aria-controls="scenario-distribution-editor"
-                  onClick={() => setEditingEducation((open) => !open)}
-                >
-                  {editingEducation ? 'Bewerken sluiten' : 'Verdeling aanpassen'}
-                </button>
-              </div>
+              {included.some(
+                (row) => row.course.type === 'hbo' || row.course.type === 'wo',
+              ) && <HoSource />}
+              {included.some((row) => row.course.type === 'mbo') && <MboSource />}
               {editingEducation && (
                 <div
                   id="scenario-distribution-editor"
                   className="scenario-distribution-editor"
                 >
-                  <h3>Verdeling van de beroepsinstroom</h3>
+                  <h3>Opleidingen bij {profile.title}</h3>
+                  <p className="source-caption">
+                    Startscenario: gelijke verdeling over de direct gekoppelde beroepen.
+                    Dit is een aanname, geen gemeten uitstroom.
+                  </p>
                   <div className="research-controls scenario-distribution-filters">
                     <label>
                       Zoek een opleiding
@@ -794,25 +1026,16 @@ export function ScenarioExplorer({
                         <option value="wo">Wo</option>
                       </select>
                     </label>
-                    <label>
-                      Bronjaar (weergave)
-                      <select
-                        value={sourceYear}
-                        onChange={(event) => setSourceYear(event.target.value)}
-                      >
-                        <option value="">Modelbasis per opleiding</option>
-                        {sourceYears.map((year) => (
-                          <option key={year} value={year}>
-                            {year}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
                   </div>
-                  {sourceYear && (
-                    <p className="scenario-assumption">
-                      Broncijfers uit {sourceYear}; de rekentool blijft de laatst
-                      beschikbare afgestudeerden per opleiding gebruiken.
+                  {displayCourses.some((row) =>
+                    [
+                      row.localStudents,
+                      row.baseline,
+                      row.projection?.at(-1)?.inflow,
+                    ].some((value) => value && value.lower !== value.upper),
+                  ) && (
+                    <p className="source-caption">
+                      <RangeInfo />
                     </p>
                   )}
                   <div
@@ -821,7 +1044,7 @@ export function ScenarioExplorer({
                     aria-label="Opleidingen en beroepsverdeling"
                     tabIndex={0}
                   >
-                    <table className="education-count-table scenario-distribution-table">
+                    <table className="education-count-table scenario-distribution-table scenario-distribution-compact">
                       <caption className="sr-only">
                         Gekoppelde opleidingen en aanpasbare modelverdeling richting{' '}
                         {profile.title}
@@ -829,9 +1052,12 @@ export function ScenarioExplorer({
                       <thead>
                         <tr>
                           <th scope="col">Opleiding</th>
-                          <th scope="col">Niveau</th>
-                          <th scope="col">Afgestudeerden</th>
-                          <th scope="col">Aandeel (%)</th>
+                          <th scope="col">In Fryslân</th>
+                          <th scope="col">Groei in Fryslân (%)</th>
+                          <th scope="col">Buiten Fryslân</th>
+                          <th scope="col">Groei buiten Fryslân (%)</th>
+                          <th scope="col">Instroom 2035</th>
+                          <th scope="col">Naar dit beroep (%)</th>
                           <th scope="col">Meetellen</th>
                         </tr>
                       </thead>
@@ -845,50 +1071,138 @@ export function ScenarioExplorer({
                             included,
                             displayYear,
                           }) => {
-                            const source = sources?.local.find(
-                              (row) =>
-                                row.education_type === course.type &&
-                                row.code === course.code,
-                            );
-                            const levels =
-                              source?.years[course.localYear ?? '']?.levels ?? [];
                             const overridden =
                               allocations[course.key]?.[selected] !== undefined;
+                            const rowData = restRows.find(
+                              (row) => row.key === course.key,
+                            )!;
                             return (
                               <tr key={course.key}>
                                 <th scope="row">
-                                  <a
-                                    href={`#opleiding/${course.type}/${course.code}/${course.localYear}`}
-                                  >
-                                    {course.name}
-                                  </a>
-                                  {course.type === 'mbo' && (
-                                    <small>Voorlopige koppeling</small>
+                                  {course.localYear ? (
+                                    <a
+                                      href={`#opleiding/${course.type}/${course.code}/${course.localYear}`}
+                                    >
+                                      {course.name}
+                                    </a>
+                                  ) : (
+                                    course.name
                                   )}
+                                  <small>{course.type.toUpperCase()}</small>
                                 </th>
-                                <td data-label="Niveau">
-                                  {course.type.toUpperCase()}
-                                  {levels.length > 0 && (
-                                    <small>{levels.join(', ')}</small>
+                                <td
+                                  data-label="Afgestudeerden in Fryslân"
+                                  title={`Afgestudeerden in ${rowData.baseYear}`}
+                                >
+                                  {rowData.localStudents ? (
+                                    formatInterval(rowData.localStudents)
+                                  ) : (
+                                    <span title="Geen broncijfers">—</span>
                                   )}
                                 </td>
                                 <td
-                                  data-label="Afgestudeerden"
-                                  title={
-                                    baseline
-                                      ? `DUO-afgestudeerden ${baseline.year}`
-                                      : undefined
-                                  }
+                                  data-label="Groei in Fryslân (%)"
+                                  title={`Jaarlijkse groei vanaf 2021 tot ${rowData.baseYear}`}
                                 >
-                                  {state === 'loading'
-                                    ? 'Laden…'
-                                    : state === 'error'
-                                      ? 'Niet geladen'
-                                      : baseline
-                                        ? formatInterval(baseline)
-                                        : displayYear
-                                          ? `Onbekend (${displayYear})`
-                                          : 'Onbekend'}
+                                  <PercentageInput
+                                    label={`Jaarlijkse groei afgestudeerden in Fryslân ${course.name}`}
+                                    min={-100}
+                                    max={Number.MAX_SAFE_INTEGER}
+                                    value={
+                                      localStudentGrowth[course.key] ??
+                                      String(
+                                        restRows.find((row) => row.key === course.key)
+                                          ?.localTrend?.value ?? '',
+                                      )
+                                    }
+                                    placeholder="Onbekend"
+                                    onChange={(value) =>
+                                      setLocalStudentGrowth((current) => ({
+                                        ...current,
+                                        [course.key]: value,
+                                      }))
+                                    }
+                                  />
+
+                                  {localStudentGrowth[course.key] !== undefined && (
+                                    <button
+                                      type="button"
+                                      className="text-button"
+                                      onClick={() =>
+                                        setLocalStudentGrowth((current) => {
+                                          const next = { ...current };
+                                          delete next[course.key];
+                                          return next;
+                                        })
+                                      }
+                                    >
+                                      Herstel
+                                    </button>
+                                  )}
+                                </td>
+                                <td
+                                  data-label="Afgestudeerden buiten Fryslân"
+                                  title={`Afgestudeerden in ${rowData.baseYear}`}
+                                >
+                                  {rowData.baseline ? (
+                                    formatInterval(rowData.baseline)
+                                  ) : (
+                                    <span title="Geen broncijfers">—</span>
+                                  )}
+                                </td>
+                                <td
+                                  data-label="Groei buiten Fryslân (%)"
+                                  title={`Jaarlijkse groei vanaf 2021 tot ${rowData.baseYear}`}
+                                >
+                                  <PercentageInput
+                                    label={`Jaarlijkse groei afgestudeerden ${course.name}`}
+                                    min={-100}
+                                    max={Number.MAX_SAFE_INTEGER}
+                                    value={
+                                      studentGrowthOverrides[course.key] ??
+                                      String(
+                                        restRows.find((row) => row.key === course.key)
+                                          ?.trend?.value ?? '',
+                                      )
+                                    }
+                                    placeholder="Onbekend"
+                                    onChange={(value) =>
+                                      setStudentGrowthOverrides((current) => ({
+                                        ...current,
+                                        [course.key]: value,
+                                      }))
+                                    }
+                                  />
+
+                                  {studentGrowthOverrides[course.key] !== undefined && (
+                                    <button
+                                      type="button"
+                                      className="text-button"
+                                      aria-label={`Herstel historische groei ${course.name}`}
+                                      onClick={() =>
+                                        setStudentGrowthOverrides((current) => {
+                                          const next = { ...current };
+                                          delete next[course.key];
+                                          return next;
+                                        })
+                                      }
+                                    >
+                                      Herstel
+                                    </button>
+                                  )}
+                                </td>
+                                <td data-label="Instroom per jaar in 2035">
+                                  {included ? (
+                                    rowData.projection ? (
+                                      formatInterval(rowData.projection.at(-1)!.inflow)
+                                    ) : (
+                                      <span title="Onvoldoende cijfers of aannames">
+                                        —
+                                      </span>
+                                    )
+                                  ) : (
+                                    <span title="Telt niet mee">—</span>
+                                  )}
                                 </td>
                                 <td data-label="Aandeel (%)">
                                   <PercentageInput
@@ -914,12 +1228,12 @@ export function ScenarioExplorer({
                                       })
                                     }
                                   />
-                                  {overridden && <small>Eigen aandeel</small>}
+                                  {overridden && <small>Eigen aanname</small>}
                                   {overridden && (
                                     <button
                                       type="button"
                                       className="text-button"
-                                      aria-label={`Herstel automatisch aandeel ${course.name}`}
+                                      aria-label={`Herstel gelijke beroepsverdeling ${course.name}`}
                                       onClick={() =>
                                         setAllocations((current) => {
                                           const record = {
@@ -967,7 +1281,6 @@ export function ScenarioExplorer({
                     onClick={() => {
                       setCourseFilter('');
                       setCourseQuery('');
-                      setSourceYear('');
                     }}
                   >
                     Wis filters
@@ -975,245 +1288,74 @@ export function ScenarioExplorer({
                 </div>
               )}
             </div>
-            <div className="scenario-workspace-block scenario-labour-summary">
+            <div
+              className="scenario-workspace-block scenario-labour-summary"
+              id="scenario-labour"
+            >
               <div className="scenario-block-heading">
-                <h3>Werkenden en uitstroom</h3>
-                <span className="scenario-badge">
-                  {Object.values(labourValues).some((entry) => entry.origin === 'user')
-                    ? 'Testinvoer'
-                    : Object.values(labourValues).some((entry) => entry.source)
-                      ? 'Brongegevens'
-                      : 'Testinvoer'}
-                </span>
+                <h3>
+                  Uitstroom vanuit het aantal werkenden die in Fryslân wonen en werken
+                </h3>
               </div>
-              {!Object.values(labourValues).some((entry) => entry.source) && (
-                <p className="scenario-assumption">
-                  Arbeidsmarktcijfers zijn nog niet gekoppeld. Vul voorlopig zelf
-                  waarden in; beschikbare broncijfers worden later automatisch
-                  toegevoegd.
-                </p>
-              )}
-              <div className="scenario-input-grid scenario-labour-inputs">
-                {(
-                  [
-                    ['stock', 'Werkenden in 2025'],
-                    ['outflow', 'Uitstroom tot 2035'],
-                    ['demand', 'Benodigd in 2035'],
-                  ] as const
-                ).map(([key, label]) => {
-                  const entry = labourValues[key];
-                  return (
-                    <div key={key}>
-                      <NumberField
-                        label={label}
-                        value={entry.value}
-                        onChange={(value) => setLabourValue(key, value)}
-                        placeholder="Aantal"
-                        max={
-                          key === 'outflow'
-                            ? (parseAssumption(labour.stock) ?? undefined)
-                            : undefined
-                        }
-                      />
-                      {entry.source && (
-                        <p className="scenario-value-origin">
-                          {entry.origin === 'user'
-                            ? 'Testinvoer (aangepast)'
-                            : entry.origin === 'data'
-                              ? 'Brongegevens'
-                              : 'Zelf invullen · geen bronwaarde beschikbaar'}
-                          {entry.source && (
-                            <>
-                              {' '}
-                              ·{' '}
-                              {entry.source.url ? (
-                                <a href={entry.source.url}>{entry.source.source}</a>
-                              ) : (
-                                entry.source.source
-                              )}{' '}
-                              · peiljaar {entry.source.referenceYear}
-                            </>
-                          )}
-                        </p>
-                      )}
-                      {entry.origin === 'user' && entry.source && (
-                        <button
-                          type="button"
-                          className="text-button"
-                          onClick={() =>
-                            setLabourOverrides((current) =>
-                              resetLabourValue(current, selected, key),
-                            )
-                          }
-                        >
-                          Herstel bronwaarde (
-                          {entry.source.value.toLocaleString('nl-NL')})
-                        </button>
-                      )}
-                      {entry.value !== '' && parseAssumption(entry.value) === null && (
-                        <p role="alert" className="scenario-assumption">
-                          Vul een geldig aantal van minimaal 0 in.
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-              {parseAssumption(labour.stock) !== null &&
-                parseAssumption(labour.outflow) !== null &&
-                Number(labour.outflow) > Number(labour.stock) && (
-                  <p role="alert">
-                    De uitstroom kan niet groter zijn dan de startpopulatie.
-                  </p>
-                )}
 
-              <button
-                type="button"
-                className="text-button"
-                onClick={() =>
-                  setLabourOverrides((current) => {
-                    const next = { ...current };
-                    delete next[selected];
-                    return next;
-                  })
-                }
-              >
-                Wis testinvoer
-              </button>
-            </div>
-          </section>
-          <section
-            className="profile-section scenario-results scenario-result-card"
-            aria-live="polite"
-            aria-atomic="false"
-            aria-labelledby="scenario-result-title"
-          >
-            <div className="scenario-result-heading">
-              <p className="eyebrow">Arbeidsmarktbeeld 2035</p>
-              {market && <span className="scenario-badge">Rekentool</span>}
-            </div>
-            <h2 id="scenario-result-title">
-              {scenarios?.main?.title ??
-                (market
-                  ? 'Nog geen eenduidig arbeidsmarktbeeld'
-                  : 'Ontbrekende gegevens')}
-            </h2>
-            {resultCopy ? (
-              <p className="scenario-result-explanation">{resultCopy.explanation}</p>
-            ) : (
-              <p className="scenario-result-explanation">
-                {market
-                  ? 'De berekende balans en het AI-profiel ondersteunen geen van de vijf scenario’s voldoende. De beschikbare aantallen staan hieronder.'
-                  : 'Vul de rekentool in om het arbeidsmarktbeeld voor 2035 te berekenen.'}
-                {!complete &&
-                  ' Voor de onderwijsinstroom ontbreken nog geldige cijfers of aannames.'}
-              </p>
-            )}
-            {market && balanceDisplay && (
-              <dl className="scenario-balance-summary">
-                <div className="education-summary-card">
-                  <dt>Berekend aanbod</dt>
-                  <dd>{formatInterval(market.supply)}</dd>
-                </div>
-                <div className="education-summary-card">
-                  <dt>Benodigd</dt>
-                  <dd>
-                    {formatInterval({ lower: market.demand, upper: market.demand })}
-                  </dd>
-                </div>
-                <div className="education-summary-card">
-                  <dt>{balanceDisplay.label}</dt>
-                  <dd>{formatInterval(balanceDisplay.value)}</dd>
-                </div>
-              </dl>
-            )}
-            {resultCopy && (
-              <div className="scenario-result-action">
-                <h3>Mogelijke gevolgen</h3>
-                <p>{resultCopy.consequences}</p>
-              </div>
-            )}
-            {scenarios?.main?.id === 5 && related && (
-              <p className="scenario-assumption">
-                Aanvullende aanname: {related.title} heeft in 2035 een tekort van{' '}
-                {formatInterval({
-                  lower: Number(labour.shortage.replace(',', '.')),
-                  upper: Number(labour.shortage.replace(',', '.')),
-                })}{' '}
-                professionals en omscholing is mogelijk.
-              </p>
-            )}
-            {!!scenarios?.additional.length && (
-              <details className="scenario-additional">
-                <summary>
-                  Aanvullende mogelijke ontwikkelingen ({scenarios.additional.length})
-                </summary>
-                {scenarios.additional.map((scenario) => {
-                  const copy = scenarioResultCopy(scenario.id, ai)!;
-                  return (
-                    <div className="scenario-additional-item" key={scenario.id}>
-                      <h3>{scenario.title}</h3>
-                      <p>{copy.explanation}</p>
-                      <h4>Mogelijke gevolgen</h4>
-                      <p>{copy.consequences}</p>
-                      {scenario.id === 5 && related && (
-                        <p className="scenario-assumption">
-                          Aanname: {related.title} heeft in 2035 een tekort van{' '}
-                          {formatInterval({
-                            lower: Number(labour.shortage.replace(',', '.')),
-                            upper: Number(labour.shortage.replace(',', '.')),
-                          })}{' '}
-                          professionals en omscholing is mogelijk.
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </details>
-            )}
-            {labour.reason && (
-              <p className="scenario-assumption">
-                Toelichting bij de aannames: {labour.reason}
-              </p>
-            )}
-            <details className="framework-details scenario-overview">
-              <summary>Uitleg en methode bij de vijf scenario’s</summary>
-              <div className="framework-scroll">
-                <table className="scenario-overview-table">
-                  <caption>De vijf mogelijke ontwikkelingen richting 2035</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Scenario</th>
-                      <th scope="col">Uitleg en voorwaarden</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {SCENARIOS.map((scenario) => (
-                      <tr key={scenario.id}>
-                        <th scope="row">{scenario.title}</th>
-                        <td>{scenario.mechanism}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="scenario-assumption">
-                De indeling volgt uit de berekende arbeidsmarktbalans en het vaste
-                AI-profiel. De startersparadox en regionale mobiliteit vereisen
-                aanvullende informatie of aannames; zonder voldoende gegevens wordt geen
-                scenario gekozen.
-              </p>
-              <p className="source-caption">
-                Berekening en verantwoording bij{' '}
-                <a
-                  className="scenario-analysis-link"
-                  href="#methodologie/methodologie-scenario"
+              {profile && (
+                <ScenarioSectorTotals
+                  key={selected}
+                  onTotalsChange={onSectorTotals}
+                  action={
+                    <button
+                      type="button"
+                      className="scenario-edit-button scenario-view-results"
+                      disabled={!market}
+                      aria-controls="scenario-results"
+                      onClick={() =>
+                        document
+                          .getElementById('scenario-results')
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                      }
+                    >
+                      Bekijk de berekende scenario’s
+                    </button>
+                  }
+                  professionShare={parseAssumption(settings.share, 0, 100)}
+                  annualGrowth={settings.growth}
+                  onGrowthChange={(value) => setSetting('growth', value)}
+                  sourceData={employmentData ?? undefined}
+                  activities={relevantActivityRows(
+                    profile.sectors ?? [],
+                    profile.esco_sector_suggestions ?? [],
+                  )}
                 >
-                  Methodologie
-                </a>
-              </p>
-            </details>
+                  <label className="scenario-field">
+                    <span>Beroepsaandeel (%)</span>
+                    <PercentageInput
+                      value={settings.share}
+                      onChange={(value) => setSetting('share', value)}
+                      label="Beroepsaandeel in geselecteerde SBI-activiteiten (%)"
+                      placeholder="0–100%"
+                    />
+                    <small>
+                      {parseAssumption(settings.share, 0, 100) === null
+                        ? 'Vul het beroepsaandeel in om de berekening te bekijken.'
+                        : '100% toont de hele SBI-selectie. Pas dit aan voor het aandeel van dit beroep.'}
+                    </small>
+                  </label>
+                </ScenarioSectorTotals>
+              )}
+            </div>
           </section>
+          <ScenarioResults
+            market={market}
+            ai={ai}
+            scenarios={scenarios}
+            reason={
+              parseAssumption(settings.share, 0, 100) === null
+                ? 'De uitkomst verschijnt zodra de invoer compleet is.'
+                : reason
+            }
+            ownOutflow={Boolean(totals?.estimatedOutflow)}
+            missingInflowCount={missingInflowCount}
+          />
         </>
       )}
     </section>

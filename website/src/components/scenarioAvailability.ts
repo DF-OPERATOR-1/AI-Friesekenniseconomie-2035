@@ -1,0 +1,28 @@
+import { SCENARIO_DEFAULTS } from './scenario2035';
+import type { Interval } from './scenario2035';
+import { projectGraduateScope } from './graduateScenario';
+import { studentTrendGrowth } from './restStudents2035';
+
+type Baseline = (Interval & { year: number }) | null;
+
+/** Er moet met de broncijfers een instroomprojectie gemaakt kunnen worden. */
+export function knownScenarioGraduateSources(
+  local: Baseline,
+  localFirst: Baseline,
+  outside: Baseline,
+  outsideFirst: Baseline,
+) {
+  const localProjection = projectGraduateScope(
+    local,
+    studentTrendGrowth(localFirst, local)?.value ?? null,
+    100,
+    SCENARIO_DEFAULTS.stayShare,
+  );
+  const outsideProjection = projectGraduateScope(
+    outside,
+    studentTrendGrowth(outsideFirst, outside)?.value ?? null,
+    100,
+    SCENARIO_DEFAULTS.arrivalShare,
+  );
+  return localProjection !== null && outsideProjection !== null;
+}

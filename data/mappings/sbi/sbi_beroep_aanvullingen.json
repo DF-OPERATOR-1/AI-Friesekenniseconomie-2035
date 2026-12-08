@@ -1,0 +1,41 @@
+{
+  "method": "Door de assistent beredeneerde inhoudelijke kandidaten op basis van bronpassages; nog niet door een vakexpert beoordeeld. Geen vacaturewaarneming en geen automatische tekstscore.",
+  "candidates": [
+    {
+      "isco_code": "2120",
+      "occupation_uri": "https://linkeddata.competentnl.nl/id/uwv/occupation/EECEF52E23",
+      "occupation": "Data scientist",
+      "sbi_code": "6311",
+      "explanation": "Je maakt ruwe data bruikbaar en haalt er inzichten uit. Dat past bij bedrijven die gegevens voor klanten verwerken. Werk je intern bij een ander soort bedrijf, dan krijgt dat bedrijf daardoor niet automatisch deze SBI-code.",
+      "keywords": ["Gegevensverwerking", "Datasets", "Data-analyse"],
+      "sbi_anchor": "gegevensverwerking, data-entry, datacentra, rekencentra",
+      "occupation_anchor": "Werkt met datasets en verwerkt ruwe data tot bruikbare data",
+      "match_fields": ["Beroepsomschrijving", "Taken"],
+      "rationale": "De SBI-toelichting noemt gegevensverwerking. De beroepsomschrijving noemt het verwerken van ruwe data tot bruikbare data; taken omvatten het analyseren van onderzoeksgegevens. Dit is een kandidaat voor bedrijven die gegevensverwerking als dienst aanbieden. Een data scientist die intern bij een ander bedrijf werkt, maakt dat bedrijf niet automatisch tot SBI 6311."
+    },
+    {
+      "isco_code": "2120",
+      "occupation_uri": "https://linkeddata.competentnl.nl/id/uwv/occupation/EECEF52E23",
+      "occupation": "Data scientist",
+      "sbi_code": "7220",
+      "explanation": "Je bouwt en test voorspellende modellen. Dat sluit aan bij onderzoek naar nieuwe wiskundige analysemethoden. Alleen bestaande methoden toepassen is daarvoor niet genoeg.",
+      "keywords": ["Wiskunde", "Statistiek", "Voorspellende modellen"],
+      "sbi_anchor": "ontwikkelen van wiskundige analysemethoden",
+      "occupation_anchor": "Bouwt, test en valideert voorspellende modellen",
+      "match_fields": ["Beroepsomschrijving", "Taken", "Kennisgebieden"],
+      "rationale": "De SBI-toelichting noemt het ontwikkelen van wiskundige analysemethoden. Data scientist omvat voorspellende modellen, wiskundig en statistisch onderzoek en kennis van wiskunde en statistiek. Deze kandidaat geldt bij speur- en ontwikkelingswerk binnen het terrein van SBI 7220; het toepassen van bestaande analysemethoden is op zichzelf onvoldoende."
+    },
+    {
+      "isco_code": "2120",
+      "occupation_uri": "https://linkeddata.competentnl.nl/id/uwv/occupation/EECEF52E23",
+      "occupation": "Data scientist",
+      "sbi_code": "72192",
+      "explanation": "Je ontwikkelt modellen voor technisch onderzoek. Dat past bij onderzoek in automatiserings- en informatietechnologie. Gewone softwareontwikkeling valt hier niet onder.",
+      "keywords": ["Technisch onderzoek", "Informatietechnologie", "Modelontwikkeling"],
+      "sbi_anchor": "automatiserings- en informatietechnologie",
+      "occupation_anchor": "Bouwt, test en valideert voorspellende modellen",
+      "match_fields": ["Beroepsomschrijving", "Taken", "Kennisgebieden"],
+      "rationale": "De SBI-toelichting omvat technisch speur- en ontwikkelingswerk voor automatiserings- en informatietechnologie. Data scientist omvat modelontwikkeling en taken rond wetenschappelijk onderzoek binnen exacte wetenschappen. Deze kandidaat geldt uitsluitend bij technisch onderzoek en ontwikkeling; routinematige softwareontwikkeling is volgens de SBI-toelichting uitgesloten."
+    }
+  ]
+}

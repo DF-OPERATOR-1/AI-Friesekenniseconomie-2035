@@ -1,3 +1,4 @@
+import { EducationInfo } from './EducationInfo';
 import { lazy, Suspense, useEffect, useId, useState } from 'react';
 import { educationChartTrend, trendSeries, includesCourse } from './educationTrendData';
 import type { CourseSelection, CodePeriod } from './educationTrendData';
@@ -560,36 +561,4 @@ export function EducationDetailedFigures({
   );
 }
 
-export function EducationInfo({ text }: { text: string }) {
-  const id = useId();
-  return (
-    <span className="education-help">
-      <button
-        type="button"
-        className="education-info"
-        aria-label={text}
-        aria-describedby={id}
-      >
-        <svg
-          width="10"
-          height="12"
-          viewBox="0 0 10 12"
-          fill="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path
-            d="M5 2.5v4"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <circle cx="5" cy="9" r=".85" fill="currentColor" />
-        </svg>
-      </button>
-      <span id={id} role="tooltip" className="education-help-tooltip">
-        {text}
-      </span>
-    </span>
-  );
-}
+export { EducationInfo } from './EducationInfo';

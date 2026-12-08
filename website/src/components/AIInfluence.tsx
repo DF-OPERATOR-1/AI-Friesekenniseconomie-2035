@@ -30,7 +30,9 @@ export function AIInfluence({ exposure = false }: { exposure?: boolean }) {
                   AI-blootstelling geeft aan in hoeverre de vaardigheden van een beroep
                   overlappen met de mogelijkheden van AI: hoe hoger de score, hoe groter
                   de overlap. De scores zijn relatieve indices, geen percentages, en
-                  zeggen niet of AI het werk ondersteunt of vervangt.
+                  zeggen niet of AI het werk ondersteunt of vervangt. De algemene
+                  AI-score gebruikt dezelfde schaal als de perceptuele kaart en
+                  beroepspagina’s.
                 </p>
               </div>
               <Suspense fallback={<p role="status">AI-blootstellinggrafiek laden…</p>}>

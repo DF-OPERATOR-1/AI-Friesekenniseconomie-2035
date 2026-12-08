@@ -1,0 +1,28 @@
+{
+  "method": "cbs_vacaturecontext_met_pdf_bijlage2",
+  "sbi_version": "2008",
+  "brc_version": "2014",
+  "candidates": 4175,
+  "evidence_rows": 46040,
+  "isco_with_context": 540,
+  "sbi_codes": 35,
+  "historical_isco_codes": 588,
+  "historical_period": "2013 kwartaal 2 t/m 2014 kwartaal 1",
+  "sector_share_method": "100 × CBS-vacatures in SBI / CBS-vacatures A-U; zelfde BRC-code en jaar; geen optelling van sectoren",
+  "evidence_with_sector_share": 36040,
+  "original_pdf_group_shares": "ongewijzigd_bewaard",
+  "contextual_share": "100 × gedrukt ISCO-aantal / gedrukt totaal van exacte CBS-BRC-code; benadering door afronding",
+  "missing_values": "sterretjes en nulnoemers blijven zonder berekend aandeel; null/nul/ongeldige vacatures geven geen context",
+  "source_sha256": {
+    "data/raw/cbs/brc2014/beroepenindeling-roacbs-2014.pdf": "f0badf689c9df8b23f09be7a088391ab76f0ba8c83ea01c4934249030c2cf25c",
+    "data/mappings/isco2008_brc2014.csv": "d1cc97dcb84c9fd644bfc2bc43591caabd15a10ae9a26a62fba85cddc8d115d1",
+    "data/raw/cbs/85081NED/BedrijfstakkenBranchesSBI2008.json": "bb387e4e88eb74b025086b5743aecc3466baaad81c7a9b15f1f8ea1b9158734a",
+    "data/raw/cbs/85081NED/Beroepenindeling.json": "b7acea0240d2dcfd31c489aa1fa7d95e9d7c1e1d50594a21dfdcaa88a4178d5c",
+    "data/raw/cbs/85081NED/DataProperties.json": "f840c795f335ff87e5348b75a1db37ac60dc62da6b6c9f136df12d75f07e84e5",
+    "data/raw/cbs/85081NED/Perioden.json": "e87ad33c37d7d94af1c68c89e0752ae78100b3d09e7fa93add9dc46817c575f8",
+    "data/raw/cbs/85081NED/TableInfos.json": "2cbd04c544217616f1714964b224225eefe3c26c8b4ce9cafee4b592a0d15148",
+    "data/raw/cbs/85081NED/TypedDataSet.json": "6d331a7fe805794532955a565d0171bf9ce79443bdb1cc2915ec30c780f55e09",
+    "data/raw/cbs/85081NED/snapshot.json": "14c6bd553ccc50e68f7488b5ef8c27ea6d0610385033969f95687c651fafab6e"
+  },
+  "limitations": "Geen directe ISCO–SBI-waarneming. Historische werknemersaandelen zijn geen actuele vacatureaandelen. Geen aantallen toerekenen, geen overlappende BRC-routes optellen, geen onderdrukte aantallen reconstrueren."
+}

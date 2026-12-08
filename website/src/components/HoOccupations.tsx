@@ -1,6 +1,6 @@
-export function HoSource() {
+export function HoSourceText() {
   return (
-    <p className="source-caption">
+    <>
       Bron:{' '}
       <a href="https://lcsk.nl/over-ons/studiekeuzedata-raadplegen/">
         Landelijk Centrum Studiekeuze — Studiekeuzedatabase, versie 26.6
@@ -9,6 +9,13 @@ export function HoSource() {
       samengesteld.{' '}
       <a href="#methodologie/opleiding-beroep-verantwoording">Lees de verantwoording</a>
       .
+    </>
+  );
+}
+export function HoSource() {
+  return (
+    <p className="source-caption">
+      <HoSourceText />
     </p>
   );
 }
@@ -45,9 +52,7 @@ export function HoOccupations({
           rows.length > 0 && (
             <div key={kind}>
               <h3>
-                {kind === 'DIRECT'
-                  ? 'Directe koppelingen'
-                  : 'Afgeleide koppelingen · kandidaten'}
+                {kind === 'DIRECT' ? 'Directe koppelingen' : 'Afgeleide koppelingen'}
               </h3>
               <ul className="education-occupation-list">
                 {rows.map((o) => (

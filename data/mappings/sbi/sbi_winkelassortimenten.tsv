@@ -1,0 +1,70 @@
+pattern	sbi_code	activity
+supermarkt|\bvers\b	4711	boodschappen in een supermarkt
+tankstation	4730	brandstof en producten bij een tankstation
+bouwmarkt	47528	doe-het-zelf- en bouwmaterialen
+tuincentrum	47762	planten en tuinartikelen in een tuincentrum
+bloem|bloembinder	47761	bloemen en planten
+hoorapparat|zorgartikelen|zorghulp|zorg.*hulpmiddelen	47742	medische en orthopedische hulpmiddelen
+koffieshop|softdrugs	47299	consumentenproducten in een gespecialiseerde winkel
+kopieer|printbedrijf	8219	kopiëren en afdrukken als dienst
+aanhangwagen	45193	aanhangwagens
+bedrijfsauto	45192	bedrijfsauto's
+personenauto	45112	personenauto's
+caravan	45194	caravans
+motorfiets	45402	motorfietsen
+tractor|landbouw- en grondverzetmachine	4661	landbouwmachines en werktuigen
+rijwiel|fiets	47641	fietsen en bromfietsen
+autoaccessoire	4532	auto-onderdelen en accessoires
+aardappel|groente|\bagf\b	4721	aardappelen, groenten en fruit
+alcohol|dranken	4725	dranken
+antiek	47791	antiek
+audio- en videoapparatuur	47431	audio- en videoapparatuur
+baby-artikel	47715	babyartikelen
+badkamer|sanitair	47527	badkamer- en sanitairartikelen
+beeld- en geluidsdrager	4763	audio- en video-opnamen
+boeken, tijdschriften|kantoorartikel	4761	boeken en publicaties
+brood|banket|chocolade|suikerwaren|zoetwaren	4724	brood, banket en zoetwaren
+computer	4741	computers en software
+cosmetica|parfum	4775	cosmetica en parfums
+dameskleding	47712	dameskleding
+herenkleding	47711	herenkleding
+kinderkleding	47714	kinderkleding
+lingerie|beenmode|bodyfashion	47716	onderkleding en lingerie
+kleding allround	47713	kleding en modeartikelen
+delicatessen	47299	delicatessen en andere voedingsmiddelen
+dieren|dierartikel	47763	huisdieren en dierbenodigdheden
+drogisterij	47741	drogisterijartikelen
+elektrotechnische artikelen	47543	huishoudelijke elektrische apparaten
+fotografische	47781	fotografische artikelen
+gedenkstenen	47789	gedenkstenen en andere gespecialiseerde artikelen
+handwerk|fournituren	47513	handwerkmateriaal en fournituren
+huishoudelijke artikelen|cadeau	47597	huishoudelijke artikelen
+ijzerwaren|gereedschappen	47521	ijzerwaren en gereedschappen
+juwel|uurwerk	4777	sieraden en uurwerken
+kaas|zuivel	47291	kaas en zuivelproducten
+keuken	47525	keukens
+muziekinstrument|bladmuziek	47594	muziekinstrumenten en bladmuziek
+naai- en breimachine	47542	naai- en breimachines
+parket|laminaat	47526	parket en laminaat
+postzegel|filatelie|munten	47789	postzegels, munten en verzamelartikelen
+reform|natuurproduct	47292	natuurvoeding en reformproducten
+schoenen|lederwaren	4772	schoenen en lederwaren
+speelgoed	4765	speelgoed
+sport- en kampeer	47643	sport- en kampeerartikelen
+tabak|gemaksartikel	4726	tabaks- en gemaksartikelen
+telecom	4742	telecommunicatieapparatuur
+textiel \(stoffen\)	47511	kledingstoffen
+tweedehands	47793	tweedehands goederen
+verf|behang	47522	verf en behang
+vis,|schaal- en weekdieren	4723	vis en visproducten
+vlees|slagerij	47221	vlees en vleeswaren
+wild|gevogelte	47222	wild en gevogelte
+woningtextiel|vloerbedekking	4753	vloerbedekking en gordijnen
+woninginricht|woninginrichter	47593	woninginrichting
+wapens	47789	gespecialiseerde niet-voedingsartikelen
+videotheek	7722	het huren van films
+rijdende winkel	47999	producten via een rijdende winkel
+\bjuwelier\b	4777	sieraden en uurwerken
+boten|jachten	47642	boten en watersportartikelen
+optiek	47782	brillen en optische artikelen
+stomerij|wasserij	9601	het reinigen van kleding en textiel

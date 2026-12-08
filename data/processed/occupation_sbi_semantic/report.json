@@ -1,0 +1,78 @@
+{
+  "method": "bge_m3_per_concrete_occupation",
+  "model_version": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181",
+  "threshold": 0.65,
+  "max_links": 3,
+  "device": "cpu",
+  "batch_size": 4,
+  "software_versions": {
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.25.0"
+  },
+  "selection": "deepest_available_sbi_4_or_5_digits",
+  "occupations": 3387,
+  "sbi_leaves": 934,
+  "candidates": 6656,
+  "matched_occupations": 2772,
+  "unmatched_occupations": 615,
+  "input_fields": [
+    "name",
+    "description",
+    "tasks.name",
+    "knowledge_areas.name",
+    "skills.name",
+    "tasks.description",
+    "sbi_parent_title",
+    "sbi_exclusions"
+  ],
+  "field_weighting": "0.80_name_description_plus_0.10_full_document_plus_0.10_task_definition_mean; fallback 0.85/0.15",
+  "exclusion_policy": "zelfde model; gelijkenis met uitsluitingen binnen 0.02 van positieve score leidt tot controle, niet tot definitief negatief oordeel",
+  "exclusion_review_pairs": 642,
+  "task_embedding_stats": {
+    "documents": 4563,
+    "cache_hits": 4563,
+    "computed_documents": 0,
+    "computed_chunks": 0,
+    "input_chunks": 4563,
+    "long_documents": 0
+  },
+  "exclusion_embedding_stats": {
+    "documents": 655,
+    "cache_hits": 655,
+    "computed_documents": 0,
+    "computed_chunks": 0,
+    "input_chunks": 655,
+    "long_documents": 0
+  },
+  "description_embedding_stats": {
+    "documents": 3387,
+    "cache_hits": 3387,
+    "computed_documents": 0,
+    "computed_chunks": 0,
+    "input_chunks": 3387,
+    "long_documents": 0
+  },
+  "embedding_stats": {
+    "documents": 4321,
+    "cache_hits": 4321,
+    "computed_documents": 0,
+    "computed_chunks": 0,
+    "input_chunks": 4321,
+    "long_documents": 0
+  },
+  "score_quantiles": {
+    "min": 0.16572781862908137,
+    "p25": 0.44210224675741217,
+    "median": 0.4795390337681126,
+    "p75": 0.5187563655076264,
+    "max": 0.8735918816667251
+  },
+  "source_sha256": {
+    "data/raw/cbs/sbi2008/SBI_2008_update_2022_toelichting.md": "116863d33bf3c14424cb59fb1e51c94dad9b98cf775f4f32ac8cd0d566b18734",
+    "data/processed/competentnl_members.json.gz": "753dc4bba3b806e958492cff30b2e1b924618e0fd200e99340c88df748fbb76d",
+    "data/processed/esco_aanvulling.json.gz": "0fd0c62e86596f52a2bfcf2235de6606f483e3e37a1f8f24426edeab456d5406"
+  },
+  "limits": "Voorlopige drempel; geen expertvalidatie. Tekstovereenkomst bewijst geen relatie. Geen gedwongen matches; uitsluitingscontrole is een conservatieve heuristiek, geen expertvalidatie."
+}

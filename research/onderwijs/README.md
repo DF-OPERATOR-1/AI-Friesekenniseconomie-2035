@@ -274,3 +274,248 @@ De actuele gecombineerde uitvoer is `data/processed/mbo_beroep_matches.csv` en
 `data/processed/mbo_isco_matches.csv`. De oorspronkelijke modeluitvoer is behouden;
 ESCO- en CompetentNL-identifiers blijven onderscheiden. De ontwikkelcijfers zijn
 geen onafhankelijke nauwkeurigheidsmeting.
+
+## Restgroep naast de bestaande Friese selectie
+
+`research/onderwijs/restgroep.py` gebruikt de bestaande drie studentenexports
+als vast uitgangspunt. De restgroep is exact: **landelijke DUO-studentenbron
+minus de huidige geselecteerde broncellen**. De filters en bestaande exports
+worden niet aangepast of opnieuw geïnterpreteerd. Voor wo wordt net als bij de
+huidige selectie bron `01b` gebruikt; `01a` wordt niet erbij opgeteld.
+
+```sh
+.venv/bin/python -m research.onderwijs.restgroep
+.venv/bin/python -m research.onderwijs.restgroep --check
+```
+
+De uitvoer staat in `data/processed/onderwijs/restgroep/`:
+
+- `studenten_mbo_restgroep.csv`, `studenten_hbo_restgroep.csv` en
+  `studenten_wo_restgroep.csv`, elk met dezelfde kolommen als de bestaande selectie;
+- `DUO_studenten_restgroep.xlsx`, met tabbladen MBO, HBO en WO;
+- `restgroep_controle.json`, met bron- en selectiehashes en een sluitende
+  controle van landelijke broncellen = geselecteerde cellen + restgroepcellen.
+
+De vergelijking gebruikt alle bronkenmerken, geslacht, jaar en de ongewijzigde
+tekst van het aantal. Afgeschermde `<5`-waarden, onbekende waarden en nulcellen
+blijven intact. Ook nulcellen die de bestaande mbo-selectie weglaat staan dus
+in de restgroep: het aantal uitvoerrijen is geen studentenaantal. Dubbele
+bronrijen worden met hun multipliciteit gecontroleerd. Een gewijzigde telwaarde
+of selectie die niet uit de bron komt wordt geweigerd. CSV en Excel worden na
+schrijven volledig teruggelezen en met de berekende restgroep vergeleken.
+`--check` controleert de CSV's opnieuw tegen de actuele bronnen en selectie en
+schrijft niets. Maak de restgroep opnieuw nadat je de huidige selectie vernieuwt.
+
+De restgroep volgt precies de gekozen projectafbakening. Zij wordt niet opnieuw
+als geografische selectie berekend en bevat geen bewijs van nationaliteit,
+woonplaats of bereidheid om later naar Friesland te komen. De bestaande atlas
+en website worden niet gewijzigd; dit is een aanvullende lokale studentenexport.
+
+
+## Restgroep in Toekomst 2035
+
+`restgroep_scenario.py` maakt uit dezelfde broncellen een compacte snapshot met
+studentregistraties per onderwijsniveau, opleidingscode en jaar. De volledige
+restgroep-CSV's worden niet als websitegegevens geladen. De snapshot staat in
+`data/processed/onderwijs/restgroep_studenten_scenario.json` en wordt door de
+atlasbuild gekopieerd naar `atlas/restgroep_studenten.json`. De gewone build
+werkt offline, ook zonder ruwe DUO-bestanden. Aanwezige bron- en selectiebestanden
+worden op SHA-256 gecontroleerd; bij wijzigingen moet de snapshot worden vernieuwd.
+
+```sh
+.venv/bin/python -m research.onderwijs.restgroep_scenario --refresh
+```
+
+`npm run data:refresh` vernieuwt de snapshot eveneens vanuit de lokale bronnen.
+`<5` wordt als interval 1–4 doorgegeven; onbekende tellingen en identieke dubbele
+broncellen blokkeren een volledig totaal. De website toont registraties, geen
+gegarandeerd unieke personen, en telt mbo/hbo/wo niet bij elkaar op.
+Binnen ‘Instroom vanuit opleidingen’ in Toekomst 2035 kiest de gebruiker een
+beroepsgroep. De twee aanvullende invoervelden zijn jaarlijkse studentengroei en
+het aandeel dat naar Fryslân komt in 2035. Alleen de exacte opleidingscodes van
+de gekoppelde, meetellende opleidingen worden uit de restgroep geselecteerd;
+nooit het totale mbo-, hbo- of wo-bestand. Geldigheidsperioden van bestaande
+codefamilies worden toegepast. Ontbrekende cijfers voor 2025 blijven onbekend.
+Dezelfde toedelingspercentages richting het gekozen beroep worden toegepast op
+het studentenpotentieel, en uitschakelen van een opleiding verwijdert die bijdrage.
+Per opleiding: telling 2025 × (1 + groei/100)^10 × aandeel naar Fryslân/100 ×
+beroepsaandeel/100. De tabel onder ‘Verdeling aanpassen’ toont de restgroepbasis
+en het berekende potentieel per opleiding. Percentages worden gecontroleerd
+op −100 tot 100 voor groei en 0 tot 100 voor het aandeel. Het aandeel begint op 0%.
+De jaarstanden worden niet cumulatief opgeteld; het studentenpotentieel wordt niet
+opgeteld bij de bestaande arbeidsmarktinstroom uit afgestudeerden.
+
+
+### Landelijke opleidingen bij de gekozen beroepsgroep
+
+Toekomst 2035 combineert de Friese opleidingsselectie met de landelijke
+Studiekeuzedatabase-koppelingen voor hbo/wo. Voor mbo worden dezelfde bestaande
+modelvoorstellen en bronbeoordelingen gebruikt als elders in de atlas, met
+dezelfde beoordelingsvoorrang, maar toegepast op de landelijke opleidingscodes
+in de studentenrestgroep. Er worden geen nieuwe beroepsrelaties voorspeld.
+De afgeleide lijst staat in `atlas/scenario_opleidingen_landelijk.json` en wordt
+bij iedere atlasbuild opnieuw uit de bestaande projectbronnen samengesteld.
+
+De beroepskeuze en opleidingstabel zijn daardoor niet meer beperkt tot opleidingen
+in de Friese selectie. Landelijke opleidingen zonder lokale route krijgen geen
+verzonnen Friese detailpagina en geen Friese afgestudeerdenbasis. Hun exacte
+DUO-opleidingscode wordt wel gebruikt voor het studentenpotentieel naar Fryslân.
+De oorspronkelijke instroom uit afgestudeerden blijft uitsluitend gebaseerd op
+de lokale selectie; landelijke opleidingen zonder lokale cijfers blokkeren die
+berekening niet. Bij ontbrekende studentencijfers wordt het berekenbare deel
+getoond met een melding van de onvolledige dekking. Bestaande mbo-codefamilies
+worden ook over de landelijke en lokale lijsten heen ontdubbeld.
+
+Controlevoorbeeld ISCO 2149: de landelijke HO-bron bevat 248 opleidingskoppelingen,
+waarvan 226 zonder Friese opleidingsroute. HBO Engineering, code 30107, heeft in
+2025 in de studentenrestgroep een bandbreedte van 1950–1953 registraties.
+KANDIDAAT-relaties en MBO-voorstellen blijven als zodanig herkenbaar; dit zijn
+geen gegarandeerde uitstroomrelaties of verhuisintenties.
+
+
+### Aantallen en historische trend bij Toekomst 2035
+
+De twee studententellingen voor 2025 staan naast elkaar: de ongewijzigde Friese
+selectie en haar landelijke aanvulling. Beide totalen volgen uitsluitend de
+gekoppelde, meetellende opleidingen, vóór beroepsaandeel; dekking in aantallen
+opleidingen staat erbij. Landelijke opleidingen zonder lokale selectie hebben
+binnen die selectie nul registraties; ontbrekende cijfers van een wél geselecteerde
+opleiding blijven onbekend. De opleidingstabel toont beide aantallen afzonderlijk.
+
+De top drie rangschikt positieve gemiddelde jaarlijkse groei van 2021–2025
+(CAGR), niet absolute aantallen. Begin- en eindtellingen staan erbij. Groei wordt
+per exacte opleiding/codefamilie berekend als (2025/2021)^(1/4)−1. Voor `<5`-cellen
+worden intervalmiddens gebruikt om één trendpercentage voor het scenario te
+verkrijgen; intervalgrenzen van de tellingen blijven behouden. Er wordt geen
+statistische voorspellingszekerheid aan dit percentage toegekend. Een ontbrekende
+of nul-beginstand wordt niet als oneindige groei gerangschikt of geïmputeerd.
+Standaard gebruikt het studentenscenario de trend per opleiding; een keuzelijst
+laat de gebruiker omschakelen naar één eigen jaarlijks groeipercentage. De
+instroom uit afgestudeerden behoudt zijn eigen aannames en telwijze.
+
+
+Studententellingen en studentenpotentieel worden uitsluitend per gekoppelde
+opleiding getoond, niet als een opgeteld studentenaantal bij een beroepsgroep.
+De opleidingstabel is standaard zichtbaar bij het kiezen van een beroepsgroep;
+zij toont per opleiding de aantallen binnen en buiten Fryslân, de jaarlijkse
+groei en het potentieel voor 2035. De top drie blijft per opleiding. De bestaande
+geaggregeerde instroom uit afgestudeerden is een afzonderlijke berekening.
+
+
+De keuzelijst ‘Volg trend per opleiding’ is vervangen door een numeriek historisch
+groeipercentage (CAGR 2021–2025) voor dezelfde meetellende opleidingen met een
+berekenbare trend. Dit overzicht gebruikt de som van dezelfde opleidingsgroepen
+in beide jaren en past dat gemiddelde niet stilzwijgend op alle opleidingen toe.
+In de opleidingstabel staat per opleiding het eigen historische groeipercentage
+vooraf ingevuld. De gebruiker kan dat percentage per opleiding aanpassen en met
+‘Herstel’ terugzetten; uitsluitend die opleiding wordt dan opnieuw doorgerekend.
+
+De vormgeving van ‘Instroom vanuit opleidingen’ volgt weer het oorspronkelijke
+ontwerp: het grote jaarlijkse instroomgetal en de knop ‘Verdeling aanpassen’.
+De opleidingstabel is standaard ingeklapt. De extra historische studentengroei
+en het aandeel naar Fryslân staan bij de oorspronkelijke invoervelden; aantallen
+en aanpasbare groeipercentages buiten Fryslân blijven per gekoppelde opleiding
+in de uitklapbare tabel beschikbaar. De verbeterde grafiekschaal blijft behouden.
+
+
+### Twee afzonderlijke studentenscenario's
+
+Binnen Instroom vanuit opleidingen staat bovenaan het blok studenten in Fryslân,
+met historische studentengroei uit de bestaande Friese selectie en een eigen
+aandeel dat in Fryslân blijft. Daaronder staat studenten buiten Fryslân
+(Nederland exclusief Friesland, volgens de bestaande complementselectie), met
+zijn eigen historische groei en het veld ‘Aandeel dat naar Fryslân komt (%)’.
+De historische gemiddelden gebruiken in beide gevallen dezelfde berekenbare
+opleidingen in 2021 en 2025. Elke opleiding behoudt vervolgens haar eigen
+jaarlijkse groei, afzonderlijk aanpasbaar voor beide populaties.
+De tabel toont apart de beide groeipercentages en potentiëlen voor 2035.
+De instellingen voor afgestudeerden staan los van deze studentenscenario's.
+
+Op verzoek staan bovenaan ‘Instroom vanuit opleidingen’ drie KPI's: jaarlijkse
+instroom uit afgestudeerden in 2035, studenten in Fryslân in bronjaar 2025 en
+studenten buiten Fryslân in bronjaar 2025. De twee studententotalen tellen alleen
+de gekoppelde, meetellende opleidingen mee en worden niet met het beroepsaandeel
+vermenigvuldigd. Wanneer cijfers ontbreken, wordt het berekenbare deel expliciet
+als deeltotaal met de opleidingsdekking aangeduid. De individuele opleidingen
+blijven beschikbaar onder ‘Verdeling aanpassen’.
+
+
+## Toekomst 2035: afgestudeerden vervangen studenten
+
+De scenariopagina gebruikt voortaan diplomaregistraties voor zowel de Friese
+selectie als het landelijke complement. De studentensnapshot blijft beschikbaar
+voor de bestaande onderwijsfuncties, maar is geen invoer meer van Toekomst 2035.
+Nieuwe snapshot: `data/processed/onderwijs/restgroep_afgestudeerden_scenario.json`;
+webbestand: `atlas/restgroep_afgestudeerden.json`. Vernieuwen:
+
+```sh
+.venv/bin/python -m research.onderwijs.restgroep_scenario --graduates --refresh
+```
+
+De bron is de landelijke gediplomeerdenbron per niveau minus de bestaande,
+ongewijzigde `afgestudeerden_*_friesland.csv`. Voor mbo worden DIPMAN-/DIPVROUW-
+broncellen verwerkt; voor hbo/wo de oorspronkelijke jaarkolommen. De landelijke
+MBO-scenariolijst gebruikt de vereniging van studenten- en diplomacodes met
+bestaande beroepsvoorstellen/beoordelingen; er worden geen nieuwe matches verzonnen.
+
+Bronjaren: mbo 2025, hbo/wo 2024. Bij gemengde niveaus staat `2024–2025` op de KPI's.
+Historische groei is per opleiding en populatie gebaseerd op 2021 tot het werkelijke
+laatste bronjaar. Het samenvattende groeipercentage is gewogen naar de beginstand;
+het model gebruikt de afzonderlijke groeipercentages per opleiding. De KPI-aantallen
+zijn onverdeelde diplomaregistraties van gekoppelde, meetellende opleidingen.
+Jaarlijkse beroepsinstroom gebruikt daarnaast het gedeelde beroepsaandeel en de
+regionale percentages. Per jaar worden de twee afzonderlijke populatiebijdragen
+opgeteld; dezelfde uitkomst voedt de instroom-KPI, grafieken en arbeidsmarktbalans.
+Bekende nulcohorten en expliciet nul regionaal aandeel leveren nul op zonder een
+groeitrend te imputeren. Ontbrekende broncijfers blijven onbekend. De voorgaande
+studentenbeschrijvingen hierboven zijn hiermee voor de scenariopagina vervangen.
+
+Standaard tellen in Toekomst 2035 alleen opleidingen met een directe bronkoppeling
+naar de gekozen beroepsgroep mee. KANDIDAAT-relaties en MBO-VOORSTEL-relaties zijn
+standaard uitgeschakeld en blijven in de opleidingstabel zichtbaar; de gebruiker
+kan ze expliciet selecteren. De keuze geldt tegelijk voor KPI's, historische groei,
+jaarprognoses en cumulatieve grafiek. Een expliciete gebruikerskeuze blijft
+behouden per opleiding en beroepsgroep. ‘Direct’ beschrijft de bronrelatie en is
+geen garantie dat alle afgestudeerden daadwerkelijk dit beroep gaan uitoefenen.
+
+Kandidaat-koppelingen en MBO-voorstellen zijn op verzoek volledig uit Toekomst
+2035 verwijderd. De scenariopagina en beroepskeuze gebruiken uitsluitend directe
+bronrelaties. Ook de beroepsverdeling van een opleiding bevat in dit scenario
+alleen directe routes: kandidaten beïnvloeden dus niet indirect de noemer van
+het beroepsaandeel. De oorspronkelijke koppeltabellen voor andere onderzoeksonderdelen
+blijven ongewijzigd; de strikte selectie wordt in de scenariorekentool toegepast.
+
+
+### Geen automatische gelijke beroepsverdeling
+
+De aangeleverde HO-koppeltabel bevat classificatierelaties, geen gemeten
+uitstroomaandelen per opleiding/cohort naar ISCO. Daarom vereist Toekomst 2035
+een expliciet beroepsaandeel per opleiding en geselecteerde beroepsgroep.
+Er wordt geen 100/n-verdeling meer gebruikt, ook niet als slechts één directe
+route bekend is. Ontbrekend blijft onbekend en wordt niet als nul ingevuld;
+expliciet nul is wel een geldige scenario-aanname. Beroepsaandelen mogen samen
+niet boven 100% komen. Eigen invoer is zichtbaar als scenario-aanname en wordt
+niet als empirische meting gepresenteerd. De afgestudeerden-KPI's en historische
+groei blijven wel op de oorspronkelijke DUO-cijfers gebaseerd.
+Een empirisch aandeel vereist het aantal afgestudeerden dat binnen een vaste
+termijn daadwerkelijk in de ISCO-groep werkt, gedeeld door hetzelfde volledige
+afgestudeerdencohort, met consistente populatie/jaar/noemer en bronvermelding.
+Een breed percentage ‘werk in eigen vakgebied’ is geen aandeel per ISCO-groep.
+
+### Afgesproken startscenario
+
+Op expliciet verzoek gebruikt Toekomst 2035 een gelijk beroepsaandeel over de
+direct gekoppelde beroepen, 70% behoud binnen Fryslân en 1% aantrekking van buiten
+Fryslân. Dit vervangt de eerdere verplichting om ieder beroepsaandeel eerst zelf
+in te vullen. Het betreft transparante rekenaannames, geen empirisch gemeten
+uitstroompercentages. Kandidaten blijven uitgesloten. Alle percentages blijven
+aanpasbaar; expliciete beroepskeuzes gebruiken het gedeelde budget van maximaal
+100% per opleiding en de rest wordt over de overige directe beroepen verdeeld.
+De historische groei per opleiding blijft ongewijzigd.
+
+### Mbo in Toekomst 2035
+
+De bestaande mbo-modelkoppelingen tellen mee in de rekentool en in de beschikbare
+beroepsgroepen. Ze behouden bronstatus `VOORSTEL`; hbo/wo-relaties met status
+`KANDIDAAT` blijven uitgesloten. Het standaard beroepsaandeel wordt gelijk
+verdeeld over de toegelaten beroepen, inclusief deze mbo-koppelingen.

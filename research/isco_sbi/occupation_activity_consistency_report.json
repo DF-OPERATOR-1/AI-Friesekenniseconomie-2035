@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-07",
+  "profiles": 436,
+  "acceptedOccupationActivityPairs": 7687,
+  "iscoSourcePopulationRows": 4563,
+  "tests": "Alle beroepsvoorstellen delen dezelfde selectie in beide richtingen; oorspronkelijke CSV-populaties blijven intact.",
+  "limitation": "Dit is een controle op selectieconsistentie en bronpopulaties, geen inhoudelijke vakexpertvalidatie van alle modelvoorstellen.",
+  "dataScientist": {
+    "isco": "2120",
+    "accepted": [
+      {
+        "code": "6201",
+        "label": "Ontwikkelen, produceren en uitgeven van software"
+      },
+      {
+        "code": "6202",
+        "label": "Advisering en ondersteuning op het gebied van informatietechnologie"
+      }
+    ],
+    "excluded": [
+      {
+        "code": "5812",
+        "review": {
+          "occupation_uri": "https://linkeddata.competentnl.nl/id/uwv/occupation/EECEF52E23",
+          "sbi_code": "5812",
+          "status": "supporting",
+          "reason": "Ruwe data verwerken en voorspellende modellen ontwikkelen is niet hetzelfde als databanken samenstellen en beschikbaar stellen als hoofdactiviteit. De tekstscore alleen onderbouwt geen directe branchekoppeling voor data scientist.",
+          "reviewed_at": "2026-12-07",
+          "method": "Inhoudelijke controle door de assistent op basis van de bestaande beroepsomschrijving en SBI-2008-activiteiten; geen onafhankelijke vakexpertvalidatie."
+        }
+      }
+    ],
+    "photography": []
+  }
+}

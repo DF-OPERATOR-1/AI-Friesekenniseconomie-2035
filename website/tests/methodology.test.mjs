@@ -9,11 +9,13 @@ const cache = new URL('../node_modules/.cache/methodology-tests/', import.meta.u
 await fs.mkdir(cache, { recursive: true });
 for (const name of [
   'Methodology',
+  'FutureSources',
   'References',
   'TopicIcon',
   'ui',
   'EducationAccountability',
   'EducationSources',
+  'HoOccupations',
   'ResearchDownloads',
   'SourceInformation',
 ]) {
@@ -31,7 +33,7 @@ for (const name of [
     })
     .outputText.replaceAll('import.meta.env.BASE_URL', "'/'")
     .replace(
-      /from '\.\/(References|TopicIcon|ui|EducationAccountability|EducationSources|SourceInformation)'/g,
+      /from '\.\/(References|TopicIcon|ui|EducationAccountability|EducationSources|SourceInformation|HoOccupations|FutureSources)'/g,
       "from './$1.mjs'",
     )
     .replace(
@@ -63,14 +65,14 @@ test('methodologie toont vier hoofdsecties en compacte kernkeuzes zonder klikken
     'Invloed van AI',
     'Werkgelegenheid en demografie',
     'Onderwijs en instroom',
-    'Samenhang richting 2035',
+    'Toekomst 2035',
   ]);
   for (const text of [
     'AI-blootstelling laat zien',
     'Complementariteit laat zien',
     'Voor 422 van de 436',
     'We gebruiken zes bestanden van Dienst Uitvoering Onderwijs (DUO)',
-    'nog geen gevalideerde voorspellingen',
+    'door NHL Stenden ontwikkelde toekomstscenario’s',
   ])
     assert.ok(visible.includes(text));
   assert.doesNotMatch(
@@ -85,7 +87,7 @@ test('technische details, formule en volledige bronvermeldingen blijven ingeklap
     'Hoe wordt complementariteit berekend?',
     'Hoe koppelen we Amerikaanse beroepen aan ISCO-08?',
     'Hoe hebben we de resultaten gecontroleerd?',
-    'Welke arbeidsmarktgegevens gebruiken we?',
+    'Hoe zijn de werkgelegenheidsgegevens geselecteerd en verwerkt?',
     'Hoe zijn de onderwijsgegevens geselecteerd en verwerkt?',
   ])
     assert.ok(summaries.includes(title));
@@ -117,7 +119,7 @@ test('opleidingskoppelingen staan als uitklapper binnen Onderwijs en instroom', 
     /<summary>Hoe koppelen wij opleidingen aan beroepen\?<\/summary>/,
   );
   assert.match(education, /Hbo en wo · koppeling aan ISCO-08/);
-  assert.match(education, /Mbo · kwalificaties en geschatte beroepskoppelingen/);
+  assert.match(education, /Mbo en aansluitende beroepen/);
   assert.match(education, /Literatuurlijst/);
   assert.doesNotMatch(
     visibleContent(html),
@@ -158,10 +160,7 @@ test('opleidingsbronnen hebben een eigen kop en behouden bronlinks, attributie e
     else assert.doesNotMatch(markup, /niet als CSV beschikbaar gesteld/);
     assert.doesNotMatch(markup, /ho_alle_isco.csv|mbo_beroep_matches.csv/);
   }
-  assert.doesNotMatch(
-    sourceHtml,
-    /href="#methodologie\/opleiding-beroep-verantwoording"/,
-  );
+  assert.match(sourceHtml, /href="#methodologie\/opleiding-beroep-verantwoording"/);
   assert.doesNotMatch(html, /href="#open-data\/opleidingskoppelingen"/);
   assert.match(sourceHtml, /id="opleidingskoppelingen"/);
 });
@@ -169,7 +168,7 @@ test('opleidingsbronnen hebben een eigen kop en behouden bronlinks, attributie e
 test('mbo-toelichting is beknopt en overbodige bronverwijzingen zijn verwijderd', () => {
   assert.match(
     html,
-    /schattingen en onderzoeksvoorstellen van DataFryslân. Deze moeten nog worden gevalideerd/,
+    /We controleren de bronbestanden, beroepsidentificaties en ISCO-routes/,
   );
   assert.match(html, /<h3 id="references-education-mappings">Literatuurlijst<\/h3>/);
   assert.doesNotMatch(
@@ -192,13 +191,7 @@ test('broncatalogus sorteert secties alfabetisch en gebruikt dezelfde compacte r
   const groups = sourceGroups(rows);
   assert.deepEqual(
     groups.map((group) => group.title),
-    [
-      'AI-beroepsscores',
-      'Beroepsinhoud',
-      'Onderwijs',
-      'Opleidingskoppelingen',
-      'Vacatures',
-    ],
+    ['AI-beroepsscores', 'Beroepsinhoud', 'Onderwijs', 'Opleidingskoppelingen'],
   );
   const sourceRows = sourceHtml.match(/class="source-row"/g) || [];
   assert.equal(sourceRows.length, 2);
@@ -355,4 +348,33 @@ test('onderwijsmethodologie beschrijft afscherming voor alle niveaus zonder vast
   assert.doesNotMatch(education.split('<aside')[0], /2020–2024|2021–2025/);
   assert.match(education, /exacte totaal/);
   assert.match(education, /geen bewijs/);
+});
+
+test('Toekomst 2035 behoudt de uitklapstijl en verwijst naar de overige bronnen zonder dubbele literatuurlijsten', () => {
+  const future = html
+    .split('<section class="methodology-topic" id="methodologie-samenhang">')[1]
+    .split('</section>')[0];
+  assert.equal(
+    (future.match(/<details class="methodology-disclosure"/g) ?? []).length,
+    2,
+  );
+  assert.match(future, /Welke toekomstscenario’s onderscheiden we/);
+  assert.match(future, /Welke cijfers gebruiken we en hoe rekenen we/);
+  const sources = future
+    .split('aria-labelledby="references-future"')[1]
+    .split('</aside>')[0];
+  assert.equal((sources.match(/<li>/g) ?? []).length, 1);
+  assert.match(sources, /NHL Stenden/);
+  assert.match(sources, /Concept voor discussie/);
+  for (const id of [
+    'methodologie-onderwijs-instroom',
+    'methodologie-werkgelegenheid',
+    'methodologie-ai',
+  ])
+    assert.ok(sources.includes(`href="#methodologie/${id}"`));
+  assert.doesNotMatch(
+    sources,
+    /SPOLISBUS|BETAB|WoonbasePopulatiePersonen|Felten|Pizzinelli|BGE-M3/,
+  );
+  assert.doesNotMatch(visibleContent(future), /Verdringing en overschot/);
 });

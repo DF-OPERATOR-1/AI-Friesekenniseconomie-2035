@@ -11,6 +11,7 @@ Deze map bewaart bronkoppelingen en expliciete beoordelingen. Berekende kandidat
 | `mbo_codefamilies.json` | Gecontroleerde oude en nieuwe opleidingscodes voor trends |
 | `mbo_esco_validatie.json`, `mbo_esco_regressie.json` | Referenties en ontwikkelcontroles; niet automatisch te reconstrueren uit modeluitvoer |
 | `opleiding_beroep_proef_beoordelingen.json` | Expliciete bronbeoordelingen met onderbouwing |
+| `sbi/` | Beredeneerde branchekoppelingen en SBI-sectienamen; zie de [leeswijzer](sbi/README.md) |
 | `mbo_locaties/` | Handmatige aanbodselecties, uitsluitingen en bronverantwoording |
 
 De berekende `opleiding_beroep.csv` is verplaatst naar `data/processed/`. Controleverslagen staan gebundeld in `data/processed/controles/`.

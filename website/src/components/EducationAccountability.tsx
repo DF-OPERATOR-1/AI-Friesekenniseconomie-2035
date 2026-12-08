@@ -5,7 +5,7 @@ export function EducationAccountability() {
     <details className="methodology-disclosure" id="opleiding-beroep-verantwoording">
       <summary>Hoe koppelen wij opleidingen aan beroepen?</summary>
       <div className="methodology-disclosure-content">
-        <h3>Hbo en wo · koppeling aan ISCO-08</h3>
+        <h3>Hbo en wo koppeling aan ISCO-08</h3>
         <p>
           Om inzicht te geven in de relatie tussen opleidingen en beroepen, koppelen wij
           Nederlandse hbo- en wo-opleidingen aan beroepsgroepen volgens de
@@ -53,16 +53,28 @@ export function EducationAccountability() {
           opleiding geen geschikte beroepskoppeling beschikbaar is. Dit betekent niet
           dat de opleiding geen arbeidsmarktperspectief biedt.
         </p>
-        <h3>Mbo · kwalificaties en geschatte beroepskoppelingen</h3>
+        <h3>Mbo en aansluitende beroepen</h3>
         <p>
           Voor mbo koppelen we de officiële SBB-kwalificatienaam via de erkende
           opleidingscode (CREBO) en het schooljaar. Een kwalificatienaam is niet
           automatisch een ISCO-beroepsgroep.
         </p>
         <p>
-          Aanvullende beroepskoppelingen gebruiken CompetentNL en ESCO. Dit zijn
-          schattingen en onderzoeksvoorstellen van DataFryslân. Deze moeten nog worden
-          gevalideerd.
+          Voor de beroepskoppeling vergelijken we opleidingsbeschrijvingen en
+          werkzaamheden met beroepen uit CompetentNL en ESCO. De zoekronde betrekt alle
+          beschikbare CompetentNL-beroepen. Voor oudere opleidingen gebruiken we waar
+          beschikbaar ook SBB-beroepsbeschrijvingen. We kijken naar de werkcontext,
+          vaardigheden, kennis en verantwoordelijkheden. Alleen een overeenkomstige naam
+          of algemene vaardigheid is niet genoeg. De ISCO-code wordt overgenomen uit de
+          beroepsbron.
+        </p>
+        <p>
+          We controleren de bronbestanden, beroepsidentificaties en ISCO-routes.
+          Koppelingen met onvoldoende onderbouwing of een andere beroepsrol worden niet
+          getoond. Duidelijke aansluitingen zijn ook rechtstreeks met de opleidings- en
+          beroepsbeschrijving vergeleken. Oudere opleidingscodes worden alleen verbonden
+          via dezelfde gecontroleerde SBB-kwalificatie en hetzelfde niveau, voor de
+          bijbehorende schooljaren.
         </p>
         <aside
           className="methodology-references"
@@ -70,15 +82,6 @@ export function EducationAccountability() {
         >
           <h3 id="references-education-mappings">Literatuurlijst</h3>
           <EducationSourceList />
-          <p>
-            De volledige technische verantwoording van de gebruikte classificaties,
-            koppelregels en controles is op verzoek beschikbaar.
-          </p>
-          <p>
-            De opleidingskoppelingen met ISCO voor hbo en wo en met CompetentNL-beroepen
-            voor mbo worden uitsluitend op de website weergegeven en niet als CSV
-            beschikbaar gesteld.
-          </p>
         </aside>
       </div>
     </details>

@@ -1,3 +1,4 @@
+import { RangeInfo } from './EducationInfo';
 import {
   Area,
   CartesianGrid,
@@ -8,9 +9,11 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import type { CourseProjection } from './scenario2035';
+import type { CourseProjection, Interval } from './scenario2035';
 import { formatInterval } from './scenario2035';
 import { cumulativeInflowSeries } from './scenarioPresentation';
+const displayCount = (value: Interval) =>
+  value.upper > 0 && value.upper < 1 ? 'Minder dan 1' : formatInterval(value);
 export function ScenarioForecastChart({
   points: annualPoints,
   cumulative = false,
@@ -27,48 +30,53 @@ export function ScenarioForecastChart({
     lower: point.inflow.lower,
     upper: point.inflow.upper,
   }));
+  const upper = Math.max(1, ...points.map((point) => point.inflow.upper)) * 1.1;
+  const axisWidth = Math.max(
+    42,
+    upper.toLocaleString('nl-NL', { maximumFractionDigits: upper < 10 ? 2 : 0 })
+      .length *
+      8 +
+      14,
+  );
   return (
     <figure className="education-trend scenario-forecast-chart">
-      <figcaption>
-        {cumulative
-          ? 'Cumulatieve potentiële instroom'
-          : 'Potentiële instroom per jaar'}{' '}
-        · 2025–2035
-        {cumulative && (
-          <strong>{formatInterval(points.at(-1)?.inflow ?? null)} personen</strong>
-        )}
-      </figcaption>
-      <p className="scenario-assumption">
-        Rekentool op basis van DUO-afgestudeerden en aannames
-        {range ? '. Bandbreedte door afgeschermde DUO-aantallen' : ''}
-      </p>
+      {range && (
+        <p className="source-caption">
+          <RangeInfo text="De bandbreedte toont de laagste en hoogste berekende instroom. Afgeschermde DUO-aantallen (‘<5’) en de ingestelde aandelen en groei werken hierin door." />
+        </p>
+      )}
       <div
         className="education-trend-chart"
         role="img"
-        aria-label={points
-          .map((point) => `${point.year}: ${formatInterval(point.inflow)}`)
-          .join('; ')}
+        aria-label={`${cumulative ? 'Totale berekende instroom vanaf 2025' : 'Berekende instroom per jaar'}. ${points.map((point) => `${point.year}: ${displayCount(point.inflow)}`).join('; ')}`}
       >
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart
             data={data}
-            margin={{ top: 16, right: 20, bottom: 4, left: 4 }}
+            margin={{ top: 12, right: 20, bottom: 12, left: 0 }}
+            accessibilityLayer
           >
             <CartesianGrid vertical={false} stroke="var(--border)" />
             <XAxis
               dataKey="year"
+              type="number"
+              domain={[2025, 2035]}
+              ticks={[2025, 2027, 2029, 2031, 2033, 2035]}
+              minTickGap={20}
               tickLine={false}
-              tick={{ fill: 'var(--muted)', fontSize: 12 }}
+              tick={{ fill: 'var(--muted)', fontSize: 14 }}
             />
             <YAxis
-              domain={[0, 'auto']}
+              domain={[0, upper]}
               tickFormatter={(value) =>
-                Number(value).toLocaleString('nl-NL', { maximumFractionDigits: 0 })
+                Number(value).toLocaleString('nl-NL', {
+                  maximumFractionDigits: upper < 10 ? 2 : 0,
+                })
               }
-              allowDecimals={false}
+              allowDecimals={upper < 10}
               tickLine={false}
-              tick={{ fill: 'var(--muted)', fontSize: 12 }}
-              width={55}
+              tick={{ fill: 'var(--muted)', fontSize: 14 }}
+              width={axisWidth}
             />
             <Tooltip
               content={({ active, payload }) =>
@@ -76,10 +84,8 @@ export function ScenarioForecastChart({
                   <div className="education-trend-tooltip">
                     <strong>{payload[0].payload.year}</strong>
                     <p>
-                      {formatInterval(payload[0].payload.inflow)} potentiële
-                      professionals{cumulative ? ' tot en met dit jaar' : ' per jaar'}
+                      {displayCount(payload[0].payload.inflow)} potentiële professionals
                     </p>
-                    <p>Berekende instroom; geen gemeten arbeidsmarktinstroom.</p>
                   </div>
                 ) : null
               }
@@ -126,9 +132,7 @@ export function ScenarioForecastChart({
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      <p className="chart-source">
-        Bron: DUO en gebruikersaannames. Berekening: DataFryslân.
-      </p>
+      <p className="chart-source">Bron: DUO</p>
     </figure>
   );
 }

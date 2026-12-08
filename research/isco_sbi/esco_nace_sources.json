@@ -1,0 +1,14 @@
+{
+  "esco_nace_rev21.xlsx": {
+    "url": "https://esco.ec.europa.eu/system/files/2026-02/ESCO-NACE%20rev.%202.1%20crosswalk.xlsx",
+    "sha256": "b0e6db8589cd7a54e13aeb4c9062d5188c93f381e99dff36586ca2eb4dc30f9e"
+  },
+  "sbi2025_sbi2008_v20.xlsx": {
+    "url": "https://www.cbs.nl/-/media/cbs/onze-diensten/methoden/classificaties/documents/2026/schakelschema-sbi2025sbi2008-v20.xlsx",
+    "sha256": "d1fa7dfde0375985180d519502e9af85312635fe8f264b1addcabf705cf3107b"
+  },
+  "sbi2025_structure_2026.xlsx": {
+    "url": "https://www.cbs.nl/-/media/cbs/onze-diensten/methoden/classificaties/documents/2025/sbi2025-structuur-versie-2026-code-zonder-puntjes-nl-en-en.xlsx",
+    "sha256": "e45bb9d28b83cf6c87a6671a0411bd275d714967b3fccdf79c2a8a0cf7bafc46"
+  }
+}

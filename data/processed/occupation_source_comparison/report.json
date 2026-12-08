@@ -1,0 +1,49 @@
+{
+  "scope": "uitsluitend_de_aanwezige_lokale_exports",
+  "cnl_rows": 3294,
+  "cnl_unique_occupations": 3294,
+  "cnl_isco_groups": 396,
+  "esco_version": "1.2.1",
+  "esco_raw_rows": 3043,
+  "esco_unique_occupations": 3039,
+  "esco_isco_groups": 426,
+  "exact_label_pairs": 397,
+  "same_isco_pairs": 326,
+  "different_isco_pairs": 71,
+  "matched_unique_cnl": 396,
+  "matched_unique_esco": 397,
+  "esco_occupations_with_nace_codes": 3039,
+  "data_scientist": {
+    "cnl_label": "Data scientist",
+    "esco_label": "data scientist",
+    "cnl_uri": "https://linkeddata.competentnl.nl/id/uwv/occupation/EECEF52E23",
+    "esco_uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+    "cnl_isco": "2120",
+    "esco_isco": "2511",
+    "same_isco": false,
+    "cnl_brc_class": "07",
+    "esco_brc_class": "08",
+    "cnl_description": "Werkt met datasets en verwerkt ruwe data tot bruikbare data. Past statische modellen en wiskundige technieken toe op data. Zoekt daarbij naar verbanden en patronen in data. Bouwt, test en valideert voorspellende modellen. Visualiseert en presenteert inzichten uit data en adviseert op grond hiervan management en klanten. Een data scientist kan zowel werkzaam zijn in een commerciële functie als bij de overheid en bij onderzoeksinstituten.",
+    "esco_description": "Data scientists zoeken en interpreteren rijke gegevensbronnen, beheren grote hoeveelheden gegevens, voegen gegevensbronnen samen, zorgen voor de consistentie van datasets en creëren visualisaties om te helpen gegevens te begrijpen. Zij bouwen wiskundige modellen op basis van data, presenteren en communiceren gegevensinzichten en bevindingen aan specialisten en wetenschappers in hun team en, indien nodig, aan een niet-deskundig publiek, en bevelen manieren aan om de data toe te passen.",
+    "esco_nace_codes": "http://data.europa.eu/ux2/nace2.1/621,|http://data.europa.eu/ux2/nace2.1/622",
+    "match_basis": "gelijke_voorkeursnaam_na_case_en_witruimtenormalisatie",
+    "review_status": "te_beoordelen_geen_officiele_beroepscrosswalk"
+  },
+  "website_policy": "CompetentNL-groepen leidend; ESCO alleen voor ontbrekende ISCO-groepen. Geen wijziging uitgevoerd.",
+  "caveats": [
+    "Gelijke naam is slechts een kandidaatrelatie; omschrijvingen kunnen anders zijn afgebakend.",
+    "71 afwijkende codes zijn geen bewezen fouten en geen foutpercentage voor de volledige bronnen.",
+    "Verschillen worden niet automatisch overschreven of als dubbele beroepen samengevoegd.",
+    "ESCO-NACE is een afzonderlijke sectorcrosswalk; versieverschil NACE 2.1 versus SBI 2008 vereist controle."
+  ],
+  "sources": {
+    "esco_occupations": "https://esco.ec.europa.eu/en/classification/occupation-main",
+    "esco_nace": "https://esco.ec.europa.eu/en/use-esco/other-crosswalks",
+    "esco_nace_method": "https://esco.ec.europa.eu/system/files/2025-12/ESCO-NACE_mapping_technical_report.docx"
+  },
+  "source_sha256": {
+    "data/raw/competentnl/beroepen_isco.csv": "9f8e5dbb73e38f41d1e74e56c2b79e53de31beac58e64a179c020f3b1fe0fc59",
+    "data/raw/esco/v1.2.1/nl/occupations_nl.csv": "fff52e5e9917571d68391e32b9c215c423db3e34b8db278dd15cde0057d4f7dc",
+    "data/mappings/isco2008_brc2014.csv": "d1cc97dcb84c9fd644bfc2bc43591caabd15a10ae9a26a62fba85cddc8d115d1"
+  }
+}

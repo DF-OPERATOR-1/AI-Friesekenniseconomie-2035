@@ -1,10 +1,11 @@
+import { HoSourceText } from './HoOccupations';
 import { SourceInformation } from './SourceInformation';
 import type { ReactNode } from 'react';
 const educationReferences = [
   {
     id: 'sbb',
     title: 'SBB',
-    description: 'Kwalificatienamen en erkende opleidingscodes',
+    description: 'Kwalificatienamen, opleidingscodes en beroepsbeschrijvingen',
     content: (
       <>
         Samenwerkingsorganisatie Beroepsonderwijs Bedrijfsleven. (z.d.).{' '}
@@ -17,7 +18,16 @@ const educationReferences = [
     note: (
       <>
         De officiële kwalificatienaam wordt via de opleidingscode gekoppeld; dit is geen
-        ISCO-beroepstoewijzing.
+        ISCO-beroepstoewijzing. Voor oudere opleidingen gebruiken we ook de
+        certificaatsupplementen{' '}
+        <a href="https://www.s-bb.nl/media/snwpcaqh/allround-kapper-25399-1516-nl-juli2015.pdf">
+          Allround kapper
+        </a>{' '}
+        en{' '}
+        <a href="https://www.s-bb.nl/media/x2bi1tvk/manager-ondernemer-horeca-25184-1516-nl.pdf">
+          Manager/ondernemer horeca
+        </a>
+        .
       </>
     ),
   },
@@ -84,16 +94,7 @@ const educationReferences = [
         </a>
       </>
     ),
-    note: (
-      <>
-        Er is gebruik gemaakt van de data van Landelijk Centrum Studiekeuze.{' '}
-        <a href="https://lcsk.nl/over-ons/studiekeuzedata-raadplegen/">
-          Landelijk Centrum Studiekeuze
-        </a>{' '}
-        – Studiekeuzedatabase, versie 26.6. De koppelingen tussen opleidingen en
-        ISCO-beroepen zijn door DataFryslân samengesteld.
-      </>
-    ),
+    note: <HoSourceText />,
   },
   {
     id: 'cbs',
@@ -207,15 +208,7 @@ const sourceMetadata: Record<
     processing:
       'De koppelingen tussen opleidingen en ISCO-beroepen zijn door DataFryslân samengesteld via SOI en ISCED.',
     classification: 'SOI, ISCED en ISCO-08',
-    license: (
-      <>
-        Er is gebruik gemaakt van de data van Landelijk Centrum Studiekeuze.{' '}
-        <a href="https://lcsk.nl/over-ons/studiekeuzedata-raadplegen/">
-          Landelijk Centrum Studiekeuze
-        </a>{' '}
-        – Studiekeuzedatabase, versie 26.6.
-      </>
-    ),
+    license: <HoSourceText />,
   },
   cbs: {
     file: 'codelijsten-isco-08.xls',

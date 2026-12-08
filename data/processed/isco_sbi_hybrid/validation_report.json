@@ -1,0 +1,177 @@
+{
+  "status": "semantic_complete",
+  "config": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "resolved_model": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181",
+    "threshold": 0.65,
+    "threshold_status": "voorlopig_niet_geoptimaliseerd",
+    "max_links": 5,
+    "sbi_level": "section",
+    "weights": {
+      "description": 0.4,
+      "tasks": 0.4,
+      "knowledge_areas": 0.15,
+      "skills": 0.05
+    },
+    "seed": 2035,
+    "device": "mps"
+  },
+  "source_sha256": {
+    "data/raw/cbs/sbi2008/SBI_2008_update_2022_toelichting.md": "116863d33bf3c14424cb59fb1e51c94dad9b98cf775f4f32ac8cd0d566b18734",
+    "data/mappings/sbi/sbi2008_secties.json": "70a875af0a6605281e52a6b9f6995718d9921072f89eff64f599e9f76349b179",
+    "data/mappings/isco2008_brc2014.csv": "d1cc97dcb84c9fd644bfc2bc43591caabd15a10ae9a26a62fba85cddc8d115d1",
+    "data/processed/competentnl_occupations.json.gz": "5b577c22c513dd63f7a60060aeac856cbe1c25cfde4c619838f7ef9d9043d16d",
+    "data/raw/cbs/85081NED/BedrijfstakkenBranchesSBI2008.json": "bb387e4e88eb74b025086b5743aecc3466baaad81c7a9b15f1f8ea1b9158734a",
+    "data/raw/cbs/85081NED/Beroepenindeling.json": "b7acea0240d2dcfd31c489aa1fa7d95e9d7c1e1d50594a21dfdcaa88a4178d5c",
+    "data/raw/cbs/85081NED/DataProperties.json": "f840c795f335ff87e5348b75a1db37ac60dc62da6b6c9f136df12d75f07e84e5",
+    "data/raw/cbs/85081NED/Perioden.json": "e87ad33c37d7d94af1c68c89e0752ae78100b3d09e7fa93add9dc46817c575f8",
+    "data/raw/cbs/85081NED/TableInfos.json": "2cbd04c544217616f1714964b224225eefe3c26c8b4ce9cafee4b592a0d15148",
+    "data/raw/cbs/85081NED/TypedDataSet.json": "6d331a7fe805794532955a565d0171bf9ce79443bdb1cc2915ec30c780f55e09",
+    "data/raw/cbs/85081NED/snapshot.json": "14c6bd553ccc50e68f7488b5ef8c27ea6d0610385033969f95687c651fafab6e"
+  },
+  "isco_universe": 588,
+  "competentnl_isco": 396,
+  "sbi_universe": 21,
+  "counts": {
+    "empirisch": 2599,
+    "potentieel": 778
+  },
+  "unknown_pairs": 8971,
+  "coverage_percent": 94.5578231292517,
+  "observations": {
+    "positief_afgerond": 3024,
+    "ontbrekend_of_onderdrukt": 12888
+  },
+  "excluded_observations": 14464,
+  "evidence_rows": 46040,
+  "embeddings": {
+    "documents": 1605,
+    "chunks": 1619,
+    "long_documents": 7,
+    "cache_hits": 1605
+  },
+  "evaluation": {
+    "broad_brc_proxy": {
+      "reference_pairs": 2599,
+      "evaluated_pairs": 1861,
+      "evaluated_isco": 380,
+      "mrr": 0.738623700860543,
+      "recall_at_5": 0.5289974937343359,
+      "recall_at_10": 0.7706349206349206,
+      "recall_at_20": 0.9963909774436089
+    },
+    "unambiguous_brc": {
+      "reference_pairs": 0,
+      "evaluated_pairs": 0,
+      "evaluated_isco": 0,
+      "mrr": null,
+      "recall_at_5": null,
+      "recall_at_10": null,
+      "recall_at_20": null
+    }
+  },
+  "similarity_distribution": {
+    "min": 0.4073156694141822,
+    "p10": 0.5071717167358138,
+    "p25": 0.5441400410518825,
+    "median": 0.5857936229150773,
+    "p75": 0.6302091487609484,
+    "p90": 0.6746999264641826,
+    "max": 0.8316494533480882
+  },
+  "empirical_score_distribution": {
+    "min": 0.44108886707477085,
+    "p10": 0.5398861050059134,
+    "p25": 0.5783515569544365,
+    "median": 0.6216036793026307,
+    "p75": 0.6686516261774502,
+    "p90": 0.7059260635705977,
+    "max": 0.8316494533480882
+  },
+  "potential_score_distribution": {
+    "min": 0.6500049309379938,
+    "p10": 0.6539723984060484,
+    "p25": 0.6621065034399475,
+    "median": 0.6764928405819262,
+    "p75": 0.6980449491286844,
+    "p90": 0.7262486559160168,
+    "max": 0.8043364902015998
+  },
+  "manual_sample_rows": 70,
+  "cross_sector_diagnostics": [
+    {
+      "example": "Data scientist bij ziekenhuis (ISCO-proxy; controleer concrete functienaam)",
+      "isco_code": "2120",
+      "sbi_code": "Q",
+      "similarity_score": 0.5856892343236314,
+      "semantic_rank": 9,
+      "selected": false,
+      "interpretation": "diagnostisch_voorbeeld_geen_gold_standard"
+    },
+    {
+      "example": "Accountant in industrie",
+      "isco_code": "2411",
+      "sbi_code": "C",
+      "similarity_score": 0.6153457318356426,
+      "semantic_rank": 9,
+      "selected": true,
+      "interpretation": "diagnostisch_voorbeeld_geen_gold_standard"
+    },
+    {
+      "example": "HR in onderwijs",
+      "isco_code": "2423",
+      "sbi_code": "P",
+      "similarity_score": 0.6221105787966946,
+      "semantic_rank": 7,
+      "selected": true,
+      "interpretation": "diagnostisch_voorbeeld_geen_gold_standard"
+    },
+    {
+      "example": "Softwareontwikkelaar bij bank",
+      "isco_code": "2512",
+      "sbi_code": "K",
+      "similarity_score": 0.5624911694543556,
+      "semantic_rank": 8,
+      "selected": true,
+      "interpretation": "diagnostisch_voorbeeld_geen_gold_standard"
+    }
+  ],
+  "manual_sample_strata": {
+    "sectorspecifiek": 10,
+    "sectoroverstijgend": 10,
+    "specialistisch": 10,
+    "zonder_empirische_koppeling": 10,
+    "potentieel_laag": 10,
+    "potentieel_midden": 10,
+    "potentieel_hoog": 10
+  },
+  "threshold_sensitivity": [
+    {
+      "threshold": 0.45,
+      "additional_pairs": 1980
+    },
+    {
+      "threshold": 0.5,
+      "additional_pairs": 1975
+    },
+    {
+      "threshold": 0.55,
+      "additional_pairs": 1879
+    },
+    {
+      "threshold": 0.6,
+      "additional_pairs": 1538
+    },
+    {
+      "threshold": 0.65,
+      "additional_pairs": 778
+    }
+  ],
+  "software_versions": {
+    "numpy": "2.5.5",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.15.0",
+    "transformers": "5.25.0"
+  }
+}

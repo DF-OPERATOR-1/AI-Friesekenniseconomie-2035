@@ -90,12 +90,42 @@
         "dta"
       ],
       "format_evidence": "Expliciete gebruikersinstructie: Excel- en Stata-downloads toevoegen naast de bestaande CSV-downloads."
+    },
+    "leeftijdsopbouw_per_sbi_aantal.csv": {
+      "approved": true,
+      "license": null,
+      "evidence": "Expliciete gebruikersinstructie: de drie aangeleverde werkgelegenheidsbestanden toevoegen bij Werkgelegenheid onder Bronnen en open data.",
+      "formats": [
+        "xlsx",
+        "dta"
+      ],
+      "format_evidence": "Expliciete gebruikersinstructie: deze werkgelegenheidsbestanden ook in de andere downloadformaten aanbieden."
+    },
+    "leeftijdsopbouw_per_sbi_uren.csv": {
+      "approved": true,
+      "license": null,
+      "evidence": "Expliciete gebruikersinstructie: de drie aangeleverde werkgelegenheidsbestanden toevoegen bij Werkgelegenheid onder Bronnen en open data.",
+      "formats": [
+        "xlsx",
+        "dta"
+      ],
+      "format_evidence": "Expliciete gebruikersinstructie: deze werkgelegenheidsbestanden ook in de andere downloadformaten aanbieden."
+    },
+    "uitstroom_tot_2035_frl.csv": {
+      "approved": true,
+      "license": null,
+      "evidence": "Expliciete gebruikersinstructie: de drie aangeleverde werkgelegenheidsbestanden toevoegen bij Werkgelegenheid onder Bronnen en open data.",
+      "formats": [
+        "xlsx",
+        "dta"
+      ],
+      "format_evidence": "Expliciete gebruikersinstructie: deze werkgelegenheidsbestanden ook in de andere downloadformaten aanbieden."
     }
   },
   "derived_data": {
     "atlas/profiles.json": {
       "approved": true,
-      "evidence": "Bestaande opdracht: beroepsscores en CompetentNL-beroepsinhoud op de website tonen."
+      "evidence": "Gebruiker vraagt beredeneerde SBI-branchevoorstellen voor alle concrete beroepen, met korte uitleg, trefwoorden en sectieletter met sectornaam als ondertitel. Volledige dekking van de beschikbare beroepsbronnen via inhoudelijke beroepsfamilies en functie-uitzonderingen; geen individuele vakexpertvalidatie. BRC- en vacaturecontext blijven buiten de websiteprofielen."
     },
     "atlas/catalogue.json": {
       "approved": true,
@@ -121,6 +151,26 @@
     "atlas/ho_isco_landelijk.json": {
       "approved": true,
       "evidence": "Gebruiker vraagt alle landelijke HO–ISCO-opleidingen bij beroepen te tonen; uitsluitend websiteweergave, geen CSV-download. Opleidingenpagina blijft de Friese DUO-selectie."
+    },
+    "atlas/restgroep_studenten.json": {
+      "approved": true,
+      "evidence": "Expliciete gebruikersopdracht: restgroep DUO-studenten integreren bij Toekomst 2035 met studentengroei en aandeel naar Friesland. Alleen geaggregeerde broncijfers; afgeschermde waarden als interval."
+    },
+    "atlas/scenario_opleidingen_landelijk.json": {
+      "approved": true,
+      "evidence": "Gebruiker vraagt landelijke opleiding–beroepskoppelingen in Toekomst 2035, ook voor opleidingen buiten de Friese selectie. Bestaande HO-bronrelaties en MBO-voorstellen met dezelfde beoordelingspolicy; geen nieuwe matches berekend."
+    },
+    "atlas/restgroep_afgestudeerden.json": {
+      "approved": true,
+      "evidence": "Expliciete gebruikersopdracht: vervang studenten in Toekomst 2035 door afgestudeerden binnen en buiten de Friese selectie. Afgeleide DUO-diplomaregistraties per opleiding en jaar met behoud van afscherming."
+    },
+    "atlas/microcbs_werkgelegenheid.json": {
+      "approved": true,
+      "evidence": "Gebruikersinstructie: aangeleverde microCBS-sectoraggregaten toevoegen aan beroepen en Toekomst 2035. Afgeschermde waarden behouden; geen automatische ISCO-verdeling."
+    },
+    "atlas/microcbs_werkgelegenheid_trend.json": {
+      "approved": true,
+      "evidence": "Gebruikersinstructie: een trendlijn voor werkgelegenheid toevoegen, vergelijkbaar met opleidingen in Fryslân. Bronjaren 2018–2025; ontbrekende waarden en oorspronkelijke groepsindeling behouden."
     }
   }
 }

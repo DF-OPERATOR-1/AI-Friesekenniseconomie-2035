@@ -14,7 +14,9 @@ for (const name of [
   'Education',
   'MboMatches',
   'HoOccupations',
+  'EducationInfo',
   'EducationSourceTable',
+  'RelatedSearch',
   'EducationOccupationPanel',
 ]) {
   const source = await fs.readFile(
@@ -40,6 +42,8 @@ for (const name of [
     .replace("'./MboMatches'", "'./MboMatches.mjs'")
     .replaceAll("'./educationTrendData'", "'./educationTrendData.mjs'")
     .replaceAll("'./educationPathways'", "'./educationPathways.mjs'")
+    .replace("'./RelatedSearch'", "'./RelatedSearch.mjs'")
+    .replaceAll("'./EducationInfo'", "'./EducationInfo.mjs'")
     .replaceAll('import.meta.env.BASE_URL', "'/'");
   await fs.writeFile(new URL(`${name}.mjs`, cache), output);
 }
@@ -513,7 +517,7 @@ test('mbo-koppelingen selecteren exact op opleidingscode, ISCO en beroepsidentif
   assert.match(html, /geen kanspercentage/);
   assert.match(html, /Bekijk dit specifieke beroep in de bron/);
   assert.match(html, /href="esco:a"/);
-  assert.match(html, /een onderzoeksvoorstel/);
+  assert.match(html, /gebaseerd op de inhoud van de/);
   assert.match(html, /· mbo/);
   const fallback = render(MboMatchList, {
     relations: [a],
@@ -1679,9 +1683,11 @@ const { selectEducationPopulation, EducationSummaryCards, EducationCountCard } =
 const { compareSourceValues, filterSourceRows } = await import(
   new URL('EducationSourceTable.mjs', cache)
 );
-const { uniqueEducationOccupations, EducationOccupationPanel } = await import(
-  new URL('EducationOccupationPanel.mjs', cache)
-);
+const {
+  uniqueEducationOccupations,
+  EducationOccupationPanel,
+  educationOccupationPage,
+} = await import(new URL('EducationOccupationPanel.mjs', cache));
 const { resolveEducationSeries, educationChartTrend } = await import(
   new URL('educationTrendData.mjs', cache)
 );
@@ -1813,7 +1819,7 @@ test('brontabellen behouden alle kolommen en bronwaarden, met sortering, filters
   );
   assert.equal(JSON.stringify(rows), before);
 });
-test('beroepsgroeptelling ontdubbelt ISCO-relaties en toont alle links in een compact scrollvak', () => {
+test('beroepsgroeptelling ontdubbelt ISCO-relaties en pagineert per tien', () => {
   const rows = Array.from({ length: 12 }, (_, index) => ({
     code: String(1100 + index),
     name: `Groep ${index}`,
@@ -1829,6 +1835,13 @@ test('beroepsgroeptelling ontdubbelt ISCO-relaties en toont alle links in een co
     ['bachelor'],
   );
   assert.equal(matches.length, 12);
+  const last = educationOccupationPage(matches, 1);
+  assert.equal(last.items.length, 2);
+  assert.equal(last.start, 11);
+  assert.equal(last.end, 12);
+  assert.equal(educationOccupationPage(matches, 99).page, 1);
+  assert.equal(educationOccupationPage(matches.slice(0, 3), 1).page, 0);
+
   assert.equal(matches.find((row) => row.code === '1100').kind, 'DIRECT');
   const html = render(EducationOccupationPanel, {
     matches,
@@ -1837,9 +1850,11 @@ test('beroepsgroeptelling ontdubbelt ISCO-relaties en toont alle links in een co
     error: false,
     qualifications: [],
   });
-  assert.equal((html.match(/href="#beroep\//g) ?? []).length, 12);
-  assert.match(html, /occupation-course-scroll education-career-scroll/);
-  assert.match(html, /tabindex="0"/);
+  assert.equal((html.match(/href="#beroep\//g) ?? []).length, 10);
+  assert.match(html, /occupation-course-paged-list education-career-scroll/);
+  assert.match(html, /1–10 van 12 beroepsgroepen/);
+  assert.match(html, /Paginering aansluitende beroepsgroepen/);
+  assert.doesNotMatch(html, /tabindex="0"/);
   assert.doesNotMatch(html, /Toon alle beroepsgroepen|Toon minder beroepsgroepen/);
   assert.match(html, /Zoek een beroepsgroep/);
   assert.match(html, /Aansluitende beroepsgroepen/);
@@ -1848,14 +1863,14 @@ test('beroepsgroeptelling ontdubbelt ISCO-relaties en toont alle links in een co
     /Over deze koppeling|education-relation-details|ISCO-08: 1100/,
   );
   const candidate = render(EducationOccupationPanel, {
-    matches: [...matches, { code: '9998', name: 'Kandidaat', kind: 'KANDIDAAT' }],
+    matches: [matches[0], { code: '9998', name: 'Kandidaat', kind: 'KANDIDAAT' }],
     relations: null,
     loading: false,
     error: false,
     qualifications: [],
   });
   assert.doesNotMatch(candidate, /Directe koppelingen/);
-  assert.match(candidate, /Afgeleide koppelingen · kandidaten/);
+  assert.match(candidate, /Afgeleide koppelingen/);
   assert.match(candidate, /href="#beroep\/9998"/);
 });
 test('officiële opleidingsnamen met B en M worden exact als titel getoond, ook met een codefamilie', () => {
@@ -2130,4 +2145,94 @@ test('afwezige broncodes worden niet met lege telcellen of ontbrekende jaarregel
     ).status,
     'incomplete',
   );
+});
+
+test('zoeken op beroep vindt gekoppelde opleidingen zonder de opleidingsnaam te raden', async () => {
+  const { courseOccupationSearchLabels, filteredCourseGroups } = await import(
+    new URL('Education.mjs', cache)
+  );
+  const profile = {
+    isco_code: '2120',
+    title: 'Wiskundigen',
+    occupation_names: ['Data scientist'],
+  };
+  const course = {
+    code: '90001',
+    education_type: 'hbo',
+    occupations: [
+      { code: '2120', name: 'Wiskundigen', degree: 'bachelor', kind: 'DIRECT' },
+    ],
+    years: {
+      2025: {
+        names: ['Analyseopleiding'],
+        levels: ['bachelor'],
+        institutions: ['NHL'],
+        places: [],
+        qualifications: [],
+        pathways: [],
+      },
+    },
+  };
+  const labels = courseOccupationSearchLabels(
+    [course],
+    '2025',
+    [],
+    [profile],
+    'data scientist',
+  );
+  assert.deepEqual(labels['hbo:90001'], ['Wiskundigen']);
+  assert.equal(
+    filteredCourseGroups([course], '2025', '', 'data scientist', '', labels).length,
+    1,
+  );
+  assert.equal(
+    filteredCourseGroups([course], '2025', 'master', 'data scientist', '', labels)
+      .length,
+    0,
+  );
+  assert.equal(
+    filteredCourseGroups([course], '2024', '', 'data scientist', '', labels).length,
+    0,
+  );
+  assert.equal(
+    filteredCourseGroups([course], '2025', '', 'data scientist', 'mbo', labels).length,
+    0,
+  );
+  assert.deepEqual(
+    courseOccupationSearchLabels([course], '2025', [], [profile], 'onbekend beroep'),
+    {},
+  );
+});
+test('mbo-beroepssuggesties respecteren de gekoppelde opleiding en bronjaren', async () => {
+  const { courseOccupationSearchLabels } = await import(
+    new URL('Education.mjs', cache)
+  );
+  const course = {
+    code: '90002',
+    education_type: 'mbo',
+    years: { 2025: { levels: ['4'] }, 2024: { levels: ['4'] } },
+  };
+  const relations = [
+    { code: '90002', occupation: 'Laborant', isco: '3111', years: ['2025'] },
+  ];
+  assert.deepEqual(
+    courseOccupationSearchLabels([course], '2025', relations, [], 'laborant'),
+    { 'mbo:90002': ['Laborant'] },
+  );
+  assert.deepEqual(
+    courseOccupationSearchLabels([course], '2024', relations, [], 'laborant'),
+    {},
+  );
+});
+
+test('bandbreedte-uitleg heeft dezelfde toegankelijke knop en verschijnt alleen bij een bereik', async () => {
+  const { RangeInfo } = await import(new URL('EducationInfo.mjs', cache));
+  const html = render(RangeInfo, { range: { lower: 100, upper: 109 } });
+  assert.match(html, /Bandbreedte/);
+  assert.match(html, /class="education-info"/);
+  assert.match(html, /role="tooltip"/);
+  const described = html.match(/aria-describedby="([^"]+)"/)[1];
+  assert.ok(html.includes(`id="${described}"`));
+  assert.equal(render(RangeInfo, { range: { lower: 0, upper: 0 } }), '');
+  assert.equal(render(RangeInfo, { range: null }), '');
 });

@@ -1,0 +1,561 @@
+isco_codes	pattern	sbi_codes	explanation	keywords	priority
+1112	brandweer	8425	Je geeft leiding aan brandweerzorg en incidentbestrijding. Dat past bij de brandweer.	Brandweer|Veiligheid	0
+1112	politie	8424	Je geeft leiding aan politiewerk en openbare veiligheid. Dat past bij politie.	Politie|Openbare orde	0
+1112	diplomatiek	8421	Je vertegenwoordigt de overheid in het buitenland. Dat past bij buitenlandse zaken.	Diplomatie|Buitenlandse zaken	0
+1114	sportbond	93196	Je bestuurt een sportbond en behartigt belangen van de sport. Dat past bij overkoepelende sportorganisaties.	Sport|Belangenbehartiging	0
+1114	werknemer	9420	Je vertegenwoordigt de belangen van werknemers. Dat past bij een werknemersorganisatie.	Werknemers|Belangen	0
+1114	werkgever|bedrijfsschap|product-	9411	Je vertegenwoordigt ondernemers of een bedrijfstak. Dat past bij bedrijfs- en werkgeversorganisaties.	Ondernemers|Bedrijfstak	0
+1211	accountant	6920	Je geeft leiding aan een kantoor dat financiële informatie controleert en klanten adviseert. Dat past bij accountancy.	Accountancy|Financiële controle	0
+1212	uitzend	78201	Je organiseert het tijdelijk inzetten van medewerkers bij andere bedrijven. Dat past bij een uitzendbureau.	Uitzenden|Personeel	0
+1212	loopbaan|outplacement|werving|selectie	7810	Je begeleidt mensen naar werk of werft personeel. Dat past bij arbeidsbemiddeling.	Werving|Loopbaan|Werk	0
+1213	openbare orde	8411	Je organiseert overheidsbeleid voor openbare orde en veiligheid. Dat past bij openbaar bestuur.	Overheid|Veiligheid	0
+1213	afdeling|economische zaken	8411	Je leidt een beleidsafdeling van de overheid. Dat past bij openbaar bestuur.	Overheidsbeleid|Afdelingsleiding	0
+1219	actuarieel	66292	Je organiseert advies over verzekeringsrisico's en pensioenen. Dat past bij een actuarieel adviesbureau.	Actuariaat|Pensioen|Risico	0
+1219	autowas	45205	Je organiseert het wassen en verzorgen van auto's. Dat past bij overige gespecialiseerde autodiensten, waaronder autowasstraten.	Auto's|Reiniging	0
+1219	glazenwasser	81221	Je organiseert het reinigen van ramen en glazen gevels. Dat past bij glazenwassen.	Glas|Reiniging	0
+1219	kamerverhuur	68203	Je verhuurt woonruimte en organiseert het beheer daarvan. Dat past bij verhuur van woonruimte.	Woonruimte|Verhuur	0
+1219	industriële reiniging	81229	Je organiseert de reiniging van industriële ruimten en installaties. Dat past bij gespecialiseerde industriële reiniging.	Industrie|Reiniging	0
+1219	woningbouwvereniging	68201	Je organiseert het verhuren en beheren van sociale huurwoningen. Dat past bij een woningbouwvereniging.	Woningen|Verhuur	0
+1219	woondiensten	6832	Je organiseert diensten rond het beheer van woningen. Dat past bij vastgoedbeheer.	Woningen|Beheer	0
+1219	makelaar	6831	Je organiseert bemiddeling bij koop, huur en verhuur van vastgoed. Dat past bij een makelaarskantoor.	Vastgoed|Bemiddeling	0
+1219	facilitair|algemene zaken	8110	Je organiseert praktische diensten rond gebouwen en werkplekken. Dat past bij facility management.	Gebouwen|Facilitaire diensten	0
+1219	administratie	69209	Je organiseert financiële of zakelijke administratie. Deze aansluiting geldt bij administratieve dienstverlening voor klanten.	Administratie|Organisatie	0
+1221	marketing	7311	Je organiseert campagnes en de marktbenadering van een organisatie. Deze aansluiting geldt bij reclame- en marketingdiensten.	Marketing|Campagnes	0
+1221	verkoop|sales|commercieel|bid|business development	70101	Je stuurt verkoop en zakelijke ontwikkeling aan. Deze aansluiting geldt bij een centrale commerciële stafdienst binnen een concern.	Verkoop|Bedrijfsontwikkeling	0
+1222	reclame	7311	Je organiseert reclamecampagnes en communicatie voor klanten. Dat past bij een reclamebureau.	Reclame|Communicatie	0
+1223	medisch	86924	Je organiseert medische laboratoriumanalyses en diagnostisch onderzoek. Dat past bij een medisch laboratorium.	Medisch laboratorium|Diagnostiek	0
+1223	analist|laboratorium	71202	Je organiseert laboratoriumanalyses en kwaliteitsonderzoek. Deze aansluiting geldt bij een laboratorium voor technisch materiaalonderzoek.	Laboratorium|Analyse|Kwaliteit	0
+1223	onderzoek$	72199	Je organiseert natuurwetenschappelijk onderzoek. Deze aansluiting geldt bij een instelling die zulk onderzoek als hoofdactiviteit uitvoert.	Onderzoek|Wetenschap	0
+1321	asfalt	2399	Je organiseert de productie van asfalt. Dat past bij de productie van overige niet-metaalhoudende minerale producten, waaronder asfalt.	Asfalt|Productie	0
+1321	beton	2361	Je organiseert de productie van betonnen bouwproducten. Dat past bij betonproducten voor de bouw.	Beton|Productie	0
+1321	binderij	1814	Je organiseert het binden en afwerken van drukwerk. Dat past bij grafische afwerking.	Drukwerk|Binden	0
+1321	confectie|maatkleding	1413	Je organiseert het maken van kleding. Dat past bij kledingproductie.	Kleding|Productie	0
+1321	drukvoorbereiding	1813	Je organiseert de voorbereiding van tekst en beeld voor drukwerk. Dat past bij prepress en premedia.	Drukvoorbereiding|Tekst en beeld	0
+1321	drukkerij	1812	Je organiseert het drukken van publicaties en ander drukwerk. Dat past bij een drukkerij.	Drukwerk|Productie	0
+1321	elektronische onderdelen	2611	Je organiseert de productie van elektronische componenten. Dat past bij de elektronische-componentenindustrie.	Elektronica|Componenten	0
+1321	elektrotechnische apparaten	2790	Je organiseert de productie van elektrische apparatuur. Deze aansluiting geldt voor apparatuur die niet onder een specifiekere productbranche valt.	Elektrische apparatuur|Productie	0
+1321	fotolaboratorium	74203	Je organiseert het ontwikkelen en afdrukken van fotografisch materiaal. Dat past bij een ontwikkelcentrale.	Fotografie|Ontwikkelen	0
+1321	gereedschapmakerij	2573	Je organiseert de productie van gereedschappen en matrijzen. Dat past bij gereedschapproductie.	Gereedschap|Matrijzen	0
+1321	gieterij	2451	Je organiseert het gieten van metaal. Deze aansluiting geldt bij een ijzergieterij; andere metalen hebben hun eigen SBI-code.	Metaalgieten|Productie	0
+1321	glas- en aardewerk	2319,2341	Je organiseert glas- of aardewerkproductie. De twee branches zijn alternatieven, afhankelijk van het materiaal dat jouw bedrijf maakt.	Glas|Aardewerk|Productie	0
+1321	optische glas	2670	Je organiseert het maken of bewerken van optische instrumenten en onderdelen. Dat past bij optische-instrumentenproductie.	Optiek|Instrumenten	0
+1321	houtverwerk	1623	Je organiseert de verwerking van hout tot bouwonderdelen. Deze aansluiting geldt bij timmerwerkproductie.	Hout|Timmerwerk	0
+1321	instrumentenmakerij	2651	Je organiseert de productie van meet- en precisie-instrumenten. Deze aansluiting geldt bij instrumenten voor meten en regelen.	Instrumenten|Precisie	0
+1321	pluimvee.*slachterij	1012	Je organiseert het slachten en verwerken van pluimvee. Dat past bij een pluimveeslachterij.	Pluimvee|Slachterij	0
+1321	slachterij	1011	Je organiseert het slachten van vee. Deze aansluiting geldt voor slachterijen zonder pluimvee.	Vee|Slachterij	0
+1321	jachtwerf	3012	Je organiseert de bouw van recreatievaartuigen. Dat past bij jachtbouw.	Jachten|Scheepsbouw	0
+1321	scheepswerf	3011	Je organiseert de bouw van schepen en drijvend materieel. Deze aansluiting geldt voor schepen buiten de sport- en recreatievaart.	Schepen|Bouw	0
+1321	lasbedrijf|montagebedrijf|constructiebedrijf|metaalproducten	2511	Je organiseert het maken en samenbouwen van metalen constructies. Dat past bij metaalconstructiewerk.	Metaal|Constructies	0
+1321	lederwaren	1512	Je organiseert de productie van leren gebruiksartikelen. Dat past bij de lederwarenindustrie.	Leer|Productie	0
+1321	leerlooierij	1511	Je organiseert het bereiden en bewerken van leer. Dat past bij een leerlooierij.	Leer|Bewerking	0
+1321	meubel	3109	Je organiseert de productie van meubels. Deze aansluiting geldt voor meubels buiten de specifiekere bedrijfs- en keukenmeubelbranches.	Meubels|Productie	0
+1321	straalbedrijf	2561	Je organiseert het stralen en behandelen van metalen oppervlakken. Dat past bij oppervlaktebehandeling van metaal.	Metaal|Stralen	0
+1321	textiel	1320	Je organiseert textielproductie. Deze aansluiting geldt bij het weven van stoffen; andere textielprocessen hebben hun eigen SBI-code.	Textiel|Weven	0
+1321	vleeswaren	1013	Je organiseert de verwerking van vlees tot vleesproducten. Dat past bij vleesverwerking.	Vlees|Verwerking	0
+1321	energiedistributie	3513	Je organiseert de distributie van elektriciteit of gas via netten. Dat past bij energiedistributie.	Energie|Distributie	0
+1321	energieproductie	3511	Je organiseert de productie van elektriciteit. Dat past bij elektriciteitsproductie.	Energie|Productie	0
+1321	waterleiding	3600	Je organiseert de winning en levering van drinkwater. Dat past bij een waterleidingbedrijf.	Drinkwater|Distributie	0
+1321	hoogoven	2410	Je organiseert het maken van ijzer en staal. Dat past bij de ijzer- en staalindustrie.	Staal|Productie	0
+1321	voedingsmiddelen	1091,10822	Je organiseert industriële voedselproductie. De beroepsbron noemt veevoer en chocolade als voorbeelden; de branches zijn alternatieven voor die productiebedrijven.	Voeding|Productie	0
+1323	dakbedekking	4391	Je organiseert dakbedekking en dakconstructies. Dat past bij een dakdekkersbedrijf.	Daken|Bouw	0
+1323	glaszetter	4334	Je organiseert het plaatsen en vervangen van glas in gebouwen. Dat past bij glaszetten.	Glas|Bouw	0
+1323	grondboring|bronbemaling	4313,4221	Je organiseert grondboringen of het verlagen van grondwater bij bouwwerk. De aansluiting hangt af van boringen of bronbemaling.	Bodem|Boringen|Bemaling	0
+1323	kabel|leidinginfra	4222	Je organiseert de aanleg van kabelinfrastructuur. Deze aansluiting geldt bij elektriciteits- en telecomkabels.	Kabels|Infrastructuur	0
+1323	parket	4333	Je organiseert het leggen en afwerken van vloeren. Dat past bij vloerafwerking.	Vloeren|Afwerking	0
+1323	sloop	4311	Je organiseert het slopen van bouwwerken. Dat past bij een sloopbedrijf.	Sloop|Bouw	0
+1323	steiger	43999	Je organiseert steigerbouw en ondersteuning van bouwwerk. Dat past bij gespecialiseerd bouwwerk.	Steigers|Bouw	0
+1323	timmerfabriek	1623	Je organiseert de productie van houten bouwonderdelen. Dat past bij timmerwerkproductie, niet alleen montage op de bouwplaats.	Hout|Timmerwerk	0
+1323	interieurbouw	31011	Je organiseert de productie en montage van interieurs. Dat past bij interieurbouw.	Interieur|Maatwerk	0
+1323	railinfra	4212	Je organiseert de aanleg van spoorwegen. Dat past bij spoorbouw.	Spoor|Infrastructuur	0
+1323	civiele onderwaterbouw|duikberging|waterhuishouding	4291	Je organiseert bouwwerk in en rond het water. Dat past bij natte waterbouw.	Waterbouw|Uitvoering	0
+1323	ingenieursbureau	7112	Je organiseert technisch ontwerp en advies voor bouwprojecten. Dat past bij een ingenieursbureau.	Ingenieurs|Ontwerp	0
+1324	afval	3811	Je organiseert het inzamelen en vervoeren van afval. Deze aansluiting geldt voor onschadelijk afval.	Afval|Inzameling	0
+1324	taxi	4932	Je organiseert taxivervoer. Dat past bij een taxibedrijf.	Taxi|Personenvervoer	0
+1324	stuwadoor|havenbedrijf	5224	Je organiseert het laden, lossen en overslaan van goederen. Dat past bij overslagdiensten.	Haven|Overslag	0
+1324	lucht|vlieg	5223,5110	Je organiseert een luchthaven of een vliegbedrijf. De aansluiting hangt af van luchthavenondersteuning of personenvervoer door de lucht.	Luchtvaart|Organisatie	0
+1324	touringcar	49391	Je organiseert reizen met touringcars. Dat past bij ongeregeld personenvervoer over de weg.	Touringcar|Reizigers	0
+1324	openbaar vervoer	4931	Je organiseert het openbaar vervoer. Deze aansluiting geldt voor stedelijk openbaar vervoer.	Openbaar vervoer|Organisatie	0
+1324	post	5310	Je organiseert het verwerken en bezorgen van post. Dat past bij een postbedrijf met universele dienstverplichting.	Post|Logistiek	0
+1324	rederij	5020	Je organiseert de inzet van schepen en hun reizen. Deze aansluiting geldt bij zeevracht-, tank- of sleepvaart.	Scheepvaart|Logistiek	0
+1324	inkoop	4690	Je organiseert de inkoop van handelsgoederen. Deze aansluiting geldt bij een groothandelsbedrijf.	Inkoop|Handel	0
+1330	systeemontwikkeling	6201	Je organiseert het ontwerpen en ontwikkelen van software. Dat past bij softwareontwikkeling.	Software|Ontwikkeling	0
+1330	beheer	6203	Je organiseert het beheer van ICT-systemen. Dat past bij beheer van computerfaciliteiten.	ICT|Beheer	0
+1330	telecommunicatie	6110,6120	Je organiseert telecomdiensten. De branche hangt af van dienstverlening via vaste of draadloze netwerken.	Telecommunicatie|Netwerken	0
+1342	thuiszorg|kraamzorg|kruisvereniging	88101	Je organiseert zorg bij mensen thuis. Dat past bij thuiszorg.	Thuiszorg|Zorgorganisatie	0
+1342	huisartsen	8621	Je organiseert huisartsenzorg. Dat past bij een huisartsenpraktijk of huisartsenpost.	Huisartsenzorg|Organisatie	0
+1342	psychiatr|geestelijke	86104	Je organiseert behandeling en verblijf in de geestelijke gezondheidszorg. Dat past bij een GGZ-instelling met overnachting.	Geestelijke gezondheid|Zorg	0
+1342	ambulance	86925	Je organiseert spoedzorg en ambulancevervoer. Dat past bij ambulancediensten.	Ambulance|Spoedzorg	0
+1342	laboratorium	86924	Je organiseert laboratoriumonderzoek voor medische diagnostiek. Dat past bij een medisch laboratorium.	Diagnostiek|Laboratorium	0
+1342	voorlichting	86923	Je organiseert voorlichting en preventie rond gezondheid. Dat past bij preventieve gezondheidszorg.	Gezondheid|Preventie	0
+1345	basisonderwijs	85201	Je geeft leiding aan een basisschool. Dat past bij basisonderwijs.	Basisonderwijs|Schoolleiding	0
+1345	speciaal onderwijs	85203	Je geeft leiding aan een school voor leerlingen met extra ondersteuningsbehoeften. Dat past bij speciaal onderwijs.	Speciaal onderwijs|Schoolleiding	0
+1345	universiteit	8542	Je organiseert universitair onderwijs en onderzoek. Dat past bij een universiteit.	Universiteit|Onderwijs	0
+1345	beroepsonderwijs	85321	Je organiseert beroepsgericht onderwijs. Deze aansluiting geldt bij middelbaar beroepsonderwijs.	Beroepsonderwijs|Schoolleiding	0
+1345	voortgezet	8531	Je geeft leiding aan een middelbare school. Dat past bij voortgezet onderwijs.	Voortgezet onderwijs|Schoolleiding	0
+1345	onderzoeksbureau	8560	Je organiseert onderzoek en ondersteuning voor scholen. Dat past bij dienstverlening voor het onderwijs.	Onderwijs|Ondersteuning	0
+1345	volksuniversiteit|volkshogeschool|educatieve	85599	Je organiseert cursussen en vormingsactiviteiten buiten het reguliere schoolonderwijs. Dat past bij overig onderwijs.	Cursussen|Vorming	0
+1346	postkantoor	5310	Je organiseert de dienstverlening in een postkantoor. Dat past bij een postbedrijf.	Post|Klantdiensten	0
+1346	assurantie	6622	Je organiseert de bemiddeling bij verzekeringen. Dat past bij een assurantiekantoor.	Verzekeringen|Bemiddeling	0
+1346	verzekeringsmaatschappij	6512	Je organiseert verzekeringsdiensten. Deze aansluiting geldt bij een schadeverzekeraar.	Verzekeringen|Organisatie	0
+1349	brandweer	8425	Je organiseert brandpreventie of incidentbestrijding. Dat past bij de brandweer.	Brandweer|Veiligheid	0
+1349	beveilig|bewakings	8010	Je organiseert de beveiliging van personen of locaties. Dat past bij particuliere beveiliging.	Beveiliging|Toezicht	0
+1349	gevangenis	84232	Je organiseert het werk in een justitiële inrichting. Dat past bij het gevangeniswezen.	Justitie|Organisatie	0
+1349	grafisch	74101	Je organiseert visuele communicatie en grafisch ontwerp. Dat past bij een grafisch ontwerpbureau.	Grafisch ontwerp|Communicatie	0
+1349	industrieel ontwerp	74102	Je organiseert het ontwerpen van producten. Dat past bij industrieel en productontwerp.	Productontwerp|Vormgeving	0
+1349	bibliotheek	91011	Je organiseert bibliotheekdiensten en toegang tot informatie. Dat past bij een bibliotheek.	Bibliotheek|Informatie	0
+1349	museum	91021	Je organiseert het beheer en de presentatie van museumcollecties. Dat past bij een museum.	Museum|Collecties	0
+1349	persbureau	6391	Je organiseert het verzamelen en verspreiden van nieuws. Dat past bij een persagentschap.	Nieuws|Journalistiek	0
+1349	geluidsstudio	5920	Je organiseert het opnemen en produceren van geluid en muziek. Dat past bij geluidsproductie.	Geluid|Opnamen	0
+1349	radiostation	6010	Je organiseert radioprogramma's en uitzendingen. Dat past bij een radio-omroep.	Radio|Uitzendingen	0
+1349	omroep	6020	Je organiseert omroepprogramma's. Deze aansluiting geldt bij televisieomroep.	Omroep|Programma's	0
+1349	postproductie	5912	Je organiseert de nabewerking van audiovisuele producties. Dat past bij facilitaire film- en televisieactiviteiten.	Postproductie|Media	0
+1349	casting	7810	Je bemiddelt tussen producties en uitvoerende artiesten. Deze aansluiting geldt bij arbeidsbemiddeling voor de culturele sector.	Casting|Bemiddeling	0
+1349	tolken|vertaal	7430	Je organiseert vertaal- en tolkdiensten. Dat past bij een vertaalbureau.	Vertalen|Tolken	0
+1349	uitgeverij	5811	Je organiseert het publiceren van werken. Deze aansluiting geldt bij een uitgeverij van boeken.	Uitgeven|Publicaties	0
+1349	landbouwmechanisatie	33123	Je organiseert het onderhoud van landbouwmachines. Dat past bij machineonderhoud voor een specifieke bedrijfstak.	Landbouwmachines|Onderhoud	0
+1349	loonbedrijf	0161	Je organiseert landbouwkundige werkzaamheden voor andere bedrijven. Dat past bij dienstverlening voor de landbouw.	Landbouw|Loonwerk	0
+1412	café|bar-|dancing	5630	Je organiseert het serveren van dranken en de ontvangst van gasten. Dat past bij een café of bar.	Café|Dranken	0
+1412	cafetaria|ijssalon|fastfood	56102	Je organiseert de bereiding en verkoop van snacks of ijs. Dat past bij fastfoodrestaurants, cafetaria's en ijssalons.	Fastfood|IJs|Gasten	0
+1412	catering|bedrijfsrestaurant	5629	Je organiseert de maaltijdvoorziening voor bedrijven of instellingen. Dat past bij contractcatering.	Catering|Maaltijden	0
+1420	webwinkel|postorder	4791	Je organiseert verkoop op afstand. Dat past bij detailhandel via internet en postorderverkoop.	Online verkoop|Handel	0
+1420	houthandel	46731	Je organiseert de handel in hout en plaatmateriaal. Dat past bij houthandel.	Hout|Groothandel	0
+1420	veehandel	46232	Je koopt en verkoopt levende dieren. Deze aansluiting geldt bij groothandel in rundvee.	Vee|Handel	0
+1431	bioscoop	5914	Je organiseert filmvertoningen en de ontvangst van bezoekers. Dat past bij een bioscoop.	Film|Bezoekers	0
+1431	dierentuin|wildpark	91041	Je organiseert de verzorging en presentatie van dieren. Dat past bij een dierentuin.	Dieren|Bezoekers	0
+1431	jeugdherberg	55202	Je organiseert verblijf voor groepen en reizigers. Dat past bij een jeugdherberg of groepsaccommodatie.	Logies|Groepen	0
+1431	manege	93125	Je organiseert paardrijactiviteiten en de verzorging van paarden. Dat past bij een manege.	Paardensport|Manege	0
+1431	sportschool	93146	Je organiseert trainingen en sportlessen. Dat past bij een sportschool.	Sport|Training	0
+1431	vakantiecentrum	55201	Je organiseert vakantieverblijf in huisjes. Deze aansluiting geldt bij verhuur van vakantiehuisjes.	Vakantie|Logies	0
+1431	waterrecreatie	93291	Je organiseert voorzieningen voor waterrecreatie. Deze aansluiting geldt bij een jachthaven.	Waterrecreatie|Jachthaven	0
+1431	wellness	9604	Je organiseert ontspanning in sauna's, baden en wellnessvoorzieningen. Dat past bij wellnessaccommodaties.	Wellness|Ontspanning	0
+1431	zwembad	93111	Je organiseert zwemmen en het gebruik van een zwembad. Dat past bij een zwembadaccommodatie.	Zwemmen|Accommodatie	0
+1431	golf	93119	Je beheert de accommodatie en voorzieningen voor golf. Dat past bij overige sportaccommodaties.	Golf|Accommodatie	0
+1431	concert|theater	90041	Je organiseert voorstellingen en publieksontvangst in een concertgebouw of theater. Dat past bij een theateraccommodatie.	Theater|Publiek	0
+1431	orkest|podiumkunsten|kunstbeoefening	90012	Je organiseert de totstandkoming van artistieke uitvoeringen. Dat past bij productie van podiumkunst.	Podiumkunst|Productie	0
+1431	attractiepark|amusementscentrum	93211	Je organiseert attracties en ontspanning voor bezoekers. Dat past bij een pret- of themapark.	Attracties|Recreatie	0
+1439	autoschade	45204	Je organiseert het herstellen van beschadigde carrosserieën. Dat past bij autoschadeherstel.	Auto's|Schadeherstel	0
+1439	autogarage	45112	Je organiseert onderhoud en reparatie van auto's. Dat past bij een garagebedrijf.	Auto's|Onderhoud	0
+1439	autoverhuur|leasemaatschappij	7711	Je organiseert de verhuur of lease van auto's. Dat past bij autoverhuur en operationele lease.	Auto's|Verhuur	0
+1439	parkeergarage	5221	Je organiseert parkeren en de afhandeling van voertuigen. Dat past bij dienstverlening voor vervoer over land.	Parkeren|Dienstverlening	0
+1439	callcenter	8220	Je organiseert klantcontact via telefoon en andere kanalen. Dat past bij een callcenter.	Klantcontact|Callcenter	0
+1439	reisorganisatie|touroperator	7912	Je organiseert en koopt reizen in. Dat past bij reisorganisatie.	Reizen|Organisatie	0
+1439	reisbureau	7911	Je organiseert reisadvies en reserveringen. Dat past bij een reisbureau.	Reizen|Reserveren	0
+1439	toeristisch	7990	Je organiseert informatie en reserveringen voor bezoekers. Dat past bij toeristische dienstverlening.	Toerisme|Informatie	0
+1439	kraanverhuur|transportmiddelen-	7739	Je organiseert de verhuur van machines of transportmiddelen. Deze aansluiting geldt voor verhuur zonder bedieningspersoneel.	Machines|Verhuur	0
+1439	veilingen	82992	Je organiseert het verkopen van goederen bij opbod. Deze aansluiting geldt bij veilingen van roerende goederen.	Veilingen|Goederen	0
+1439	wegenwacht	5221	Je organiseert hulp bij problemen onderweg. Dat past bij dienstverlening voor wegvervoer.	Wegvervoer|Hulpverlening	0
+2120	actuaris	66292	Je berekent financiële risico's voor verzekeringen en pensioenen. Dat past bij een actuarieel adviesbureau.	Actuariaat|Risico's|Pensioenen	0
+2120	computer vision	72192	Je ontwikkelt algoritmen voor beeldherkenning. Dat past bij technisch onderzoek en ontwikkeling in informatietechnologie; routinematige softwarebouw valt apart onder softwareontwikkeling.	Beeldherkenning|Algoritmen|Onderzoek	0
+2211	basisarts|arts-assistent|spoedeisend|seh-arts|ziekenhuis	86102	Je onderzoekt en behandelt patiënten in een ziekenhuis. Dat past bij algemene ziekenhuiszorg.	Patiënten|Ziekenhuiszorg	0
+2211	jeugdarts|consultatiebureau	86923	Je begeleidt de gezondheid en ontwikkeling van kinderen. Dat past bij preventieve gezondheidszorg.	Jeugdgezondheid|Preventie	0
+2211	verzekeringsarts|bedrijfsarts	86922	Je beoordeelt gezondheid in relatie tot werk en belastbaarheid. Dat past bij arbobegeleiding en re-integratie.	Arbeid|Gezondheid	0
+2212	psychiater	86222	Je onderzoekt en behandelt psychische aandoeningen. Dat past bij psychiatrische praktijkzorg.	Psychiatrie|Behandeling	0
+2221,3221	thuiszorg|wijkverpleeg|sociaal verpleeg	88101	Je verleent verpleegkundige zorg bij mensen thuis. Dat past bij thuiszorg.	Verpleging|Thuiszorg	0
+2221,3221	verstandelijk gehandicap	8720	Je verleent zorg aan mensen met een verstandelijke beperking. Dat past bij een instelling voor deze doelgroep.	Verpleging|Gehandicaptenzorg	0
+2221,3221	jeugdgezondheid|consultatiebureau|gg- en gd	86923	Je helpt gezondheidsproblemen bij de bevolking of bij kinderen voorkomen. Dat past bij preventieve gezondheidszorg.	Gezondheid|Preventie	0
+2221,3221	psychiatri|geestelijke	86104	Je verleent verpleegkundige zorg binnen de geestelijke gezondheidszorg. Deze aansluiting geldt bij GGZ met overnachting.	Verpleging|Geestelijke gezondheid	0
+2221,3221	geriatrie|verpleeghuis	8710	Je verpleegt en begeleidt mensen die langdurige zorg nodig hebben. Dat past bij een verpleeghuis.	Langdurige zorg|Verpleging	0
+2310	hoger beroepsonderwijs|hbo	8541	Je geeft beroepsgericht hoger onderwijs. Dat past bij een hogeschool.	Hogeschool|Lesgeven	0
+2310	universitair|universiteit|hoogleraar	8542	Je geeft universitair onderwijs en begeleidt onderzoek. Dat past bij een universiteit.	Universiteit|Onderwijs|Onderzoek	0
+2342	voorschool	8891	Je begeleidt de ontwikkeling van jonge kinderen vóór de basisschool. Dat past bij kinderopvang en voorschoolse opvang.	Jonge kinderen|Ontwikkeling	0
+2355	dans	85521	Je geeft dansles en helpt leerlingen hun dansvaardigheden ontwikkelen. Dat past bij een dansschool.	Dans|Onderwijs	0
+2411	registeraccountant	69201	Je controleert financiële verantwoording als registeraccountant. Dat past bij een registeraccountantskantoor.	Jaarrekening|Accountancy	0
+2411	administratieconsulent	69202	Je verzorgt en beoordeelt financiële administratie en jaarrekeningen. Dat past bij een accountant-administratieconsulent.	Administratie|Accountancy	0
+2411	belasting|fiscaal	69204	Je adviseert over belastingen en fiscale verplichtingen. Dat past bij een belastingadviespraktijk.	Belastingen|Advies	0
+2422	brandweer|rampenbestrijding	8425	Je ontwikkelt advies en beleid voor brandveiligheid en incidentbestrijding. Dat past bij brandweerzorg.	Veiligheid|Brandweerbeleid	0
+2422	onderwijs|volksgezondheid|welzijn|kunst|cultuur|emancipatie	8412	Je ontwikkelt overheidsbeleid voor maatschappelijke voorzieningen. Dat past bij openbaar bestuur voor zorg, onderwijs, cultuur en welzijn.	Overheidsbeleid|Maatschappij	0
+2422	agrarisch|economisch|infrastructuur|milieu|planologie	8413	Je ontwikkelt overheidsbeleid voor bedrijvigheid, infrastructuur of leefomgeving. Dat past bij openbaar bestuur op economisch terrein.	Overheidsbeleid|Leefomgeving	0
+2433	agrarisch	4621	Je adviseert klanten over agrarische producten en verzorgt de verkoop. Deze aansluiting geldt bij groothandel in agrarische grondstoffen.	Agrarische producten|Handel	0
+2433	chemisch	4675	Je adviseert over chemische producten en verzorgt de verkoop. Dat past bij chemische groothandel.	Chemische producten|Handel	0
+2433	medisch|artsenbezoeker|diergeneeskundig	4646	Je informeert afnemers over medische of farmaceutische producten. Dat past bij de handel in deze producten.	Geneesmiddelen|Medische producten	0
+2434	telecommunicatie	4652	Je adviseert over en verkoopt communicatieapparatuur. Dat past bij groothandel in telecomapparatuur.	Telecommunicatie|Verkoop	0
+2514	cnc	7112	Je maakt technische programma's voor de besturing van productiemachines. Deze aansluiting geldt bij technisch ontwerp en advies voor de productie.	Programmeren|Productietechniek	0
+2619	notaris	69103	Je maakt en controleert notariële akten. Dat past bij een notariskantoor.	Notariaat|Akten	0
+2619	octrooi	69105	Je adviseert over octrooien en beschermt technische uitvindingen. Dat past bij een octrooibureau.	Octrooien|Intellectueel eigendom	0
+2619	gerechts|griffier|parket	84231	Je ondersteunt gerechtelijke procedures en besluitvorming. Dat past bij rechtspraak.	Rechtspraak|Dossiers	0
+2619	onderzoeker	7220	Je onderzoekt juridische vraagstukken en ontwikkelt rechtswetenschappelijke kennis. Dat past bij geestes- en maatschappijwetenschappelijk onderzoek.	Rechtswetenschap|Onderzoek	0
+2621	archiv	91019	Je beheert archieven en maakt documenten vindbaar. Dat past bij openbare archieven.	Archief|Documenten	0
+2621	conservator|museum	91021	Je beheert en onderzoekt museumcollecties. Dat past bij een museum.	Museum|Collecties	0
+2635	mediator	69102	Je helpt partijen een geschil op te lossen. Deze aansluiting geldt bij juridische mediation.	Mediation|Geschillen	0
+2635	reclassering	88992	Je begeleidt mensen bij terugkeer in de samenleving en helpt herhaling van problemen voorkomen. Dat past bij maatschappelijk werk.	Begeleiding|Re-integratie	0
+2643	wetenschappelijk onderzoeker	7220	Je onderzoekt taal en taalgebruik. Dat past bij geesteswetenschappelijk onderzoek, niet alleen bij vertaalwerk.	Taalkunde|Onderzoek	0
+2654	radio	6010	Je ontwikkelt en organiseert radioprogramma's. Dat past bij een radio-omroep.	Radio|Programma's	0
+2654	muziek|orkest|opera	5920,90012	Je organiseert muziekproducties. De aansluiting hangt af van geluidsopnamen of live uitvoeringen.	Muziek|Productie	0
+2654	theater|dansgezelschap|voorstelling	90012	Je organiseert de totstandkoming van voorstellingen. Dat past bij productie van podiumkunst.	Theater|Productie	0
+2654	televisie	59112	Je ontwikkelt of organiseert televisieproducties. Dat past bij productie van televisieprogramma's.	Televisie|Productie	0
+2654	animatie|film|video	59111,5912	Je werkt aan films en animaties. De aansluiting hangt af van filmproductie of technische nabewerking.	Film|Animatie|Productie	0
+3119	arbeidsanalist	70221	Je onderzoekt en verbetert werkprocessen. Dat past bij organisatieadvies.	Werkprocessen|Verbetering	0
+3119	bewegingstechnoloog	74102	Je ontwerpt en test hulpmiddelen voor menselijk bewegen. Dat past bij productontwerp.	Bewegen|Hulpmiddelen|Ontwerp	0
+3119	sportfysioloog	9319	Je onderzoekt sportprestaties en adviseert over training. Dat past bij specialistische sportbegeleiding.	Sport|Prestatie|Onderzoek	0
+3139	pulp	1711	Je regelt de verwerking van vezelmateriaal tot papierpulp. Dat past bij pulpproductie.	Pulp|Procesbeheer	0
+3139	kleding|textiel	1413	Je bedient automatische lijnen die kleding en textielproducten samenstellen. Deze aansluiting geldt bij kledingproductie.	Kleding|Assemblage	0
+3151,3152,8350	binnenvaart	5040	Je werkt aan het vervoer en de afhandeling van goederen op binnenwateren. Dat past bij binnenvaart.	Binnenvaart|Scheepvaart	0
+3152	loods|haven	5222	Je helpt schepen veilig navigeren en afhandelen in vaarwegen en havens. Dat past bij maritieme dienstverlening.	Schepen|Navigatie|Haven	0
+3214	tand	32501	Je maakt of herstelt tandheelkundige voorzieningen. Dat past bij een tandtechnisch bedrijf.	Tandtechniek|Maatwerk	0
+3256	praktijk|dokter	8621	Je ondersteunt patiënten en behandelaars in een huisartsenpraktijk. Dat past bij huisartsenzorg.	Huisartsenzorg|Ondersteuning	0
+3315	onroerend	6831	Je bepaalt de waarde van vastgoed. Dat past bij makelaardij en taxatie van onroerend goed.	Vastgoed|Taxatie	0
+3315	roerende	7490	Je bepaalt de waarde van roerende bezittingen. Dat past bij specialistische taxatiediensten.	Taxatie|Bezittingen	0
+3339	bloemen|groente|fruit|visafslag	82991	Je organiseert de verkoop van agrarische of visserijproducten bij opbod. Dat past bij een agrarische veiling.	Veiling|Agrarische producten	0
+3339	veiling|afslager	82992	Je organiseert verkoop van roerende goederen bij opbod. Dat past bij een veilinghuis.	Veiling|Goederen	0
+3339	muziek|theater|impresario|plugger	9002	Je organiseert boekingen en contacten voor optredens. Dat past bij ondersteuning van uitvoerende kunst.	Optredens|Bemiddeling	0
+3339	reclame|advertentie	7311	Je werft klanten en opdrachten voor reclame. Dat past bij een reclamebureau.	Reclame|Klanten	0
+3412	sociale werkvoorziening	32991	Je begeleidt medewerkers bij aangepast productiewerk. Dat past bij sociale werkvoorziening.	Werkbegeleiding|Participatie	0
+3412	penitentiair|justitiële	84232	Je begeleidt mensen in een justitiële inrichting. Dat past bij het gevangeniswezen.	Justitie|Begeleiding	0
+3412	kinderopvang	8891	Je ontwikkelt pedagogisch beleid voor kinderopvang. Dat past bij een kinderopvangorganisatie.	Kinderopvang|Pedagogiek	0
+3412	ziekenhuis	86102	Je begeleidt kinderen en gezinnen in het ziekenhuis. Dat past bij ziekenhuiszorg.	Zorg|Pedagogische begeleiding	0
+3412	professional organizer|relatiebemiddelaar	9609	Je helpt mensen hun dagelijks leven of persoonlijke contacten te organiseren. Dat past bij persoonlijke dienstverlening.	Persoonlijke begeleiding|Organisatie	0
+3412	buurthuis|wijkmanager|sociaal-cultureel	88993	Je organiseert ontmoeting en ondersteuning in buurten. Dat past bij lokaal welzijnswerk.	Welzijn|Buurt|Ontmoeting	0
+3435	film|televisie|animatie	5912	Je ondersteunt de praktische en technische uitvoering van film- en televisieproducties. Dat past bij facilitaire audiovisuele productie.	Film|Televisie|Ondersteuning	0
+3521	radio	6010	Je verzorgt techniek voor radio-uitzendingen. Dat past bij een radio-omroep.	Radio|Uitzendtechniek	0
+4211	postkantoor	5310	Je helpt klanten met postdiensten. Dat past bij een postkantoor.	Post|Klanten	0
+4222	brandweer	8425	Je neemt noodmeldingen aan en ondersteunt de inzet van de brandweer. Dat past bij brandweerzorg.	Meldkamer|Brandweer	0
+4222	beveiligingsbedrijf	8010	Je verwerkt beveiligingsmeldingen en ondersteunt de inzet van beveiligers. Dat past bij particuliere beveiliging.	Meldkamer|Beveiliging	0
+4222	gezondheidszorg	86929	Je helpt zorgvragen en meldingen door te zetten naar passende hulp. Dat past bij zorgondersteunende diensten.	Zorgvragen|Meldpunt	0
+4225	spoorwegen	4910	Je geeft reizigers informatie over treinreizen. Dat past bij personenvervoer per spoor.	Reizigers|Trein	0
+4226	garage	45112	Je ontvangt klanten en plant afspraken rond auto-onderhoud. Dat past bij een garagebedrijf.	Auto's|Klantontvangst	0
+4311	bankbedrijf	64194	Je verwerkt financiële gegevens binnen een bank. Deze aansluiting geldt bij een algemene bank.	Bank|Administratie	0
+4323	trein	5221	Je regelt treinbewegingen en helpt het spoorverkeer veilig verlopen. Dat past bij ondersteuning van vervoer over land.	Spoor|Verkeersleiding	0
+4323	haven|scheepvaart|dokmeester	5222	Je organiseert de veilige afhandeling van schepen. Dat past bij maritieme dienstverlening.	Scheepvaart|Planning	0
+5111	scheep|schip	5010	Je begeleidt passagiers aan boord van schepen. Dat past bij passagiersvaart.	Passagiers|Scheepvaart	0
+5111	trein	4910	Je verleent service aan treinreizigers. Dat past bij personenvervoer per spoor.	Trein|Reizigers	0
+5111	bus|touringcar	49391	Je begeleidt reizigers in een touringcar. Dat past bij ongeregeld personenvervoer over de weg.	Touringcar|Reizigers	0
+5113	museum	91021	Je legt museumcollecties uit aan bezoekers. Dat past bij een museum.	Museum|Rondleiding	0
+5120	scheepskok	5010	Je verzorgt maaltijden voor mensen aan boord. Deze aansluiting geldt bij passagiersvaart; op andere schepen volgt de code de activiteit van het schip.	Koken|Scheepvaart	0
+5142	sauna|zonneconsulent	9604	Je begeleidt bezoekers bij ontspanning en verzorging in sauna- of zonnevoorzieningen. Dat past bij wellnessdiensten.	Wellness|Verzorging	0
+5151	hotel|linnenkamer	5510	Je organiseert huishoudelijke diensten binnen een hotel. Dat past bij de hotelbranche.	Hotel|Huishoudelijke diensten	0
+5153	koster	94911	Je verzorgt het kerkgebouw en ondersteunt religieuze bijeenkomsten. Dat past bij een religieuze organisatie.	Kerk|Ondersteuning	0
+5163	dieren|preparateur	9609	Je verzorgt diensten rond overleden dieren. Deze aansluiting geldt bij persoonlijke dierendiensten, niet bij menselijke uitvaartzorg.	Dieren|Verzorging	0
+5164	dierentuin|wildpark|zeedieren	91041	Je verzorgt dieren in een dierentuin of vergelijkbare publiekslocatie. Dat past bij een dierentuin.	Dieren|Verzorging	0
+5164	manege|groom	93125	Je verzorgt paarden en ondersteunt paardrijactiviteiten. Dat past bij een manege of paardensportorganisatie.	Paarden|Verzorging	0
+5311	kinderoppas particulieren	9700	Je past op kinderen in een particulier huishouden. Dat past bij een huishouden dat personeel in dienst heeft.	Kinderen|Particuliere opvang	0
+5312	middelbaar beroepsonderwijs	85321	Je ondersteunt studenten en leraren in beroepsonderwijs. Dat past bij een mbo-instelling.	Mbo|Ondersteuning	0
+5312	huiswerk	85599	Je helpt leerlingen met hun schoolwerk buiten de gewone lessen. Dat past bij studiebegeleiding.	Huiswerk|Begeleiding	0
+5414	hotel|horeca	5510,5630	Je houdt toezicht bij de ontvangst van gasten. Deze aansluiting geldt bij beveiligings- en portierswerk in dienst van de betreffende horecaorganisatie.	Gasten|Toezicht	0
+5414	museum	91021	Je houdt toezicht op bezoekers en collecties in een museum. Deze aansluiting geldt wanneer het museum je werkgever is.	Museum|Toezicht	0
+5419	zwembad	93111	Je houdt toezicht op veilig zwemmen. Dat past bij een zwembad.	Zwemmen|Toezicht	0
+5419	marshaller	5223	Je begeleidt de afhandeling van vliegtuigen op de grond. Dat past bij luchthavenondersteuning.	Luchtvaart|Veiligheid	0
+5419	verkeersregelaar	5221	Je begeleidt verkeer en ondersteunt een veilige doorstroming. Dat past bij dienstverlening voor vervoer over land.	Verkeer|Veiligheid	0
+5419	kustwacht	8422	Je voert publieke veiligheidstaken op zee uit. Deze aansluiting geldt bij de defensieorganisatie als werkgever; andere kustwachttaken kunnen onder andere overheidsdiensten vallen.	Zee|Veiligheid	0
+6113	hovenier|groenvoorzien	8130	Je legt groen aan en onderhoudt tuinen of buitenruimten. Dat past bij landschapsverzorging, niet bij plantenteelt voor verkoop.	Groen|Onderhoud	0
+6113	boomverzorg|boomchirurg	8130	Je verzorgt bomen en houdt buitenruimten veilig en gezond. Dat past bij landschapsverzorging.	Bomen|Verzorging	0
+6121	paard	0143	Je houdt en verzorgt paarden. Dat past bij paardenhouderij.	Paarden|Dierhouderij	0
+6121	varken	0146	Je houdt en verzorgt varkens. Dat past bij varkenshouderij.	Varkens|Dierhouderij	0
+6121	schaap|schapen|geit	0145	Je houdt en verzorgt schapen of geiten. Dat past bij schapen- of geitenhouderij.	Schapen en geiten|Dierhouderij	0
+6210	boomrooier	0220	Je velt bomen en helpt bij houtoogst. Dat past bij exploitatie van bossen.	Houtoogst|Bos	0
+7115	interieur	31011	Je maakt en monteert interieurs. Dat past bij interieurbouw.	Interieur|Hout|Montage	0
+7115	scheep	3011	Je maakt en monteert houten onderdelen in schepen. Deze aansluiting geldt bij scheepsbouw.	Schepen|Timmerwerk	0
+7115	meubel	3109	Je maakt meubels en hun houten onderdelen. Dat past bij meubelproductie.	Meubels|Hout	0
+7115	werkplaats|machinaal|fabriek	1623	Je maakt houten bouwonderdelen in een werkplaats. Dat past bij timmerwerkproductie.	Timmerwerk|Productie	0
+7132	auto	45204	Je herstelt en spuit carrosserieën. Dat past bij autoschadeherstel.	Auto's|Lak|Herstel	0
+7214	scheep	3011	Je maakt en monteert metalen onderdelen voor schepen. Deze aansluiting geldt bij scheepsbouw.	Schepen|Metaal	0
+7231	bedrijfsauto|vrachtauto	45192	Je onderhoudt en repareert zware bedrijfsauto's. Dat past bij een bedrijfsautogarage.	Bedrijfsauto's|Onderhoud	0
+7311	medisch|orthopedisch	32502	Je maakt medische instrumenten of hulpmiddelen. Dat past bij vervaardiging van medische hulpmiddelen.	Medische hulpmiddelen|Maatwerk	0
+7311	fijnmechanisch|instrumentmaker	2651	Je maakt nauwkeurige meet- of regelinstrumenten. Deze aansluiting geldt bij precisie-instrumentenproductie.	Instrumenten|Precisie	0
+7311	uurwerk	9525	Je onderhoudt en repareert uurwerken. Dat past bij uurwerkreparatie.	Uurwerken|Reparatie	0
+7316	tatoe	9609	Je brengt lichaamsdecoraties aan voor klanten. Dat past bij persoonlijke dienstverlening.	Lichaamsdecoratie|Dienstverlening	0
+7316	keramiek	2341	Je decoreert aardewerk. Deze aansluiting geldt bij het vervaardigen van gedecoreerd aardewerk.	Aardewerk|Decoratie	0
+7511	vis	1020	Je verwerkt vis en maakt visproducten. Dat past bij visverwerking; winkelverkoop is een andere branche.	Vis|Verwerking	0
+7511	slager|vlees	1013,47221	Je bewerkt vlees en maakt vleesproducten. De aansluiting hangt af van industriële verwerking of verkoop in een slagerij.	Vlees|Verwerking	0
+7531	kledingrepar|kleermaker	9529	Je herstelt of verandert kleding voor klanten. Deze aansluiting geldt bij kledingreparatie, niet bij seriematige kledingproductie.	Kleding|Reparatie	0
+7536	orthoped	32502	Je maakt aangepaste schoenen als medisch hulpmiddel. Dat past bij vervaardiging van medische hulpmiddelen.	Orthopedie|Maatwerk	0
+7536	schoenrepar|schoenmaker	9523	Je repareert schoenen voor klanten. Dat past bij schoenreparatie.	Schoenen|Reparatie	0
+7541	berging	5222	Je helpt schepen en goederen onder water terug te vinden of te bergen. Deze aansluiting geldt bij maritieme dienstverlening.	Duiken|Berging	0
+7541	inspectie	71203	Je inspecteert constructies onder water. Deze aansluiting geldt bij gespecialiseerde keuring en controle.	Onderwaterinspectie|Controle	0
+7549	contactlens	32502	Je maakt contactlenzen op maat. Dat past bij vervaardiging van medische hulpmiddelen.	Contactlenzen|Optiek	0
+7549	brillen	2670	Je slijpt onderdelen voor optische instrumenten. Dat past bij optische-instrumentenproductie.	Optiek|Precisie	0
+8142	kozijnen|bouw	2223	Je maakt kunststofonderdelen voor de bouw. Dat past bij kunststofproducten voor de bouw.	Kunststof|Bouwproducten	0
+8159	koffer|tas|leder	1512	Je maakt leren gebruiksartikelen met machines. Dat past bij lederwarenproductie.	Leer|Productie	0
+8219	kunststof|plastic|rubber	2223,2229	Je assembleert kunststof- of rubberartikelen. Deze aansluiting geldt bij kunststofproducten; bouwonderdelen hebben een eigen branche.	Kunststof|Assemblage	0
+8322	taxi	4932	Je vervoert reizigers op aanvraag met een auto. Dat past bij taxivervoer.	Taxi|Personenvervoer	0
+8322	bestel|bezorg|koerier	53202	Je bezorgt pakketten of andere goederen. Dat past bij koeriersdiensten.	Bezorgen|Pakketten	0
+8342	bagger	4291	Je verplaatst grond en slib onder water. Dat past bij natte waterbouw.	Baggeren|Waterbouw	0
+8343	bouw	43999	Je verplaatst bouwmaterialen met een kraan. Deze aansluiting geldt bij gespecialiseerd hijswerk in de bouw.	Hijsen|Bouw	0
+8343	haven|container	5224	Je verplaatst vracht en containers met hijsmiddelen. Dat past bij laad-, los- en overslagwerk.	Haven|Overslag	0
+9122	spoor|trein|vliegtuig|autobus	8129	Je reinigt publieke vervoermiddelen. Dat past bij overige reinigingsdiensten.	Vervoermiddelen|Reiniging	0
+9129	riool	3700	Je reinigt riolen en verhelpt verstoppingen. Dat past bij afvalwaterinzameling en -behandeling.	Riolen|Reiniging	0
+9312	spoor	4212	Je helpt bij het aanleggen en onderhouden van spoorbanen. Dat past bij spoorbouw.	Spoor|Infrastructuur	0
+9312	begraafplaats	96032	Je onderhoudt een begraafplaats en helpt bij de uitvoering van begrafenissen. Dat past bij begraafplaatsen.	Begraafplaats|Onderhoud	0
+9312	cultuurtechniek	8130	Je helpt bij de inrichting en verzorging van buitenruimte. Deze aansluiting geldt bij landschapsverzorging.	Buitenruimte|Groen	0
+9333	verhuizer	4942	Je verhuist inboedels en goederen. Dat past bij verhuisvervoer.	Verhuizen|Goederen	0
+9333	magazijn|orderpicker	52109	Je verzamelt en verplaatst goederen in een magazijn. Dat past bij opslag en distributiecentra.	Magazijn|Goederen	0
+9411	inflight	5629	Je bereidt maaltijden voor vliegtuigen. Dat past bij contractcatering.	Maaltijden|Catering	0
+9621	caddie	93119	Je ondersteunt golfers op een golfaccommodatie. Dat past bij sportaccommodaties.	Golf|Service	0
+9621	bagagist	5510	Je helpt hotelgasten met hun bagage. Deze aansluiting geldt bij een hotel als werkgever.	Hotel|Bagage	0
+9621	kranten|folders|tijdschriften	53201	Je bezorgt drukwerk en post zonder universele dienstverplichting. Dat past bij bezorgdiensten voor post en drukwerk.	Drukwerk|Bezorgen	0
+9623	verkeersteller	82999	Je verzamelt tellingen van verkeer voor opdrachtgevers. Dat past bij gespecialiseerde zakelijke ondersteuning.	Verkeer|Tellingen	0
+9623	meteropnemer	82999	Je leest verbruiksmeters af voor opdrachtgevers. Dat past bij meteropname als zakelijke dienst.	Verbruiksmeters|Meteropname	0
+9623	cateringautomaten	77391	Je verzorgt of onderhoudt automaten voor eten en drinken. Deze aansluiting geldt bij een bedrijf dat zulke automaten exploiteert of verhuurt.	Automaten|Service	0
+9629	bioscoop, theater	5914,90041	Je ontvangt en helpt bezoekers bij filmvertoningen of voorstellingen. De aansluiting hangt af van bioscoop of theater als werkgever.	Bezoekers|Film|Theater	0
+2111	klinisch fysicus	86102	Je helpt medische apparatuur en behandelingen veilig en nauwkeurig toe te passen. Dat past bij ziekenhuiszorg.	Medische fysica|Zorg	0
+2111	lasertechnoloog	72192	Je ontwikkelt en onderzoekt lasertoepassingen. Dat past bij technisch onderzoek en ontwikkeling.	Lasertechniek|Onderzoek	0
+2113	klinisch chemicus	86924	Je onderzoekt lichaamsmateriaal voor medische diagnostiek. Dat past bij een medisch laboratorium.	Diagnostiek|Klinische chemie	0
+2131	klinisch|pathologie|medisch-microbiologisch	86924	Je onderzoekt lichaamsmateriaal of micro-organismen voor diagnostiek. Dat past bij een medisch laboratorium.	Biomedisch onderzoek|Diagnostiek	0
+2131	hortulanus	91041	Je beheert een botanische collectie en verzorgt planten voor onderzoek en presentatie. Dat past bij een botanische tuin.	Planten|Botanische collectie	0
+2131	clinical research	72193	Je begeleidt onderzoek naar medische behandelingen. Deze aansluiting geldt bij een organisatie voor medisch onderzoek.	Medisch onderzoek|Onderzoekskwaliteit	0
+2132	wetenschappelijk onderzoeker|wetenschappelijk	72191	Je onderzoekt landbouwkundige processen en ontwikkelt nieuwe kennis. Dat past bij agrarisch speur- en ontwikkelingswerk.	Landbouw|Onderzoek	0
+2132	staladviseur	7112	Je adviseert over de inrichting en werking van stallen. Dat past bij technisch ontwerp en advies voor agrarische bedrijven.	Stallen|Technisch advies	0
+2133	onderzoeker	72199	Je onderzoekt milieuverschijnselen en ontwikkelt nieuwe kennis. Dat past bij natuurwetenschappelijk onderzoek.	Milieu|Onderzoek	0
+2133	voorlichter	7490	Je legt milieuvraagstukken uit en helpt anderen milieubewust handelen. Dat past bij specialistische milieudienstverlening.	Milieu|Voorlichting	0
+2142,2144,2145,2149,2151,2164,2165	wetenschappelijk onderzoeker	72192	Je ontwikkelt nieuwe technische of ruimtelijke kennis. Deze aansluiting geldt bij technisch speur- en ontwikkelingswerk.	Techniek|Onderzoek	0
+2149	klinisch technoloog	86102	Je gebruikt technische kennis bij de behandeling van patiënten. Dat past bij ziekenhuiszorg.	Medische technologie|Patiëntenzorg	0
+2152	embedded software|plc-programmeur	6201	Je ontwikkelt software die technische apparatuur aanstuurt. Dat past bij softwareontwikkeling.	Software|Besturing	0
+2161	interieurarchitect	71112	Je ontwerpt interieurs en werkt de ruimtelijke inrichting uit. Dat past bij interieurarchitectuur.	Interieur|Architectuur	0
+2164	projectontwikkelaar	4110	Je ontwikkelt bouwprojecten en organiseert de voorbereiding ervan. Dat past bij projectontwikkeling.	Bouwprojecten|Ontwikkeling	0
+2166	grafisch kunstenaar|illustrator	9003	Je maakt eigen illustraties en beeldende werken. Dat past bij scheppende kunst.	Illustratie|Beeldende kunst	0
+2166	contentmanager	7021	Je ontwikkelt en beheert communicatie-inhoud voor een organisatie. Deze aansluiting geldt bij communicatieadvies en -dienstverlening.	Content|Communicatie	0
+2211	huisarts	8621	Je onderzoekt en behandelt patiënten in de eerstelijnszorg. Dat past bij een huisartsenpraktijk.	Huisartsenzorg|Patiënten	0
+2211	jeugdgezond|maatschappij|infectie|tuberculose|medische milieukunde	86923	Je helpt ziekten voorkomen en beschermt de gezondheid van groepen mensen. Dat past bij preventieve gezondheidszorg.	Gezondheid|Preventie	0
+2211	forensisch|donorarts	86929	Je verricht medische beoordelingen voor een bijzonder zorg- of onderzoeksdoel. Deze aansluiting geldt bij zorgondersteunende dienstverlening.	Medische beoordeling|Ondersteuning	0
+2211	beleid|sociaal.medisch	86922	Je beoordeelt gezondheid en maatschappelijke belastbaarheid. Deze aansluiting geldt bij sociaal-medische en re-integratiedienstverlening.	Sociaal-medisch advies|Gezondheid	0
+2212	wetenschappelijk onderzoeker	72193	Je onderzoekt ziekten en behandelingen. Dat past bij medisch speur- en ontwikkelingswerk.	Geneeskunde|Onderzoek	0
+2212	spoedeisend|intensive care	86102	Je behandelt patiënten die intensieve of acute ziekenhuiszorg nodig hebben. Dat past bij een algemeen ziekenhuis.	Acute zorg|Ziekenhuis	0
+2212	specialist ouderengeneeskunde	8710	Je behandelt mensen die langdurige verpleeghuiszorg nodig hebben. Deze aansluiting geldt bij een verpleeghuis als werkgever.	Ouderenzorg|Behandeling	0
+2221,3221	praktijkondersteuner huisarts	8621	Je begeleidt patiënten binnen de huisartsenzorg. Dat past bij een huisartsenpraktijk.	Huisartsenzorg|Begeleiding	0
+2221,3221	ambulance|cpa-verpleeg	86925	Je organiseert of verleent verpleegkundige hulp rond spoedmeldingen en ambulancezorg. Dat past bij ambulancediensten.	Spoedzorg|Ambulance	0
+2221,3221	ggz	86104	Je verleent gespecialiseerde verpleegkundige zorg in de geestelijke gezondheidszorg. Deze aansluiting geldt bij GGZ met overnachting.	GGZ|Verpleging	0
+2221,3221	arbo	86922	Je ondersteunt de gezondheid van mensen op het werk. Dat past bij arbobegeleiding.	Arbeid|Gezondheid	0
+2221,3221	wijkzorg|districtsverpleeg|dementie	88101	Je begeleidt mensen en organiseert verpleegkundige hulp in hun leefomgeving. Deze aansluiting geldt bij thuiszorg.	Verpleging|Thuiszorg	0
+2221,3221	ouderenzorg|terminale	8710	Je begeleidt en verpleegt mensen met een langdurige of intensieve zorgvraag. Deze aansluiting geldt bij een verpleeghuis.	Verpleging|Langdurige zorg	0
+3221	schoolverpleeg	86923	Je ondersteunt de gezondheid van leerlingen en helpt problemen voorkomen. Dat past bij preventieve gezondheidszorg.	Leerlingen|Gezondheid	0
+2240	bachelor medisch|physician	86102	Je onderzoekt of behandelt patiënten onder medische samenwerking. Deze aansluiting geldt bij ziekenhuiszorg.	Medische zorg|Patiënten	0
+2250	wetenschappelijk onderzoeker	72193	Je onderzoekt dierziekten en diergeneeskundige behandelingen. Deze aansluiting geldt bij medisch speur- en ontwikkelingswerk binnen de diergeneeskunde.	Diergeneeskunde|Onderzoek	0
+2261	wetenschappelijk onderzoeker	72193	Je onderzoekt mondgezondheid en tandheelkundige behandelingen. Dat past bij medisch onderzoek.	Tandheelkunde|Onderzoek	0
+2262	ziekenhuis	86102	Je verzorgt de veilige toepassing van geneesmiddelen in het ziekenhuis. Dat past bij ziekenhuiszorg.	Medicatie|Ziekenhuis	0
+2262	farmaceutische industrie	2120	Je werkt aan geneesmiddelen in een farmaceutisch productiebedrijf. Deze aansluiting geldt bij geneesmiddelenproductie als bedrijfsactiviteit.	Geneesmiddelen|Farmacie	0
+2262	wetenschappelijk onderzoeker|toxicoloog	72193	Je onderzoekt geneesmiddelen of de werking van stoffen op de gezondheid. Dat past bij medisch en farmaceutisch onderzoek.	Farmacie|Onderzoek	0
+2263	wetenschappelijk onderzoeker	7220	Je onderzoekt arbeid en de invloed daarvan op mensen. Dat past bij maatschappijwetenschappelijk onderzoek.	Arbeid|Onderzoek	0
+2263	deskundige infectiepreventie	86102	Je helpt infecties binnen de zorg voorkomen. Deze aansluiting geldt bij een ziekenhuis als werkgever.	Infectiepreventie|Ziekenhuis	0
+2264	dierenfysiotherapeut	7500	Je behandelt bewegingsproblemen bij dieren. Dat past bij veterinaire dienstverlening.	Dieren|Beweging|Behandeling	0
+2264	eurithmie	86919	Je begeleidt beweging vanuit een alternatieve behandelwijze. Dat past bij overige paramedische en alternatieve zorg.	Beweging|Begeleiding	0
+2265	wetenschappelijk onderzoeker	72193	Je onderzoekt de relatie tussen voeding en gezondheid. Dat past bij medisch en voedingsgericht onderzoek.	Voeding|Gezondheid|Onderzoek	0
+2266	audicien	47742	Je meet gehoor en adviseert over hoortoestellen. Dat past bij een winkel in medische hulpmiddelen.	Gehoor|Hoortoestellen	0
+2342	leraar|leerkracht	85201	Je geeft onderwijs aan jonge kinderen binnen een basisschool. Dat past bij basisonderwijs.	Basisonderwijs|Jonge kinderen	0
+2351	inspecteur	8412	Je houdt namens de overheid toezicht op de kwaliteit van onderwijs. Dat past bij openbaar bestuur voor onderwijs.	Onderwijs|Inspectie	0
+2352	sbo	85202	Je geeft les aan kinderen in het speciaal basisonderwijs. Dat past bij speciaal basisonderwijs.	Speciaal basisonderwijs|Ondersteuning	0
+2352	lwoo|pro	85313	Je begeleidt leerlingen in praktijkgericht voortgezet onderwijs. Deze aansluiting geldt bij praktijkonderwijs.	Praktijkonderwijs|Begeleiding	0
+2352	mobiliteit blinde	88103	Je helpt mensen met een visuele beperking zich zelfstandig te verplaatsen. Dat past bij ondersteuning van gehandicapten.	Zelfstandigheid|Begeleiding	0
+2411	it auditor|edp-auditor	6202	Je controleert de betrouwbaarheid en beheersing van ICT-systemen. Dat past bij ICT-advies en auditing.	ICT|Auditing|Controle	0
+2411	compliance|due diligence	6619	Je beoordeelt financiële dienstverlening op risico's en naleving van regels. Deze aansluiting geldt bij financiële ondersteunende dienstverlening.	Financiële risico's|Naleving	0
+2412	bankbedrijf	64194	Je adviseert klanten over financiële diensten binnen een bank. Deze aansluiting geldt bij een algemene bank.	Bankdiensten|Financieel advies	0
+2413	treasurer	70101	Je beheert geldstromen en financiële risico's voor een organisatie. Deze aansluiting geldt bij een centrale financiële concerndienst.	Geldstromen|Financieel beheer	0
+2421	wetenschappelijk onderzoeker|huishoudwetenschapper	7220	Je onderzoekt organisaties, consumenten of huishoudens. Dat past bij maatschappijwetenschappelijk onderzoek.	Organisaties|Onderzoek	0
+2421	manufacturing engineer	7112	Je verbetert technische productieprocessen. Dat past bij technisch ontwerp en advies.	Productietechniek|Verbetering	0
+2421	bi \(|scrum	6202	Je helpt teams of organisaties hun informatievoorziening en ICT-ontwikkeling verbeteren. Dat past bij ICT-advies.	ICT|Samenwerking|Informatie	0
+2422	fiscale|bestuurlijk-juridisch|politieke|internationale|personeel|ict|bestuurssecretaris|bestuurskundige	8411	Je ondersteunt algemene besluitvorming en beleidsvoering bij de overheid. Dat past bij algemeen overheidsbestuur.	Overheidsbeleid|Bestuur	0
+2422	leerplicht	8412	Je helpt het recht op onderwijs en de leerplicht uitvoeren. Dat past bij openbaar bestuur op het gebied van onderwijs.	Onderwijs|Leerplicht	0
+2423	recruiter|headhunter	7810	Je zoekt en selecteert passende medewerkers voor werkgevers. Dat past bij arbeidsbemiddeling.	Werving|Selectie	0
+2423	arbo|arbeidsdeskundig|praktijkondersteuner bedrijfsarts	86922	Je beoordeelt werkmogelijkheden en ondersteunt gezondheid op het werk. Dat past bij arbobegeleiding en re-integratie.	Arbeid|Gezondheid|Re-integratie	0
+2431	online marketeer|e-business|productmanager	7311	Je helpt producten en diensten onder de aandacht van klanten brengen. Deze aansluiting geldt bij reclame- en marketingdienstverlening.	Marketing|Klanten	0
+2433	bouw	46739	Je adviseert over en verkoopt bouwmaterialen. Deze aansluiting geldt bij een bouwmaterialengroothandel.	Bouwmaterialen|Handel	0
+2433	technische producten|techniek	4669	Je adviseert klanten over technische producten en verzorgt de verkoop. Dat past bij groothandel in machines en technische toebehoren.	Techniek|Handel	0
+2511	wetenschappelijk onderzoeker	72192	Je onderzoekt nieuwe informatietechnologie. Dat past bij technisch onderzoek en ontwikkeling.	Informatica|Onderzoek	0
+2511	systeemontwikkelaar	6201	Je ontwikkelt ICT-systemen en werkt ze technisch uit. Dat past bij softwareontwikkeling.	Systemen|Software	0
+2521	developer	6201	Je ontwikkelt databanken en toepassingen die gegevens verwerken. Dat past bij softwareontwikkeling.	Databanken|Ontwikkeling	0
+2522	applicatiebeheerder	6201	Je beheert en verbetert softwaretoepassingen. Applicatiebeheer wordt in deze SBI-branche bij softwareontwikkeling genoemd.	Applicaties|Beheer	0
+2611	advocaat-generaal|procureur-generaal|officier van justitie	84231	Je vervult een juridische taak binnen het openbaar ministerie. Dat past bij rechtspraak en justitiële vervolging, niet bij een particulier advocatenkantoor.	Justitie|Vervolging	0
+2619	data protection|hoofd juridische|^jurist$|regulatory	69102	Je adviseert over recht, privacy of naleving van regels. Deze aansluiting geldt bij rechtskundige advisering voor opdrachtgevers.	Recht|Advies|Naleving	0
+2621	kunstgalerie	91022	Je beheert en presenteert kunst in een galerie. Dat past bij kunstgalerieën en expositieruimten.	Kunst|Galerie	0
+3122	energieproductie	3511	Je coördineert werkzaamheden bij de productie van elektriciteit. Dat past bij elektriciteitsproductie.	Energie|Productie	0
+3123	railinfra	4212	Je organiseert de uitvoering van spoorbouwwerk. Dat past bij spoorbouw.	Spoor|Uitvoering	0
+3123	asbestsanering	3900	Je organiseert het veilig verwijderen van asbest. Dat past bij sanering.	Asbest|Sanering	0
+3123	installatie.*elektro|elektrische installaties	4321	Je organiseert de aanleg en het beheer van elektrische bouwinstallaties. Dat past bij elektrotechnische bouwinstallatie.	Elektriciteit|Installaties	0
+3123	civiele onderwaterbouw|duikberging	4291	Je coördineert bouwwerk onder water. Dat past bij natte waterbouw.	Waterbouw|Uitvoering	0
+3123	sloop	4311	Je coördineert het slopen van bouwwerken. Dat past bij sloopwerk.	Sloop|Uitvoering	0
+3123	asfalt	4211	Je coördineert asfaltwerk bij de aanleg van wegen. Dat past bij wegenbouw.	Wegen|Asfalt	0
+3131	elektriciteitstransportnet|elektriciteitsleidingen	3512	Je houdt het elektriciteitsnet beschikbaar en regelt transport van energie. Dat past bij netbeheer.	Elektriciteitsnet|Beheer	0
+3131	windmolen	35112	Je houdt een windenergie-installatie in bedrijf. Dat past bij elektriciteitsproductie door windenergie.	Windenergie|Installaties	0
+3131	zonne-energie	35113	Je houdt een zonne-energiecentrale in bedrijf. Dat past bij elektriciteitsproductie door zonnecellen.	Zonne-energie|Installaties	0
+3134	oliepompsysteem	0910	Je bedient pompsystemen voor olie. Deze aansluiting geldt bij ondersteuning van olie- en gaswinning.	Olie|Pompsystemen	0
+3134	gasverwerking	0620	Je regelt de verwerking van gewonnen gas. Deze aansluiting geldt bij aardgaswinning met bijbehorende verwerking.	Gas|Procesbeheer	0
+3139	gerobotiseerde	2562	Je bedient robots voor productiehandelingen, waaronder lassen en metaalbewerking. Deze aansluiting geldt bij een metaalbewerkingsbedrijf.	Robots|Productie|Metaal	0
+3139	automatische assemblagelijnen	2829	Je bedient een geautomatiseerde assemblagelijn. Deze aansluiting geldt bij assemblage van machines voor algemeen gebruik; bij andere producten hoort een andere productbranche.	Assemblage|Machines	0
+3141	biotechnologisch|biotechnisch|moleculair|biochemisch	7211	Je ondersteunt onderzoek aan biologische processen en moleculen. Deze aansluiting geldt bij biotechnologisch onderzoek.	Biotechnologie|Onderzoek	0
+3142	keurmeester|kwaliteitsmanager	71201	Je controleert de kwaliteit van agrarische producten of dieren. Dat past bij keuring en controle van agrarische producten.	Landbouw|Kwaliteitscontrole	0
+3143	boomchirurg|boomtaxateur	8130	Je onderzoekt en verzorgt bomen. Dat past bij landschapsverzorging.	Bomen|Verzorging	0
+3151,3152	trawlvisserij|kotter	0311	Je ondersteunt de vaart en het werk op een vissersschip. Dat past bij zee- en kustvisserij.	Visserij|Scheepvaart	0
+3151	servicemonteur|revisietechnicus|dieselmotortechnicus	3315	Je onderhoudt en repareert scheepsinstallaties. Dat past bij scheepsonderhoud.	Scheepsinstallaties|Onderhoud	0
+3151,3152	zeevaart|maritiem officier	5020	Je zorgt voor de vaart of techniek aan boord. Deze aansluiting geldt bij zeevracht-, tank- of sleepvaart.	Zeevaart|Navigatie	0
+3152	veerpont	5030	Je vervoert passagiers met een pont op binnenwateren. Dat past bij binnenvaart voor passagiers.	Binnenvaart|Passagiers	0
+3152	waterbouw|stationair materieel|productiematerieel	4291	Je bedient varend materieel voor bouwwerk op het water. Dat past bij natte waterbouw.	Waterbouw|Varend materieel	10
+3153	drone|reclamevlieger	74201	Je voert vluchten uit voor beeldopnamen of vergelijkbare opdrachten. Deze aansluiting geldt uitsluitend bij luchtfotografie als bedrijfsactiviteit.	Luchtfotografie|Vliegen	0
+3153	linktrainer	85599	Je traint vliegers met een simulator. Deze aansluiting geldt bij specialistisch vliegonderwijs.	Vliegonderwijs|Simulator	0
+3214	gipsverbandmeester	86102	Je ondersteunt de behandeling van patiënten met gips en verbandvoorzieningen. Dat past bij ziekenhuiszorg, niet bij productie van hulpmiddelen voor verkoop.	Zorg|Gipsverband	0
+3240	vee-inseminator|veeverloskundige|veepedicure|castreur	0162	Je ondersteunt dierhouderijen met specialistische dierverzorging. Dat past bij dienstverlening voor veehouderij.	Veehouderij|Dierverzorging	0
+3255	ontspanningsmasseur|stoelmasseur	9609	Je helpt klanten ontspannen met massage. Dat past bij persoonlijke dienstverlening buiten medische behandeling.	Massage|Ontspanning	0
+3256	consultatiebureau	86923	Je ondersteunt gezondheidscontroles en begeleiding van jonge kinderen. Dat past bij preventieve gezondheidszorg.	Jeugdgezondheid|Ondersteuning	0
+3256	anesthesie	86102	Je ondersteunt verdoving en behandeling rond operaties. Dat past bij ziekenhuiszorg.	Anesthesie|Ziekenhuis	0
+3257	inspecteur gezondheidszorg|inspecteur kinderopvang	8412	Je houdt namens de overheid toezicht op zorg of kinderopvang. Dat past bij openbaar bestuur voor zorg en welzijn.	Overheid|Toezicht	0
+3257	inspecteur arbeidsinspectie|veiligheidskundige	86922	Je beoordeelt risico's voor gezond en veilig werk. Deze aansluiting geldt bij arbodienstverlening; overheidstoezicht zelf kan onder openbaar bestuur vallen.	Arbeidsveiligheid|Preventie	0
+3257	keurmeester van vee|vlees|keurmeester van waren	71201	Je controleert de veiligheid en kwaliteit van voeding of dieren. Dat past bij keuring en controle van agrarische producten en voedingsmiddelen.	Voeding|Keuring	0
+3258	ehbo-instructeur	85592	Je leert anderen hoe ze eerste hulp verlenen. Dat past bij beroepsgerichte training.	Eerste hulp|Training	0
+3313	accountant-administratieconsulent	69202	Je verzorgt en beoordeelt financiële administratie en jaarrekeningen. Dat past bij een accountant-administratieconsulent.	Accountancy|Administratie	0
+3314	actuarieel	66292	Je rekent aan verzekeringsrisico's en pensioenen. Dat past bij actuariële dienstverlening.	Actuariaat|Rekenen	0
+3314	data analist|datamanager	6311	Je verzamelt, beheert of analyseert gegevens. Deze aansluiting geldt bij gegevensverwerking als dienst voor klanten.	Gegevens|Analyse	0
+3322	schade	6622	Je adviseert klanten over schadeverzekeringen. Dat past bij verzekeringsbemiddeling.	Verzekeringen|Advies	0
+3322	reclame|advertentie	7311	Je verkoopt reclame- en communicatiediensten. Dat past bij een reclamebureau.	Reclame|Verkoop	0
+3323	inkoopadviseur	70222	Je adviseert bedrijven over hun inkoop en leveranciers. Dat past bij bedrijfsvoeringsadvies.	Inkoop|Advies	0
+3333	re-integratie	86922	Je helpt mensen terugkeren naar passend werk. Dat past bij re-integratiedienstverlening.	Werk|Re-integratie	0
+3333	kinderopvang	8891	Je bemiddelt tussen ouders en kinderopvang. Deze aansluiting geldt bij een kinderopvangorganisatie of gastouderbureau.	Kinderopvang|Bemiddeling	0
+3334	vastgoedmanager|woonconsulent	6832	Je organiseert beheer en dienstverlening rond vastgoed. Dat past bij vastgoedbeheer.	Vastgoed|Beheer	0
+3341	callcenter|klantenservice	8220	Je coördineert klantcontact en de werkzaamheden van medewerkers. Dat past bij een callcenter.	Klantcontact|Coördinatie	0
+3341	alarmcentrale brandweer	8425	Je coördineert meldkamerwerk voor de brandweer. Dat past bij brandweerzorg.	Meldkamer|Brandweer	0
+3353	sociale verzekeringen	8430	Je ondersteunt de uitvoering van sociale verzekeringen en uitkeringen. Dat past bij verplichte sociale verzekeringen.	Sociale zekerheid|Uitkeringen	0
+3353	bewindvoerder	69101	Je beheert en beschermt de belangen van mensen die daar ondersteuning bij nodig hebben. Deze aansluiting geldt bij professionele bewindvoering.	Bewindvoering|Belangen	0
+3355	particulier onderzoeker	8030	Je onderzoekt feiten voor particuliere opdrachtgevers. Dat past bij particulier recherchewerk, niet bij politie.	Onderzoek|Opsporing	0
+3359	wijkbeheerder	8130	Je organiseert het beheer van groen in de wijk. Dat past bij landschapsverzorging.	Groen|Beheer	0
+3411	gerechtsdeurwaarder	69104	Je voert ambtshandelingen uit rond gerechtelijke stukken en vorderingen. Dat past bij een deurwaarderskantoor.	Deurwaarder|Vorderingen	0
+3411	notaris	69103	Je ondersteunt de voorbereiding en afhandeling van notariële akten. Dat past bij een notariskantoor.	Notariaat|Dossiers	0
+3411	griffie	84231	Je ondersteunt de administratie van gerechtelijke procedures. Dat past bij rechtspraak.	Rechtspraak|Ondersteuning	0
+3412	gezinshuisouder	87901	Je begeleidt jongeren in een vervangende woonsituatie. Dat past bij jeugdzorg met overnachting.	Jeugdzorg|Wonen	0
+3422	scheidsrechter|sportmanager	9319	Je helpt wedstrijden of sportactiviteiten organiseren en eerlijk verlopen. Dat past bij overige sportactiviteiten.	Sport|Wedstrijden	0
+3521	filmoperateur bioscoop	5914	Je verzorgt filmvertoningen en projectietechniek in een bioscoop. Dat past bij een bioscoop.	Film|Projectie	0
+6112	boomkweker	01305	Je kweekt bomen en verzorgt hun groei. Dat past bij een boomkwekerij.	Bomen|Kwekerij	0
+6113	paddenstoel	01133	Je kweekt en oogst paddenstoelen. Dat past bij paddenstoelenteelt.	Paddenstoelen|Teelt	0
+6113	zaadcoating|zaadschoning	0164	Je behandelt en schoont zaden voor vermeerdering. Dat past bij zaadbehandeling.	Zaden|Behandeling	0
+6113	bloembol	01301	Je kweekt bloembollen en verzorgt hun groei. Dat past bij bloembollenteelt.	Bloembollen|Teelt	0
+6113	greenkeeper|terreinmeester|interieurbeplanter|onderhoudsmedewerker recreatie	8130	Je verzorgt groen en houdt terreinen of beplanting in goede staat. Dat past bij landschapsverzorging, niet bij gewassenteelt.	Groen|Onderhoud	0
+6113	begraafplaats	96032	Je beheert en onderhoudt een begraafplaats. Dat past bij begraafplaatsen.	Begraafplaats|Beheer	0
+6121	schapenscheerder	0162	Je scheert schapen als dienst voor dierhouders. Dat past bij dienstverlening voor veehouderij.	Schapen|Dierverzorging	10
+6210	rietwerker	0116	Je oogst en verwerkt riet. Deze aansluiting geldt bij teelt en oogst van riet als vezelgewas; bij natuurbeheer volgt de branche de beheerorganisatie.	Riet|Oogst	0
+6221	siervis	0322	Je kweekt en verzorgt siervissen. Deze aansluiting geldt bij zoetwaterkweek; bij zeewatervissen geldt de zeewaterbranche.	Siervissen|Kweek	0
+6222	schaal- en schelpdier|kotter	0311	Je vangt vis of schelpdieren in zee- en kustwateren. Dat past bij zee- en kustvisserij.	Visserij|Zee	0
+9629	recreatie-activiteiten	93211	Je ontvangt bezoekers en begeleidt attracties of spellen. Dat past bij een pret- of themapark.	Recreatie|Bezoekers	0
+7112	stratenmaker	42112	Je legt straatwerk en bestrating aan. Dat past bij stratenmaken, niet bij metselwerk aan gebouwen.	Bestrating|Straten	0
+7114	betonstaal	43992	Je verwerkt en vlecht wapening voor betonconstructies. Dat past bij betonstaalvlechten.	Betonstaal|Wapening	0
+7115	jachtbouw	3012	Je maakt en assembleert onderdelen van recreatievaartuigen. Dat past bij jachtbouw.	Jachten|Bouw	0
+7115	grafkisten	32999	Je maakt grafkisten. Die activiteit wordt rechtstreeks genoemd bij de vervaardiging van overige goederen.	Grafkisten|Vervaardiging	0
+7115	rolluik|zonwering	4329	Je installeert rolluiken en zonwering aan gebouwen. Dat past bij overige bouwinstallatie.	Zonwering|Installatie	0
+7115	trappenmaker	1623	Je maakt houten trappen in een werkplaats. Dat past bij timmerwerkproductie; plaatsen op de bouwplaats kan onder bouwtimmeren vallen.	Trappen|Hout	0
+7119	asbest	3900	Je verwijdert asbest veilig uit gebouwen. Dat past bij sanering.	Asbest|Sanering	0
+7119	sloop	4311	Je sloopt bouwwerken en voert sloopmateriaal af. Dat past bij sloopwerk.	Sloop|Bouw	0
+7125	autoruit	45205	Je vervangt of herstelt autoruiten. Dat past bij gespecialiseerde autoreparatie, niet bij glaszetten in gebouwen.	Autoruiten|Reparatie	0
+7126	leidinglegger|transportleidingen|rioolreparateur|rioleringsmedewerker	4221	Je legt of herstelt leidingen en riolering in de infrastructuur. Dat past bij het leggen van rioleringen, buizen en pijpleidingen.	Leidingen|Riolering|Infrastructuur	0
+7126	pijpfitter industriële	3321	Je monteert industriële leidingen bij installaties. Deze aansluiting geldt bij de installatie van industriële ketels en tanks met bijbehorend leidingwerk.	Industriële leidingen|Montage	0
+7133	schoorsteen	81222	Je reinigt schoorstenen. Dat past bij schoorsteenvegen.	Schoorsteen|Reiniging	0
+7212	lasinspecteur	71202	Je onderzoekt en beoordeelt lasverbindingen. Deze aansluiting geldt bij technische keuring en controle.	Lasverbindingen|Keuring	0
+7213	autoschade	45204	Je herstelt beschadigde voertuigcarrosserieën. Dat past bij autoschadeherstel.	Auto's|Carrosserieherstel	0
+7213	vliegtuigplaat	3030	Je maakt metalen onderdelen voor vliegtuigconstructies. Deze aansluiting geldt bij vliegtuigbouw.	Vliegtuigen|Plaatwerk	0
+7213	caravanhersteller	45194	Je herstelt en onderhoudt caravans. Dat past bij handel en reparatie van caravans.	Caravans|Herstel	0
+7213	isolatieplaat	4329	Je maakt en monteert bekleding voor isolatie. Deze aansluiting geldt bij isolatiewerk in bouwinstallaties.	Isolatie|Plaatwerk	0
+7213	metaalzager|forceur|metaalbuiger	2562	Je zaagt of vormt metalen werkstukken. Dat past bij algemene metaalbewerking.	Metaal|Bewerking	0
+7214	autodemontage|metaalsloper	3831	Je demonteert afgedankte voertuigen of metalen objecten voor terugwinning. Deze aansluiting geldt bij sloop en materiaalterugwinning, niet bij nieuwbouw van constructies.	Demontage|Materiaalterugwinning	0
+7214	carrosserie	29201	Je bouwt voertuigcarrosserieën. Dat past bij carrosseriebouw.	Carrosserie|Bouw	0
+7214	ramen-|deuren-|kozijnen-	2512	Je maakt metalen ramen, deuren en kozijnen. Dat past bij vervaardiging van metalen bouwelementen.	Metaal|Ramen en deuren	0
+7214	jachtbouw	3012	Je bouwt metalen onderdelen voor recreatievaartuigen. Dat past bij jachtbouw.	Jachten|Metaal	0
+7215	evenement	9002	Je monteert hijs- en ophangconstructies voor evenementen en voorstellingen. Dat past bij ondersteuning van podiumkunst.	Evenementen|Rigging	0
+7215	offshore	0910	Je monteert en begeleidt hijsconstructies op offshorelocaties. Deze aansluiting geldt bij ondersteuning van olie- en gaswinning.	Offshore|Hijswerk	0
+7221	hoefsmid	0162	Je verzorgt en beslaat paardenhoeven. Dat past bij dienstverlening voor dierhouderij.	Paarden|Hoefverzorging	0
+7222	wapenreparateur	3311	Je repareert wapens en metalen onderdelen. Dat past bij reparatie van metaalproducten.	Wapens|Reparatie	0
+7222	slotenmaker	9529	Je herstelt sloten en maakt sleutels voor klanten. Deze aansluiting geldt bij reparatie en sleutelservice, niet bij industriële slotenproductie.	Sloten|Sleutels|Service	0
+7223	kunststofbewerker	2229	Je bewerkt kunststof tot onderdelen of producten. Dat past bij overige kunststofproducten.	Kunststof|Bewerking	0
+7231	motorfiets	45402	Je onderhoudt en repareert motorfietsen. Dat past bij motorfietshandel en -reparatie.	Motorfietsen|Onderhoud	0
+7231	banden- en uitlaat	45202	Je vervangt en onderhoudt voertuigbanden en bijbehorende onderdelen. Deze aansluiting geldt bij bandenservice.	Banden|Service	0
+7231	wegenwacht	5221	Je helpt bestuurders bij pech onderweg. Dat past bij dienstverlening voor wegvervoer.	Pechhulp|Wegvervoer	0
+7233	assemblagemonteur machinebouw	2829	Je bouwt machines uit onderdelen op. Deze aansluiting geldt bij het vervaardigen van machines voor algemeen gebruik, niet alleen bij reparatie.	Machinebouw|Assemblage	0
+7233	treinmaterieel|spoorwegen	3317	Je onderhoudt en repareert materieel voor spoorvervoer. Dat past bij onderhoud van transportmiddelen.	Spoor|Onderhoud	0
+7311	instrumentmaker glas	2319	Je maakt glazen instrumenten en technisch glaswerk. Dat past bij vervaardiging van technisch glas.	Technisch glas|Instrumenten	10
+7311	chirurgisch	32502	Je maakt instrumenten voor medische behandeling. Dat past bij vervaardiging van medische instrumenten.	Medische instrumenten|Maatwerk	0
+7311	keuringsmedewerker	71202	Je controleert meet- en weeginstrumenten. Dat past bij technische keuring en controle.	Meetinstrumenten|Keuring	0
+7311	instrumentmaker optisch	2670	Je maakt optische instrumenten en onderdelen. Dat past bij optische-instrumentenproductie.	Optiek|Instrumenten	10
+7312	pianostemmer	9529	Je stemt en onderhoudt piano's. Dat past bij reparatie en onderhoud van consumentenartikelen, waaronder muziekinstrumenten.	Piano|Stemmen	0
+7316	graveur	2561	Je graveert oppervlakken en brengt inscripties aan. Deze aansluiting geldt bij graveren en behandelen van metaal.	Graveren|Metaal	0
+7316	glas- en aardewerk	2341	Je beschildert en decoreert aardewerk. Deze aansluiting geldt bij gedecoreerde aardewerkproductie; glaswerk heeft een andere productcode.	Aardewerk|Decoratie	0
+7317	rotanmeubel	3109	Je maakt meubels van rotan. Dat past bij meubelproductie en niet bij de restbranche voor vlechtwerk zonder meubels.	Rotan|Meubels	0
+7317	tabakspijpen	32999	Je maakt tabakspijpen. Rokersbenodigdheden worden expliciet genoemd bij overige goederenproductie.	Tabakspijpen|Vervaardiging	0
+7317	borstelmaker	3291	Je maakt borstels met de hand. Dat past bij vervaardiging van borstelwaren.	Borstels|Ambacht	0
+7317,7523	klompenmaker	1520	Je maakt houten schoeisel. Dat hoort volgens de SBI-toelichting bij schoenenproductie, niet bij de houtwarenrestbranche.	Klompen|Schoeisel	0
+7318	textielrestaurator	9003	Je herstelt en conserveert waardevol textiel. Deze aansluiting geldt bij restauratie van kunstzinnig textiel; reparatie van gewone gebruiksartikelen kan elders vallen.	Textiel|Restauratie	0
+7318	nettenknoper	1394	Je maakt of herstelt netten. Deze aansluiting geldt bij het vervaardigen van netten en touwproducten.	Netten|Vervaardiging	0
+7319	reparateur sportuitrusting	9529	Je herstelt sportartikelen. Dat past bij reparatie van consumentenartikelen, niet bij productie van nieuwe goederen.	Sportartikelen|Reparatie	0
+7322	kopieer|printbedrijf	8219	Je kopieert of print documenten voor klanten. Dat past bij secretariële en documentondersteunende diensten.	Documenten|Printservice	0
+7412	lift	4329	Je monteert en onderhoudt liften in gebouwen. Dat past bij overige bouwinstallatie.	Liften|Installatie	0
+7412	witgoed	9522	Je repareert huishoudelijke elektrische apparaten. Dat past bij reparatie van huishoudelijke apparatuur.	Witgoed|Reparatie	0
+7412	railvoertuigen	3317	Je onderhoudt elektrische onderdelen van spoorvoertuigen. Dat past bij onderhoud van transportmiddelen.	Spoorvoertuigen|Onderhoud	0
+7421	vliegtuig|grondwerktuigkundige	3316	Je onderhoudt elektronische systemen in vliegtuigen. Dat past bij vliegtuigonderhoud.	Vliegtuigelektronica|Onderhoud	0
+7421	consumentenelektronica	9521	Je repareert elektronische apparatuur voor consumenten. Dat past bij reparatie van consumentenelektronica.	Consumentenelektronica|Reparatie	0
+7422	datacommunicatie|kabellasser|zendmasten	4222	Je legt dataverbindingen en telecominfrastructuur aan. Dat past bij het leggen van telecomkabels en bijbehorende infrastructuur.	Telecominfrastructuur|Kabels	0
+7422	telecommunicatie|communicatiesystemen	9512	Je onderhoudt en repareert communicatieapparatuur. Deze aansluiting geldt bij apparatuurdiensten, niet bij het aanbieden van telecomverbindingen.	Communicatieapparatuur|Onderhoud	0
+7511	pluimvee|poelier	1012	Je verwerkt pluimvee. Deze aansluiting geldt bij pluimveeslachterijwerk; verkoop in een poelierswinkel is een afzonderlijke branche.	Pluimvee|Verwerking	0
+7511	traiteur	1085	Je maakt bereide maaltijden voor verkoop. Deze aansluiting geldt bij maaltijdproductie; bediening of catering op locatie kan elders vallen.	Maaltijden|Bereiding	0
+7511	vleeswarenindustrie	1013	Je verwerkt vlees tot vleeswaren. Dat past bij vleesverwerking.	Vleeswaren|Verwerking	10
+7512	chocolade|chocolaterie|chocolatier	10822	Je maakt chocolade en chocoladeproducten. Dat past bij chocolade- en suikerwerkproductie.	Chocolade|Bereiding	0
+7514	oliezaad|oliemolen	1041	Je perst olie uit zaden. Dat past bij de vervaardiging van plantaardige olie, niet bij groente- en fruitconserven.	Oliezaden|Olieproductie	0
+7515	procesindustrie	71202	Je beoordeelt de kwaliteit van industriële producten. Deze aansluiting geldt bij technisch materiaalonderzoek en controle.	Kwaliteit|Industriële producten	0
+7522	maquette	32999	Je maakt tastbare modellen en maquettes. Deze aansluiting geldt bij vervaardiging van dergelijke overige artikelen.	Maquettes|Modellen	0
+7522	carrosserie	29201	Je bouwt houten delen van voertuigcarrosserieën. Dat past bij carrosseriebouw.	Voertuigen|Carrosserie	0
+7522	meubelrestaurateur	9524	Je herstelt en restaureert meubels. Dat past bij meubelreparatie.	Meubels|Restauratie	0
+7522	lijstenmaker	1629	Je maakt houten lijsten op maat. Lijsten en inlijsterijen worden expliciet genoemd in deze houtwarenbranche.	Lijsten|Hout	0
+7523	meubelindustrie|meubelmaker	3109	Je maakt meubels met houtbewerkingsmachines. Dat past bij meubelproductie.	Meubels|Machinale bewerking	0
+7531	^maatkleermaker$	1413	Je maakt kleding op maat voor klanten. Dat past bij kledingproductie; alleen herstellen of veranderen van bestaande kleding is een andere activiteit.	Maatkleding|Vervaardiging	10
+7531	kleder|kleedster	9002	Je helpt artiesten met kostuums tijdens een productie. Dat past bij ondersteuning van podiumkunst.	Kostuums|Productieondersteuning	0
+7532	schoeisel	1520	Je werkt schoenpatronen uit voor de productie. Deze aansluiting geldt bij schoenenproductie.	Schoenpatronen|Productie	0
+7533	gordijn|zeil-|tenten|zonwering	1392	Je maakt geconfectioneerde textielartikelen zoals gordijnen, tenten of zeilen. Dat past bij textielproducten buiten kleding.	Textiel|Gordijnen en zeilen	0
+7534	voertuigbekleder	29201	Je maakt bekleding voor voertuiginterieurs. Deze aansluiting geldt bij carrosserie- en interieurinbouw voor voertuigen, niet bij meubelreparatie.	Voertuiginterieur|Bekleding	0
+7536	schoenherstel	9523	Je repareert schoenen voor klanten. Dat past bij schoenreparatie.	Schoenen|Herstel	0
+7536	maatschoenmaker	1520	Je maakt schoenen op maat. Dat past bij schoenenproductie.	Schoenen|Maatwerk	10
+7536	lederwarenmaker	1512	Je maakt producten van leer, zoals tassen en gebruiksartikelen. Dat past bij lederwarenproductie.	Leer|Vervaardiging	0
+7542	oce|explosieven	3900	Je spoort oude explosieven op en helpt ze veilig te verwijderen. Het opruimen en onschadelijk maken van explosieven wordt expliciet genoemd bij sanering.	Explosieven|Opsporing|Sanering	0
+7543	dienstensector	70222	Je helpt de kwaliteit van dienstverlening beoordelen en verbeteren. Deze aansluiting geldt bij bedrijfsvoeringsadvies, niet bij keuring van materialen.	Dienstverlening|Kwaliteitszorg	0
+8112	delfstoffenbewerker	0812	Je verwerkt zand en grind met installaties. Deze aansluiting geldt bij winning met bijbehorende grondstofverwerking.	Zand en grind|Verwerking	0
+8113	grondboring|bronbemaling|sondeerder	4313	Je onderzoekt de ondergrond met boringen en sonderingen. Deze aansluiting geldt bij proefboren; bronbemaling en winning kunnen andere codes hebben.	Grondonderzoek|Boringen	0
+8113	sleufloze aanleg	4221	Je boort voor de aanleg van leidingen zonder open sleuf. Dat past bij leidingaanleg.	Leidingen|Boringen	0
+8114	betoncentrale	2363	Je mengt beton voor levering aan bouwwerken. Dat past bij vervaardiging van stortklaar beton.	Beton|Mengen	0
+8114	asfalt	2399	Je mengt grondstoffen tot asfalt. Dat past bij de vervaardiging van asfaltproducten.	Asfalt|Mengen	0
+8121	gieterij|gieter|smelter	2451	Je giet of smelt metaal in een gieterij. Deze aansluiting geldt bij ijzergieten; andere metalen hebben eigen productcodes.	Metaal|Gieten	0
+8121	metaalperser	2550	Je vormt metalen werkstukken door persen. Dat past bij smeden en persen van metaal.	Metaal|Persen	0
+8131	inkt	2030	Je ondersteunt het maken en behandelen van drukinkt. Deze aansluiting geldt bij inktproductie.	Inkt|Productie	0
+8131	cokes	1910	Je bedient processen voor cokesbereiding. Dat past bij cokesovenproducten.	Cokes|Procesbeheer	0
+8131	munitie	2540	Je stelt munitie samen. Dat past bij vervaardiging van wapens en munitie.	Munitie|Assemblage	0
+8132	fotolaborant|fotolaboratorium	74203	Je ontwikkelt en verwerkt fotografisch materiaal. Dat past bij een ontwikkelcentrale, niet bij chemische grondstoffenproductie.	Fotomateriaal|Ontwikkelen	0
+8142	lamineren van glasvezel	3012	Je maakt scheepsrompen en dekken van composietmateriaal. Deze aansluiting geldt bij de bouw van recreatievaartuigen.	Scheepsrompen|Composieten	0
+8142	kunststof meubelen	3109	Je maakt onderdelen van kunststofmeubels. Dat past bij meubelproductie.	Meubels|Kunststof	0
+8142	optische schijven	2680	Je maakt optische schijven als informatiedrager. Dat past bij vervaardiging van informatiedragers.	Optische schijven|Vervaardiging	0
+8151	filament- en vezelvervaardiging	2060	Je maakt synthetische of kunstmatige vezels. Dat past bij vezelvervaardiging.	Kunstvezels|Productie	0
+8153	meubelstoffeerderij	3109	Je naait bekleding voor meubels. Deze aansluiting geldt bij meubelproductie.	Meubelbekleding|Naaien	0
+8157	chemische wasserij|stomerij	96012	Je reinigt textiel chemisch. Dat past bij een chemische wasserij of stomerij.	Textiel|Chemische reiniging	0
+8157	wasserette	96013	Je organiseert of ondersteunt het wassen bij een wasserette. Dat past bij wassalons.	Wassen|Wassalon	0
+8159	matrassen	3103	Je bedient machines die matrassen maken. Dat past bij matrasproductie.	Matrassen|Productie	0
+8159	non-wovens	1395	Je maakt gebonden textielvlies. Dat past bij non-woven textielproductie.	Textielvlies|Non-wovens	0
+8159	vlechtmachine	1394	Je maakt gevlochten touw- of koordproducten. Deze aansluiting geldt bij koord- en touwproductie.	Koord|Vlechten	0
+8160	bakkerij	1071	Je ondersteunt machinale brood- en banketproductie. Dat past bij een bakkerij.	Brood|Productie	0
+8160	molenaar	1061	Je maalt graan tot meel. Dat past bij meelproductie.	Graan|Meel	0
+8211	rijwielframes	3092	Je maakt fietsframes. Dat past bij fietsproductie.	Fietsen|Frames	0
+8211	landbouwwerktuigen	2830	Je assembleert landbouwmachines. Dat past bij de vervaardiging van landbouwmachines en werktuigen.	Landbouwmachines|Assemblage	0
+8211	vliegtuigrompen	3030	Je bouwt vliegtuigrompen. Dat past bij vliegtuigbouw.	Vliegtuigen|Constructie	0
+8211	hekwerk	2511	Je maakt en monteert metalen hekwerken. Deze aansluiting geldt bij metaalconstructiewerk.	Hekwerken|Metaal	0
+8211	voertuigen	2910	Je assembleert voertuigen. Deze aansluiting geldt bij autoproductie; andere voertuigen hebben eigen branches.	Voertuigen|Assemblage	0
+8212	printplaat	2612	Je assembleert printplaten en elektronische onderdelen. Dat past bij printplaatproductie.	Printplaten|Elektronica	0
+8219	kunststof deuren	2223	Je maakt kunststoframen, deuren en kozijnen. Dat past bij kunststofproducten voor de bouw.	Kunststof|Ramen en deuren	10
+8219	monteur plastic artikelen	2229	Je assembleert kunststofartikelen. Dat past bij overige kunststofproducten.	Kunststof|Assemblage	10
+8311	metro	4931	Je bestuurt een metro in het stedelijk openbaar vervoer. Dat past bij stadsvervoer, niet bij de treinbranche buiten tram en metro.	Metro|Stadsvervoer	0
+8311	bedrijfsterreinen	4920	Je bestuurt treinen voor het verplaatsen van goederen op bedrijfsterreinen. Deze aansluiting geldt bij goederenvervoer per spoor.	Goederen|Spoor	0
+8322	dierenambulance	7500	Je vervoert dieren en ondersteunt hulp aan dieren. Dierenambulances worden expliciet genoemd bij veterinaire dienstverlening.	Dieren|Ambulance	0
+8322	hiker	7711	Je brengt huurauto's naar klanten en terug naar het verhuurbedrijf. Dat past bij autoverhuur, niet bij taxivervoer.	Huurauto's|Service	0
+8331	touringcar	49391	Je vervoert groepen met een touringcar. Dat past bij ongeregeld personenvervoer over de weg.	Touringcar|Reizigers	0
+8331	informatiebus	7021	Je rijdt een bus die voorlichting en informatie naar locaties brengt. Deze aansluiting geldt bij een organisatie voor communicatie en voorlichting als werkgever.	Voorlichting|Mobiele dienstverlening	0
+8332	verhuizer	4942	Je vervoert inboedels en helpt bij verhuizingen. Dat past bij verhuisvervoer.	Verhuizen|Goederen	0
+8332	geld- en waardetransport	8010	Je vervoert waardevolle goederen onder beveiliging. Dat past bij particuliere beveiliging en waardetransport.	Waarden|Beveiligd vervoer	0
+8332	vuilniswagen	3811	Je rijdt een inzamelvoertuig en ondersteunt afvalinzameling. Deze aansluiting geldt voor onschadelijk afval.	Afval|Inzameling	0
+8332	bergingswagen	5221	Je bergt voertuigen en helpt bij pech of ongevallen. Dat past bij dienstverlening voor wegvervoer.	Voertuigberging|Pechhulp	0
+8342	waterbouw|bakschipper	4291	Je bedient materieel voor bouwwerk op het water. Dat past bij natte waterbouw.	Waterbouw|Materieel	0
+8342	heier|heibaas|heien	43991	Je brengt funderingen aan met heimaterieel. Dat past bij heien en funderingswerk.	Funderingen|Heien	0
+8342	asfalt|balkman|balkvrouw|wals|koudfrees	4211	Je bedient machines voor aanleg en herstel van wegen. Dat past bij wegenbouw.	Wegen|Asfalt|Machines	0
+8342	zanddelver	0812	Je wint zand. Dat past bij de winning van zand, grind en klei.	Zand|Winning	0
+8343	sluiswachter|brugwachter	5222	Je bedient sluizen of bruggen voor veilige scheepvaart. Dat past bij dienstverlening voor vervoer over water.	Scheepvaart|Bediening	0
+8343	torenkraan|mobiele kraan	43999	Je verplaatst materialen met een kraan. Deze aansluiting geldt bij gespecialiseerd hijswerk in de bouw.	Kranen|Bouw	0
+8343	offshore	0910	Je verricht hijswerk op offshorelocaties. Deze aansluiting geldt bij ondersteuning van olie- en gaswinning.	Offshore|Hijswerk	0
+8350	waterbouw	4291	Je ondersteunt het werk op vaartuigen voor waterbouw. Dat past bij natte waterbouw.	Waterbouw|Schepen	10
+8350	roeier|betonningsmedewerker	5222	Je ondersteunt veilige scheepvaart in havens en vaarwegen. Dat past bij maritieme dienstverlening.	Scheepvaart|Veiligheid	0
+9129	rioleringsbedrijf	3700	Je organiseert het reinigen en onderhouden van riolering. Dat past bij afvalwaterinzameling en -behandeling.	Riolering|Onderhoud	0
+9211	wijnbouw	0121	Je helpt bij het verzorgen en oogsten van druiven. Dat past bij druiventeelt.	Druiven|Teelt	0
+9214	groente en fruit	0113	Je helpt bij het telen en oogsten van groentegewassen. Deze aansluiting geldt bij groenteteelt; fruitgewassen hebben hun eigen teeltbranche.	Groente|Oogst	0
+9312	waterbouw	4291	Je helpt bij werkzaamheden in en rond het water. Dat past bij natte waterbouw.	Waterbouw|Uitvoering	0
+9312	grondwerk	4312	Je helpt bij het uitgraven en verplaatsen van grond. Dat past bij grondverzet.	Grond|Uitvoering	0
+9333	bijrijder	4941	Je ondersteunt het vervoer en afleveren van goederen met een vrachtwagen. Dat past bij goederenvervoer over de weg.	Goederen|Vervoer	0
+9412	instelling	5629	Je ondersteunt de maaltijdvoorziening van een instelling. Deze aansluiting geldt bij contractcatering voor instellingen.	Maaltijden|Catering	0
+9612	afvalopkoper	4677	Je koopt en verkoopt herbruikbare materialen en afvalstoffen. Dat past bij groothandel in afval en schroot.	Afvalstoffen|Handel	0
+2250	wetenschappelijk onderzoeker	72191	Je onderzoekt dierziekten en diergeneeskundige behandelingen. Niet-biotechnologisch onderzoek aan diergeneeskunde wordt in de SBI-toelichting bij agrarisch speur- en ontwikkelingswerk geplaatst.	Diergeneeskunde|Onderzoek	10
+2250	keuringsdierenarts	71201	Je controleert de gezondheid en veiligheid van vee of vlees. Dat past bij keuring en controle van agrarische producten, die in de SBI-toelichting van veterinaire praktijkzorg wordt onderscheiden.	Vee|Keuring	0
+3333	spelersmakelaar	7490	Je begeleidt sporters en bemiddelt bij hun contracten. Voetbalmakelaars en sportmanagement worden expliciet genoemd bij specialistische zakelijke dienstverlening.	Sporters|Contracten|Bemiddeling	0
+3339	acquisiteur zakelijke	7490	Je legt zakelijke contacten en werft opdrachten voor diensten. Deze aansluiting geldt bij specialistisch accountmanagement voor opdrachtgevers.	Klantrelaties|Zakelijke diensten	0
+3339	theateragent|impresario	7490	Je begeleidt artiesten en bemiddelt bij opdrachten. Het managen en begeleiden van artiesten wordt expliciet genoemd bij specialistische zakelijke dienstverlening.	Artiesten|Bemiddeling	10

@@ -14,6 +14,17 @@ export type MboRelation = {
   method: string;
   evidence?: { title: string; url?: string; file?: string }[];
 };
+export function MboSource() {
+  return (
+    <p className="source-caption">
+      Bron: <a href="https://www.s-bb.nl/onderwijs/erkende-opleidingscode/">SBB</a>;{' '}
+      <a href="https://www.competentnl.nl/">CompetentNL</a> —{' '}
+      <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>.
+      Bewerkt; <a href="https://esco.ec.europa.eu/en/classification">ESCO v1.2.1</a>{' '}
+      (Europese Commissie). Inhoudelijke koppeling: DataFryslân.
+    </p>
+  );
+}
 type MatchData = { relations: MboRelation[]; pending: Record<string, string> };
 let cached: Promise<MatchData> | undefined;
 export function loadMatches() {
@@ -98,7 +109,7 @@ export function EducationOccupationLinks({
                 ))}
               </>
             )}
-            <span className="education-match-status">Voorstel</span>
+            <span className="education-match-status">Inhoudelijke aansluiting</span>
           </li>
         ))}
       </ul>
@@ -159,8 +170,8 @@ export function MboMatchList({
             {r.occupation_uri && (
               <p>
                 <a href={r.occupation_uri}>Bekijk dit specifieke beroep in de bron</a>.{' '}
-                De bron beschrijft het beroep; de koppeling met de opleiding is een
-                onderzoeksvoorstel.
+                De koppeling met de opleiding is gebaseerd op de inhoud van de
+                werkzaamheden.
               </p>
             )}
           </details>
@@ -217,12 +228,10 @@ export function MboMatches({
       <div className="education-match-sources">
         <h3>Onderbouwing beroepskoppelingen</h3>
         <p>
-          De officiële SBB-beroepsnaam en voorspelde beroepskoppelingen zijn
-          afzonderlijke gegevens. Aanvullende koppelingen zijn onderzoeksvoorstellen,
-          geen officiële opleidingsvereisten of gemeten uitstroom.
-          Assistentbeoordelingen zijn niet onafhankelijk gevalideerd en de koppelingen
-          zijn niet per onderwijsjaar vastgesteld. Een modelscore is geen
-          kanspercentage.
+          We vergelijken de werkzaamheden en werkcontext van de opleiding met
+          beroepsbeschrijvingen uit CompetentNL en ESCO. De bron bepaalt de ISCO-code.
+          Een inhoudelijke aansluiting is geen toelatingsbewijs voor het beroep of
+          gemeten verdeling van afgestudeerden.
         </p>
         {!data && !error && <p role="status">Onderbouwing laden…</p>}
         {error && <p>De onderbouwing kon niet worden geladen.</p>}
@@ -253,15 +262,12 @@ export function MboMatches({
         <h3>Opleidingen die hierbij kunnen aansluiten</h3>
       ) : (
         <h2>
-          {code
-            ? 'Beroepen die kunnen aansluiten'
-            : 'Mbo-opleidingen · geschatte koppelingen'}
+          {code ? 'Beroepen die kunnen aansluiten' : 'Mbo-opleidingen en beroepen'}
         </h2>
       )}
       <p>
-        Dit zijn voorgestelde koppelingen, geen officiële opleidingsvereisten of gemeten
-        uitstroom. Assistentbeoordelingen zijn niet onafhankelijk gevalideerd. De
-        koppelingen zijn niet per onderwijsjaar vastgesteld.
+        Deze opleidingen sluiten inhoudelijk aan bij de werkzaamheden van het beroep. De
+        koppeling zegt niet hoeveel afgestudeerden dit beroep gaan uitoefenen.
       </p>
       {uri && (
         <p>

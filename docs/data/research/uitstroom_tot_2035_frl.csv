@@ -1,0 +1,498 @@
+sbi_aggregatie,sbi_oorspronkelijk,sbi_beschrijving,sbi_niveau,verwacht_aantal_uitstromers_tot_2035,verwacht_verlies_contracturen_tot_2035
+01110,01110,"Teelt van granen, peulvruchten en oliehoudende zaden",5,15,468.25
+01131,01131,Teelt van groenten in de volle grond,5,10,239.0
+01132,01132,Teelt van groenten onder glas,5,43,1449.8
+01134,01134,Teelt van aardappels en overige wortel- en knolgewassen,5,12,422.4
+0130_overig,"01301, 01304, 01305","Overige activiteiten binnen SBI 0130 (Teelt van bloembollen, Teelt van boomkwekerijgewassen in de volle grond, Teelt van potplanten onder glas             )",4,16,471.4
+01411,01411,Houden van melkvee,5,61,1837.66
+01471,01471,Opfokken en/of houden van  leghennen,5,17,348.35
+0147_overig,"01472, 01473, 01479","Overige activiteiten binnen SBI 0147 (Opfokken en/of houden van ouderdieren van leghennen en vleeskuikens, Opfokken en/of houden van overig pluimvee, Opfokken en/of houden van vleeskuikens )",4,18,560.62
+014_overig,"01410, 01412, 01421, 01422, 01430, 01451, 01452, 01462, 01463, 01499","Overige activiteiten binnen SBI 014 (Fokken en houden van geiten, Fokken en houden van melkvee, Fokken en houden van overige dieren (rest), Fokken en houden van paarden en ezels, Fokken en houden van schapen, Gesloten en deels gesloten varkensbedrijven, Houden van vleeskalveren, Opfokken van jongvee voor de melkveehouderij, Overige vleesveehouderij en zoogkoeienbedrijven, Vleesvarkensbedrijven)",3,33,975.85
+01500,01500,Akker- en/of tuinbouw in combinatie met het fokken en houden van dieren,5,12,271.4
+01610,01610,Dienstverlening voor de akker- en/of tuinbouw,5,203,6878.45
+01620,01620,Dienstverlening voor het fokken en houden van dieren,5,31,1032.0
+01_overig,"01193, 01280","Overige activiteiten binnen SBI 01 (Teelt van specerijgewassen en van aromatische en medicinale gewassen, Teelt van voedergewassen)",2,<10,<10
+02_overig,"02100, 02400","Overige activiteiten binnen SBI 02 (Bosbouw, Dienstverlening voor de bosbouw)",2,<10,<10
+03_overig,"03110, 03220","Overige activiteiten binnen SBI 03 (Kweken van zoetwatervis en -schaaldieren, Zee- en kustvisserij)",2,<10,<10
+06200,06200,Winning van aardgas,5,10,356.0
+08930,08930,Winning van zout,5,28,964.8
+08_overig,"08120, 08990","Overige activiteiten binnen SBI 08 (Winning van overige delfstoffen n.e.g., Winning van zand, grind en klei)",2,<10,<10
+09_overig,09100,Overige activiteiten binnen SBI 09 (Dienstverlening voor de winning van aardolie en aardgas),2,<10,<10
+10110,10110,Slachterijen (geen pluimvee-),5,32,1189.89
+10120,10120,Pluimveeslachterijen,5,27,834.0
+10130,10130,Vleesverwerking (niet tot maaltijden),5,67,2235.25
+10200,10200,Visverwerking,5,50,1763.75
+103_overig,"10320, 10390","Overige activiteiten binnen SBI 103 (Vervaardiging van fruit- en groentesap, Verwerking van groente en fruit (niet tot sap en maaltijden))",3,12,368.0
+10420,10420,Vervaardiging van margarine en overige spijsvetten,5,79,2812.35
+10510,10510,Vervaardiging van zuivelproducten (geen consumptie-ijs),5,111,3827.5
+10520,10520,Vervaardiging van consumptie-ijs,5,23,733.1
+10610,10610,Vervaardiging van meel (geen zetmeel),5,31,1041.59
+10710,10710,Vervaardiging van brood en vers banketbakkerswerk,5,254,5985.1
+10720,10720,Vervaardiging van beschuit en koekjes en ander houdbaar banketbakkerswerk,5,185,6056.45
+10822,10822,Vervaardiging van chocolade en suikerwerk,5,106,3634.68
+10830,10830,Verwerking van koffie en thee,5,45,1660.87
+10890,10890,Vervaardiging van overige voedingsmiddelen n.e.g.,5,30,1036.0
+109_overig,"10910, 10920","Overige activiteiten binnen SBI 109 (Vervaardiging van veevoeders, Vervaardiging van voeders voor huisdieren)",3,17,515.85
+10_overig,"10410, 10850","Overige activiteiten binnen SBI 10 (Vervaardiging van kant-en-klaarmaaltijden en snacks, Vervaardiging van plantaardige en dierlijke oliën en vetten (geen margarine en andere spijsvetten))",2,<10,<10
+11010,11010,"Vervaardiging van sterk alcoholische dranken door distilleren, rectificeren en mengen",5,12,400.0
+11_overig,11050,Overige activiteiten binnen SBI 11 (Vervaardiging van bier),2,<10,<10
+12000,12000,Vervaardiging van tabaksproducten,5,63,2165.6
+13920,13920,Vervaardiging van geconfectioneerde artikelen van textiel (geen kleding),5,79,2557.95
+13950,13950,Vervaardiging van gebonden textielvlies en artikelen daarvan (geen kleding),5,28,1018.4
+13990,13990,Vervaardiging van overige textielproducten n.e.g.,5,26,877.0
+13_overig,"13100, 13940, 13960","Overige activiteiten binnen SBI 13 (Bewerken en spinnen van textielvezels, Vervaardiging van koord, bindgaren, touw en netten, Vervaardiging van technisch en industrieel textiel)",2,<10,<10
+14_overig,14120,Overige activiteiten binnen SBI 14 (Vervaardiging van werkkleding),2,<10,<10
+15_overig,15110,Overige activiteiten binnen SBI 15 (Looien en bewerken van leer; bereiden en verven van bont),2,<10,<10
+16231,16231,"Vervaardiging van deuren, ramen en kozijnen van hout",5,93,3208.86
+16239,16239,"Vervaardiging van overig timmerwerk voor de bouw (geen deuren, ramen en kozijnen)",5,108,3838.74
+16290,16290,"Vervaardiging van overige artikelen van hout en van artikelen van kurk, riet en vlechtwerk (geen meubels)",5,17,570.0
+16_overig,"16101, 16210, 16240","Overige activiteiten binnen SBI 16 (Vervaardiging van fineer en plaatmateriaal op basis van hout, Vervaardiging van houten emballage, Zagen en schaven en overige primaire houtbewerking)",2,14,396.98
+17211,17211,Vervaardiging van verpakkingsmiddelen van papier en karton,5,36,1263.97
+17290,17290,Vervaardiging van overige papier- en kartonwaren,5,72,2436.96
+17_overig,"17122, 17212, 17230","Overige activiteiten binnen SBI 17 (Vervaardiging van golfpapier en -karton, Vervaardiging van kantoorbenodigdheden van papier, Vervaardiging van papier en karton voor verpakking)",2,17,601.0
+18121,18121,Drukkerijen van boeken e.d.,5,27,806.0
+18123,18123,Drukkerijen van reclame,5,14,446.0
+18129,18129,Overige drukkerijen n.e.g.,5,78,2033.8
+181_overig,"18110, 18124, 18125, 18130, 18140","Overige activiteiten binnen SBI 181 (Drukkerijen van dagbladen, Drukkerijen van formulieren, Drukkerijen van verpakkingen, Grafische afwerking en overige activiteiten verwant aan de drukkerij, Prepress- en premedia-activiteiten)",3,12,339.5
+20150,20150,Vervaardiging van kunstmeststoffen en stikstofverbindingen,5,11,329.0
+20300,20300,"Vervaardiging van verf, vernis e.d., drukinkt en mastiek",5,60,2153.2
+20_overig,"20149, 20160, 20420, 20600","Overige activiteiten binnen SBI 20 (Vervaardiging van kunststof in primaire vorm, Vervaardiging van overige organische basischemicaliën (geen petrochemische producten), Vervaardiging van parfums en cosmetica, Vervaardiging van synthetische en kunstmatige vezels)",2,21,664.5
+21_overig,"21100, 21200","Overige activiteiten binnen SBI 21 (Vervaardiging van farmaceutische grondstoffen, Vervaardiging van farmaceutische producten (geen grondstoffen))",2,13,452.0
+22190,22190,Vervaardiging van producten van rubber (geen banden),5,78,2994.5
+22210,22210,"Vervaardiging van platen, folie, buizen en profielen van kunststof",5,57,2026.99
+22220,22220,Vervaardiging van verpakkingsmiddelen van kunststof,5,48,1644.73
+22230,22230,Vervaardiging van kunststofproducten voor de bouw,5,59,2113.95
+22290,22290,Vervaardiging van overige producten van kunststof,5,75,2553.5
+23120,23120,Vormen en bewerken van vlakglas,5,28,1082.0
+23410,23410,Vervaardiging van huishoudelijk en sieraardewerk,5,12,402.25
+23611,23611,Vervaardiging van producten van beton voor de bouw,5,123,4603.6
+23630,23630,Vervaardiging van stortklare beton,5,12,430.0
+23700,23700,Natuursteenbewerking,5,16,546.0
+23_overig,"23110, 23140, 23310, 23990","Overige activiteiten binnen SBI 23 (Vervaardiging van glasvezels, Vervaardiging van keramische tegels en plavuizen, Vervaardiging van overige niet-metaalhoudende minerale producten (geen schuur-, slijp- en polijstmiddelen), Vervaardiging van vlakglas)",2,19,636.95
+24330,24330,Koudvervormen en koudfelsen,5,15,558.0
+24_overig,"24340, 24420, 24520","Overige activiteiten binnen SBI 24 (Gieten van staal, Koudtrekken van draad, Vervaardiging van aluminium)",2,13,470.0
+25110,25110,Vervaardiging van metalen constructiewerken en delen daarvan,5,393,13618.74
+25290,25290,Vervaardiging van metalen tanks en reservoirs,5,85,3121.25
+25500,25500,"Smeden, persen, stampen en profielwalsen van metaal; poedermetallurgie",5,15,540.4
+25610,25610,Oppervlaktebehandeling en bekleding van metaal,5,82,2829.83
+25620,25620,Algemene metaalbewerking,5,147,4871.66
+25730,25730,Vervaardiging van gereedschap,5,24,896.0
+25930,25930,Vervaardiging van artikelen van draad en van kettingen en veren,5,22,798.0
+25990,25990,Vervaardiging van overige producten van metaal n.e.g.,5,17,573.25
+25_overig,"25120, 25720","Overige activiteiten binnen SBI 25 (Vervaardiging van hang- en sluitwerk, Vervaardiging van metalen deuren, vensters en kozijnen)",2,<10,<10
+26120,26120,Vervaardiging van elektronische printplaten,5,18,617.0
+26510,26510,"Vervaardiging van meet-, regel-, navigatie- en controleapparatuur",5,40,1317.26
+26600,26600,Vervaardiging van bestralingsapparatuur en van elektromedische en elektrotherapeutische apparatuur,5,11,394.8
+26_overig,"26110, 26200, 26300, 26520","Overige activiteiten binnen SBI 26 (Vervaardiging van communicatieapparatuur, Vervaardiging van computers en randapparatuur, Vervaardiging van elektronische componenten, Vervaardiging van uurwerken)",2,12,382.0
+271_overig,"27110, 27120","Overige activiteiten binnen SBI 271 (Vervaardiging van elektromotoren, elektrische generatoren en transformatoren, Vervaardiging van schakel- en verdeelinrichtingen)",3,13,484.0
+27520,27520,Vervaardiging van niet-elektrische huishoudapparaten,5,20,704.4
+27_overig,"27200, 27400","Overige activiteiten binnen SBI 27 (Vervaardiging van batterijen en accumulatoren, Vervaardiging van elektrische lampen en verlichtingsapparaten)",2,<10,<10
+28110,28110,"Vervaardiging van motoren en turbines (niet voor vliegtuigen, motorvoertuigen en bromfietsen)",5,24,848.8
+28120,28120,Vervaardiging van hydraulische apparatuur,5,15,501.4
+28130,28130,Vervaardiging van niet-hydraulische pompen en compressoren,5,47,1706.4
+28220,28220,"Vervaardiging van hijs-, hef- en transportwerktuigen",5,110,3972.64
+28250,28250,Vervaardiging van machines en apparaten voor industriële koeltechniek en klimaatregeling,5,10,380.0
+28290,28290,Vervaardiging van overige machines en apparaten voor algemeen gebruik n.e.g.,5,304,10893.83
+28300,28300,Vervaardiging van machines en werktuigen voor de land- en bosbouw,5,86,3176.4
+28930,28930,Vervaardiging van machines voor de productie van voedings- en genotmiddelen,5,59,2180.22
+28990,28990,"Vervaardiging van overige machines, apparaten en werktuigen voor specifieke doeleinden n.e.g.",5,56,2039.8
+289_overig,"28950, 28960","Overige activiteiten binnen SBI 289 (Vervaardiging van machines voor de kunststof- en rubberindustrie, Vervaardiging van machines voor de productie van papier en karton)",3,12,398.0
+28_overig,28140,Overige activiteiten binnen SBI 28 (Vervaardiging van appendages),2,<10,<10
+29100,29100,Vervaardiging van auto's,5,82,2969.68
+29201,29201,Carrosseriebouw,5,56,1737.16
+29_overig,29202,Overige activiteiten binnen SBI 29 (Vervaardiging van aanhangwagens en opleggers),2,<10,<10
+30110,30110,Bouw van schepen en drijvend materieel (geen sport- en recreatievaartuigen),5,21,732.5
+30120,30120,Bouw van sport- en recreatievaartuigen,5,240,7863.97
+30920,30920,Vervaardiging van fietsen en invalidenwagens,5,95,3548.4
+30_overig,"30200, 30910","Overige activiteiten binnen SBI 30 (Vervaardiging van motor- en bromfietsen, Vervaardiging van rollend spoor- en tramwegmaterieel)",2,<10,<10
+31011,31011,Interieurbouw,5,56,1892.0
+31012,31012,Vervaardiging van bedrijfsmeubels,5,37,1275.9
+31020,31020,Vervaardiging van keukenmeubels,5,19,688.75
+31090,31090,Vervaardiging van overige meubels,5,46,1511.5
+32300,32300,Vervaardiging van sportartikelen,5,15,465.0
+32501,32501,Tandtechnische bedrijven,5,19,531.9
+32502,32502,Vervaardiging van medische instrumenten en hulpmiddelen (geen tandtechniek),5,53,1864.5
+32991,32991,Sociale werkvoorziening,5,1400,43834.56
+32999,32999,Vervaardiging van overige goederen n.e.g.,5,16,486.5
+32_overig,"32120, 32200","Overige activiteiten binnen SBI 32 (Bewerken van edelstenen en vervaardiging van sieraden e.d. (geen imitatie), Vervaardiging van muziekinstrumenten)",2,<10,<10
+33121,33121,Reparatie en onderhoud van machines voor algemeen gebruik en machine-onderdelen (geen gereedschap),5,28,842.5
+33123,33123,Reparatie en onderhoud van machines voor een specifieke bedrijfstak,5,38,1279.2
+33130,33130,Reparatie van elektronische en optische apparatuur,5,43,1487.0
+33150,33150,Reparatie en onderhoud van schepen,5,43,1477.48
+33210,33210,Installatie van ketels en tanks,5,10,364.8
+33221,33221,Installatie van machines voor algemeen gebruik (geen gereedschap),5,23,816.8
+33230,33230,Installatie van elektronische en optische apparatuur,5,18,537.0
+33_overig,"33122, 33140, 33170, 33223, 33240","Overige activiteiten binnen SBI 33 (Installatie van elektrische apparatuur, Installatie van machines voor een specifieke bedrijfstak, Reparatie en onderhoud van overige transportmiddelen, Reparatie en onderhoud van pneumatisch en elektrisch gereedschap en gereedschapswerktuigen, Reparatie van elektrische apparatuur)",2,10,295.4
+35112,35112,Productie van elektriciteit door windenergie,5,11,119.33
+35130,35130,Distributie van elektriciteit en gasvormige brandstoffen via leidingen,5,13,195.3
+35140,35140,Handel in elektriciteit en in gas via leidingen,5,11,276.0
+35_overig,"35111, 35113, 35120, 35200","Overige activiteiten binnen SBI 35 (Beheer en exploitatie van transportnetten voor elektriciteit, aardgas en warm water, Productie van aardgas, Productie van elektriciteit door thermische, kern- en warmtekrachtcentrales, Productie van elektriciteit door zonnecellen, warmtepompen en waterkracht)",2,<10,<10
+38110,38110,Inzameling van onschadelijk afval,5,26,718.0
+38210,38210,Behandeling van onschadelijk afval,5,142,4810.8
+38320,38320,Gesorteerd materiaal voorbereiden tot recycling,5,31,1135.8
+38_overig,"38120, 38220","Overige activiteiten binnen SBI 38 (Behandeling van schadelijk afval, Inzameling van schadelijk afval)",2,<10,<10
+39000,39000,Sanering en overig afvalbeheer,5,12,405.5
+41100,41100,Projectontwikkeling,5,40,1065.66
+41200,41200,Algemene burgerlijke en utiliteitsbouw,5,733,26297.28
+42111,42111,Wegenbouw,5,85,2934.86
+42112,42112,Stratenmaken,5,20,658.0
+42130,42130,Bouw van kunstwerken,5,12,449.5
+42210,42210,"Leggen van rioleringen, buizen en pijpleidingen; aanleg van bronbemaling",5,17,574.8
+42220,42220,Leggen van elektriciteits- en telecommunicatiekabels,5,54,2082.0
+42910,42910,Natte waterbouw,5,37,1379.0
+42_overig,42990,Overige activiteiten binnen SBI 42 (Bouw van overige civieltechnische werken n.e.g.),2,<10,<10
+43110,43110,Slopen van bouwwerken,5,15,434.0
+43120,43120,Grondverzet,5,60,2043.65
+43210,43210,Elektrotechnische bouwinstallatie,5,257,8701.17
+43221,43221,Loodgieters- en fitterswerk; installatie van sanitair,5,136,4394.52
+43222,43222,Installatie van verwarmings- en luchtbehandelingsapparatuur,5,98,3446.15
+43290,43290,Overige bouwinstallatie,5,20,677.0
+43310,43310,Stukadoren,5,15,496.77
+43320,43320,Bouwtimmeren,5,70,2447.25
+43330,43330,Afwerking van vloeren en wanden,5,37,1138.08
+43340,43340,Schilderen en glaszetten,5,224,7695.5
+43910,43910,Dakdekken en bouwen van dakconstructies,5,29,1005.0
+43991,43991,Heien en andere funderingswerkzaamheden,5,42,1571.0
+43993,43993,Metselen en voegen,5,46,1536.38
+43999,43999,Overige gespecialiseerde werkzaamheden in de bouw n.e.g.,5,85,3092.75
+43_overig,"43390, 43992","Overige activiteiten binnen SBI 43 (Overige afwerking van gebouwen, Vlechten van betonstaal)",2,<10,<10
+45112,45112,Handel in en reparatie van personenauto's en lichte bedrijfsauto’s (geen import van nieuwe),5,408,11575.17
+45192,45192,Handel in en reparatie van zwaardere bedrijfsauto's (geen import van nieuwe),5,55,1938.77
+45194,45194,Handel in en reparatie van caravans,5,11,324.0
+45202,45202,Bandenservicebedrijven,5,24,860.0
+45204,45204,Carrosserieherstel,5,66,2362.75
+45205,45205,Overige gespecialiseerde reparatie en slepen van auto's,5,21,621.42
+4520_overig,"45201, 45203","Overige activiteiten binnen SBI 4520 (Auto-onderdelenservicebedrijven, Reparatie van specifieke auto-onderdelen)",4,11,314.23
+45311,45311,Groothandel en handelsbemiddeling in auto-onderdelen en -accessoires (geen banden),5,28,891.3
+453_overig,"45312, 45320","Overige activiteiten binnen SBI 453 (Detailhandel in auto-onderdelen en -accessoires, Groothandel en handelsbemiddeling in banden)",3,12,415.0
+45402,45402,Detailhandel in en reparatie van motorfietsen en onderdelen daarvan,5,14,435.0
+45_overig,"45111, 45191, 45193, 45401","Overige activiteiten binnen SBI 45 (Groothandel en handelsbemiddeling in motorfietsen en onderdelen daarvan, Handel in en reparatie van aanhangwagens en opleggers (geen caravans), Import van nieuwe bedrijfsauto's, Import van nieuwe personenauto's en lichte bedrijfsauto’s)",2,<10,<10
+46140,46140,"Handelsbemiddeling in machines, technische benodigdheden, schepen en vliegtuigen",5,30,908.0
+46180,46180,Handelsbemiddeling gespecialiseerd in overige goederen,5,18,556.19
+461_overig,"46110, 46120, 46130, 46150, 46160, 46170, 46190","Overige activiteiten binnen SBI 461 (Handelsbemiddeling in brandstoffen, ertsen, metalen en chemische producten, Handelsbemiddeling in hout, vlakglas, sanitair en bouwmaterialen, Handelsbemiddeling in landbouwproducten, levende dieren en grondstoffen voor textiel en voedingsmiddelen, Handelsbemiddeling in meubels, huishoudelijke artikelen en ijzerwaren, Handelsbemiddeling in textiel, kleding, schoeisel en lederwaren, Handelsbemiddeling in voedings- en genotmiddelen, Niet-gespecialiseerde handelsbemiddeling)",3,25,796.0
+46212,46212,"Groothandel in zaden, pootgoed en peulvruchten",5,69,2245.55
+46218,46218,Groothandel in akkerbouwproducten en veevoeder algemeen assortiment,5,29,865.5
+4621_overig,"46211, 46213, 46215, 46219","Overige activiteiten binnen SBI 4621 (Groothandel in granen, Groothandel in hooi, stro en ruwvoeder, Groothandel in overige akkerbouwproducten, Groothandel in veevoeder (geen ruw-, meng- en krachtvoeder))",4,10,237.0
+46220,46220,Groothandel in bloemen en planten,5,21,452.33
+46231,46231,Groothandel in levend vee,5,19,508.5
+46311,46311,Groothandel in groenten en fruit,5,48,1538.6
+46312,46312,Groothandel in consumptie-aardappelen,5,14,462.0
+46320,46320,Groothandel in vlees en vleeswaren en in wild en gevogelte (niet levend),5,43,1256.3
+46331,46331,Groothandel in zuivelproducten en spijsoliën en -vetten,5,23,565.5
+46350,46350,Groothandel in tabaksproducten en rokersbenodigdheden,5,21,733.6
+46382,46382,"Groothandel in vis, schaal- en weekdieren",5,46,1296.15
+46383,46383,Gespecialiseerde groothandel in overige voedings- en genotmiddelen n.e.g.,5,80,1943.0
+4638_overig,"46381, 46384, 46389","Overige activiteiten binnen SBI 4638 (Gespecialiseerde groothandel in overige grondstoffen en halffabrikaten voor de voedingsmiddelen- industrie n.e.g., Groothandel in bakkerijgrondstoffen, Groothandel in snacks)",4,14,346.0
+46390,46390,Groothandel in voedings- en genotmiddelen algemeen assortiment,5,53,1581.5
+463_overig,"46332, 46340, 46360, 46370","Overige activiteiten binnen SBI 463 (Groothandel in dranken (geen zuivel), Groothandel in eieren, Groothandel in koffie, thee, cacao en specerijen (geen ruwe), Groothandel in suiker, chocolade en suikerwerk)",3,16,383.6
+46411,46411,Groothandel in kledingstoffen en fournituren,5,15,485.85
+46421,46421,Groothandel in bovenkleding,5,12,159.5
+4642_overig,"46422, 46424, 46429","Overige activiteiten binnen SBI 4642 (Groothandel in schoenen, Groothandel in textielwaren algemeen assortiment, Groothandel in werkkleding)",4,13,363.13
+46432,46432,"Groothandel in elektrische huishoudelijke apparatuur (geen witgoed, audio en video)",5,15,552.0
+4643_overig,"46431, 46433, 46434, 46435, 46436","Overige activiteiten binnen SBI 4643 (Groothandel in audio- en video-apparatuur, Groothandel in beeld- en geluidsdragers, Groothandel in fotografische artikelen, Groothandel in optische artikelen, Groothandel in witgoed)",4,12,359.5
+46461,46461,Groothandel in farmaceutische producten,5,11,408.0
+46462,46462,"Groothandel in medische en tandheelkundige instrumenten, verpleeg- en orthopedische artikelen en",5,27,877.75
+46471,46471,Groothandel in huismeubilair,5,38,1176.5
+46472,46472,Groothandel in woningtextiel en vloerbedekking,5,23,773.8
+46491,46491,Groothandel in fietsen en bromfietsen,5,14,514.0
+46496,46496,Groothandel in sportartikelen (geen watersport),5,17,455.5
+46498,46498,"Groothandel in boeken, tijdschriften en overig drukwerk",5,15,498.0
+46499,46499,Groothandel in overige consumentenartikelen (non-food) n.e.g.,5,37,991.33
+4649_overig,"46492, 46494","Overige activiteiten binnen SBI 4649 (Groothandel in speelgoed, Groothandel in watersportartikelen)",4,18,614.3
+464_overig,"46441, 46442, 46450, 46473","Overige activiteiten binnen SBI 464 (Groothandel in glas, porselein en aardewerk, Groothandel in parfums en cosmetica, Groothandel in verlichtingsartikelen, Groothandel in was-, poets- en reinigingsmiddelen)",3,12,295.3
+46510,46510,"Groothandel in computers, randapparatuur en software",5,14,369.5
+46520,46520,Groothandel in elektronische en telecommunicatieapparatuur en bijbehorende onderdelen,5,42,1549.0
+46610,46610,"Groothandel in landbouwmachines, werktuigen en tractoren",5,112,3737.45
+46620,46620,Groothandel in gereedschapswerktuigen,5,55,1885.8
+46630,46630,Groothandel in machines voor de bouw,5,24,789.15
+46650,46650,Groothandel in bedrijfsmeubels,5,18,535.0
+4668_overig,"46681, 46682","Overige activiteiten binnen SBI 4668 (Groothandel in machines voor de grafische industrie, Groothandel in machines voor de voedings- en genotmiddelenindustrie)",4,12,321.3
+46691,46691,Groothandel in intern transportmaterieel,5,21,651.25
+46692,46692,"Groothandel in machines en apparaten voor de warmte-, koel- en vriestechniek",5,31,966.0
+46693,46693,"Groothandel in verbrandingsmotoren, pompen en compressoren",5,22,681.63
+46694,46694,"Groothandel in appendages, technische toebehoren e.d.",5,25,762.13
+46696,46696,Groothandel in emballage,5,48,1555.0
+46699,46699,"Groothandel in overige machines, apparaten en toebehoren voor industrie en handel n.e.g.",5,34,1060.69
+46711,46711,Groothandel in vaste brandstoffen,5,15,337.0
+46712,46712,Groothandel in vloeibare en gasvormige brandstoffen,5,11,350.0
+46722,46722,Groothandel in ferrometalen en -halffabrikaten,5,26,857.0
+46723,46723,Groothandel in non-ferrometalen en -halffabrikaten,5,14,368.75
+46731,46731,Groothandel in hout en plaatmateriaal,5,62,2218.36
+46732,46732,Groothandel in verf en verfwaren,5,28,898.6
+46734,46734,Groothandel in vlakglas,5,35,1155.55
+46736,46736,Groothandel in tegels en plavuizen,5,18,580.8
+46737,46737,Groothandel in sanitaire artikelen en sanitair installatiemateriaal,5,12,358.0
+46738,46738,Groothandel gespecialiseerd in overige bouwmaterialen,5,40,1282.5
+46739,46739,Groothandel in bouwmaterialen algemeen assortiment,5,30,1055.75
+46741,46741,Groothandel in ijzer- en metaalwaren,5,53,1837.5
+46752,46752,Groothandel in bestrijdingsmiddelen en kunstmeststoffen,5,16,524.0
+46771,46771,Groothandel in autosloopmateriaal,5,16,560.8
+46772,46772,Groothandel in ijzer- en staalschroot en oude non-ferrometalen,5,19,505.0
+467_overig,"46713, 46735, 46742, 46751, 46761, 46769, 46779","Overige activiteiten binnen SBI 467 (Groothandel in chemische grondstoffen en chemicaliën voor industriële toepassing, Groothandel in minerale olieproducten (geen brandstoffen), Groothandel in overige intermediaire producten n.e.g., Groothandel in overige oude materialen en afvalstoffen, Groothandel in textielgrondstoffen en -halffabrikaten, Groothandel in verwarmingsapparaten, Groothandel in zand en grind)",3,24,700.5
+46901,46901,Niet-gespecialiseerde groothandel in consumentenartikelen,5,11,307.6
+46_overig,"46232, 46241, 46695, 46697, 46902","Overige activiteiten binnen SBI 46 (Groothandel in huiden en vellen, Groothandel in huisdieren, siervissen, siervogels en wilde dieren, Groothandel in meet- en regelapparaten, Groothandel in scheepsbenodigdheden en visserij-artikelen, Niet-gespecialiseerde groothandel in niet-consumentenartikelen)",2,16,460.0
+47110,47110,Supermarkten en dergelijke winkels met een algemeen assortiment voedings- en genotmiddelen,5,669,16456.79
+47191,47191,Warenhuizen,5,46,1105.0
+47192,47192,Winkels met een algemeen assortiment non-food (geen warenhuizen),5,27,479.0
+47221,47221,Winkels in vlees en vleeswaren,5,71,1576.5
+47230,47230,Winkels in vis,5,24,405.61
+47241,47241,Winkels in brood en banket,5,11,138.0
+47260,47260,Winkels in tabaksproducten,5,17,208.25
+47291,47291,Winkels in kaas,5,10,166.0
+47292,47292,Winkels in natuurvoeding en reformartikelen,5,17,303.73
+47299,47299,Gespecialiseerde winkels in overige voedings- en genotmiddelen n.e.g.,5,24,489.15
+472_overig,"47210, 47242, 47250, 47293","Overige activiteiten binnen SBI 472 (Winkels in aardappelen, groenten en fruit, Winkels in buitenlandse voedingsmiddelen, Winkels in chocolade en suikerwerk, Winkels in dranken)",3,20,332.0
+47300,47300,Benzinestations,5,30,604.56
+47432,47432,Winkels in een algemeen assortiment van wit- en bruingoed,5,30,961.2
+474_overig,"47410, 47420, 47431","Overige activiteiten binnen SBI 474 (Winkels in audio- en videoapparatuur, Winkels in computers, randapparatuur en software, Winkels in telecommunicatieapparatuur)",3,15,349.42
+4751_overig,"47511, 47513","Overige activiteiten binnen SBI 4751 (Winkels in breiwol, handwerken en fournituren, Winkels in kledingsstoffen)",4,12,164.01
+47521,47521,Winkels in ijzerwaren en gereedschappen,5,19,581.0
+47525,47525,Winkels in keukens,5,42,1207.25
+47527,47527,Winkels gespecialiseerd in overige doe-het-zelfartikelen,5,10,315.0
+47528,47528,Bouwmarkten en andere winkels in bouwmaterialen algemeen assortiment,5,39,1049.74
+4752_overig,"47522, 47523, 47524, 47526","Overige activiteiten binnen SBI 4752 (Winkels in houten bouw- en tuinmaterialen, Winkels in parket-, laminaat- en kurkvloeren, Winkels in tegels, Winkels in verf, verfwaren en behang)",4,18,516.75
+47530,47530,Winkels in vloerbedekking en gordijnen,5,34,1007.8
+4754_overig,"47541, 47542","Overige activiteiten binnen SBI 4754 (Winkels in naai- en breimachines, Winkels in witgoed)",4,12,300.0
+47591,47591,Winkels in meubels,5,74,2047.85
+47593,47593,Winkels in artikelen voor woninginrichting algemeen assortiment,5,28,753.56
+47597,47597,Winkels in huishoudelijke artikelen algemeen assortiment,5,15,321.25
+47610,47610,Winkels in boeken,5,23,439.37
+47620,47620,"Winkels in kranten, tijdschriften en kantoorbehoeften",5,27,431.5
+47641,47641,Winkels in fietsen en bromfietsen,5,39,1268.5
+47643,47643,Winkels in sportartikelen (geen watersport),5,19,390.5
+476_overig,"47630, 47642, 47644, 47650","Overige activiteiten binnen SBI 476 (Winkels in audio- en video-opnamen, Winkels in kampeerartikelen (geen caravans), Winkels in speelgoed, Winkels in watersportartikelen)",3,13,302.92
+47711,47711,Winkels in herenkleding,5,58,1084.66
+47712,47712,Winkels in dameskleding,5,189,3104.26
+47713,47713,Winkels in bovenkleding en mode-artikelen (algemeen assortiment),5,127,2052.48
+47716,47716,"Winkels in onderkleding, foundations e.d.",5,23,314.0
+47717,47717,Winkels in mode-artikelen,5,11,67.0
+4771_overig,"47714, 47715, 47718","Overige activiteiten binnen SBI 4771 (Textielsupermarkten, Winkels in baby- en kinderkleding, Winkels in babyartikelen algemeen assortiment)",4,18,320.54999999999995
+47721,47721,Winkels in schoenen,5,37,519.4
+47730,47730,Apotheken,5,173,3813.25
+47741,47741,Winkels in drogisterij-artikelen,5,43,902.1
+47742,47742,Winkels in medische en orthopedische artikelen,5,10,240.0
+47761,47761,"Winkels in bloemen en planten, zaden en tuinbenodigdheden",5,37,583.25
+47762,47762,Tuincentra,5,37,894.62
+47770,47770,Winkels in juweliersartikelen en uurwerken,5,21,409.03
+47782,47782,Winkels in optische artikelen,5,39,1016.13
+47789,47789,Winkels gespecialiseerd in overige artikelen n.e.g.,5,28,571.94
+47793,47793,Winkels in tweedehands goederen (geen kleding),5,28,780.98
+477_overig,"47722, 47750, 47763, 47781, 47791, 47792","Overige activiteiten binnen SBI 477 (Winkels in antiek, Winkels in dieren, dierbenodigdheden en hengelsportartikelen, Winkels in fotografische artikelen, Winkels in lederwaren en reisartikelen, Winkels in parfums en cosmetica, Winkels in tweedehands kleding)",3,14,276.07
+47819,47819,Markthandel in overige voedings- en genotmiddelen,5,17,357.0
+478_overig,"47811, 47820, 47891, 47899","Overige activiteiten binnen SBI 478 (Markthandel in aardappelen, groenten en fruit, Markthandel in bloemen, planten, zaden en tuinbenodigdheden, Markthandel in overige goederen, Markthandel in textiel, kleding en schoenen)",3,10,140.87
+47911,47911,Detailhandel via postorder en internet in voedingsmiddelen en drogisterijwaren,5,11,209.07999999999998
+47915,47915,Detailhandel via postorder en internet in huis- en tuinartikelen,5,33,615.92
+47918,47918,Detailhandel via postorder en internet in overige non-food,5,15,381.27
+4791_overig,"47912, 47914, 47916, 47919","Overige activiteiten binnen SBI 4791 (Detailhandel via postorder en internet in consumentenelektronica, Detailhandel via postorder en internet in een algemeen assortiment non-food, Detailhandel via postorder en internet in kleding en mode-artikelen, Detailhandel via postorder en internet in vrijetijdsartikelen)",4,13,309.0
+47999,47999,Detailhandel via overige distributievormen,5,14,414.75
+47_overig,"47592, 47594, 47595, 47596, 47992","Overige activiteiten binnen SBI 47 (Straathandel, Winkels gespecialiseerd in overige huishoudelijke artikelen n.e.g., Winkels in glas-, porselein- en aardewerk, Winkels in muziekinstrumenten, Winkels in verlichtingsartikelen)",2,<10,<10
+49100,49100,Personenvervoer per spoor (geen tram of metro),5,47,1596.6
+49320,49320,Vervoer per taxi,5,416,7282.83
+49391,49391,Ongeregeld personenvervoer over de weg,5,71,1349.58
+49392,49392,Openbaar interlokaal personenvervoer over de weg,5,283,9753.34
+49410,49410,Goederenvervoer over de weg (geen verhuizingen),5,879,28894.21
+49420,49420,Verhuisvervoer,5,24,572.0
+50100,50100,Zee- en kustvaart (passagiersvaart en veerdiensten),5,101,2886.35
+50201,50201,Zee- en kustvaart (vracht- en tankvaart; geen sleepvaart),5,21,514.56
+50300,50300,Binnenvaart (passagiersvaart en veerdiensten),5,11,311.93
+50401,50401,Binnenvaart (vrachtvaart),5,19,597.33
+50_overig,"50202, 50402, 50403","Overige activiteiten binnen SBI 50 (Binnenvaart (sleep- en duwvaart), Binnenvaart (tankvaart), Zee- en kustsleepvaart)",2,<10,<10
+52109,52109,"Opslag in distributiecentra en overige opslag (niet in tanks, koelhuizen e.d.)",5,38,1239.25
+52210,52210,Dienstverlening voor vervoer over land,5,27,864.16
+52220,52220,Dienstverlening voor vervoer over water,5,20,568.0
+52241,52241,"Laad-, los- en overslagactiviteiten voor zeevaart",5,19,599.33
+52242,52242,"Laad-, los- en overslagactiviteiten niet voor zeevaart",5,12,403.0
+52291,52291,"Expediteurs, cargadoors, bevrachters en andere tussenpersonen in het goederenvervoer",5,34,1078.29
+52_overig,"52102, 52230","Overige activiteiten binnen SBI 52 (Dienstverlening voor de luchtvaart, Opslag in koelhuizen e.d.)",2,<10,<10
+53202,53202,Koeriers,5,54,859.75
+53_overig,53201,Overige activiteiten binnen SBI 53 (Post zonder universele dienstverplichting),2,<10,<10
+55101,55101,Hotel-restaurants,5,251,5399.18
+55102,55102,"Hotels (geen hotel-restaurants), pensions en conferentie-oorden",5,32,425.27
+55201,55201,Verhuur van vakantiehuisjes en appartementen,5,52,847.25
+55202,55202,Jeugdherbergen en vakantiekampen,5,14,309.17
+55300,55300,Kampeerterreinen,5,121,2975.25
+55_overig,55900,Overige activiteiten binnen SBI 55 (Overige logiesverstrekking),2,<10,<10
+56101,56101,Restaurants,5,250,4509.31
+56102,56102,"Cafetaria's, lunchrooms, snackbars, eetkramen e.d.",5,92,1507.97
+56210,56210,Eventcatering,5,66,1071.07
+56290,56290,Kantines en contractcatering,5,17,238.0
+56300,56300,Cafés,5,108,1819.79
+58110,58110,Uitgeverijen van boeken,5,17,542.0
+58130,58130,Uitgeverijen van kranten,5,115,3408.29
+58140,58140,Uitgeverijen van tijdschriften,5,14,438.5
+58_overig,58190,Overige activiteiten binnen SBI 58 (Overige uitgeverijen (niet van software)),2,<10,<10
+591_overig,"59111, 59130, 59140","Overige activiteiten binnen SBI 591 (Bioscopen, Distributie van films en televisieproducties, Productie van films (geen televisiefilms))",3,12,401.3
+59_overig,59200,Overige activiteiten binnen SBI 59 (Maken en uitgeven van geluidsopnamen),2,<10,<10
+60200,60200,Televisie-omroepen,5,43,1180.44
+60_overig,60100,Overige activiteiten binnen SBI 60 (Radio-omroepen),2,<10,<10
+61100,61100,Draadgebonden telecommunicatie,5,12,416.0
+61_overig,61900,Overige activiteiten binnen SBI 61 (Overige telecommunicatie),2,<10,<10
+62010,62010,"Ontwikkelen, produceren en uitgeven van software",5,94,2827.01
+62020,62020,Advisering op het gebied van informatietechnologie,5,46,1314.5
+62090,62090,Overige dienstverlenende activiteiten op het gebied van informatietechnologie,5,51,1633.0
+62_overig,62030,Overige activiteiten binnen SBI 62 (Beheer van computerfaciliteiten),2,<10,<10
+63_overig,"63110, 63910, 63990","Overige activiteiten binnen SBI 63 (Activiteiten van webportalen (SBI 2025), Gegevensverwerking, webhosting en aanverwante activiteiten, Overige dienstverlenende activiteiten op het gebied van informatie (rest))",2,<10,<10
+64200,64200,Financiële holdings,5,141,3827.58
+64303,64303,Beleggingsinstellingen met beperkte toetreding,5,47,1276.58
+6430_overig,"64301, 64302","Overige activiteiten binnen SBI 6430 (Beleggingsinstellingen in financiële activa, Beleggingsinstellingen in vaste activa)",4,16,338.5
+64922,64922,Volkskredietbanken en commerciële financieringsmaatschappijen,5,26,796.5
+64923,64923,Participatiemaatschappijen,5,14,413.0
+64_overig,"64921, 64924","Overige activiteiten binnen SBI 64 (Hypotheekbanken en bouwfondsen, Wisselmakelaars en overige kredietverstrekking)",2,<10,<10
+65111,65111,Levensverzekeringen (geen herverzekering),5,56,1968.8
+65121,65121,Schadeverzekeringen (geen zorgverzekeringen),5,34,1100.9
+65122,65122,Zorgverzekeringen,5,202,6430.4
+66120,66120,"Commissionairs en makelaars in effecten, beleggingsadviseurs e.d.",5,13,400.0
+66191,66191,Administratiekantoren voor aandelen en obligaties,5,22,518.6
+66193,66193,"Hypotheek- en kredietbemiddeling, geldwisselkantoren, bank- en spaaragentschappen e.d.",5,19,493.06
+66220,66220,Assurantietussenpersonen,5,164,4716.82
+662_overig,"66210, 66292, 66299","Overige activiteiten binnen SBI 662 (Actuariële en pensioenadviesbureaus; beheer en administratie van pensioenvermogens, Overige dienstverlening op het gebied van verzekeringen en pensioenfondsen n.e.g., Risicoanalisten en schadetaxateurs)",3,10,289.0
+66300,66300,Vermogensbeheer,5,49,1223.52
+68100,68100,Handel in eigen onroerend goed,5,42,1124.17
+68201,68201,Woningbouwverenigingen en -stichtingen,5,257,8098.5
+68203,68203,Verhuur van overige woonruimte,5,36,674.0
+68204,68204,Verhuur van onroerend goed (niet van woonruimte),5,32,838.32
+68310,68310,"Bemiddeling bij handel, huur of verhuur van onroerend goed",5,99,2683.07
+68320,68320,Beheer van onroerend goed,5,86,2309.82
+69101,69101,Advocatenkantoren,5,64,1764.36
+69102,69102,Rechtskundige adviesbureaus,5,23,527.38
+69103,69103,Notariskantoren,5,74,2162.26
+69104,69104,Deurwaarderskantoren,5,13,396.0
+69201,69201,Registeraccountants,5,80,2410.38
+69202,69202,Accountants-administratieconsulenten,5,91,2521.24
+69203,69203,Boekhoudkantoren,5,71,1790.64
+69204,69204,Belastingconsulenten,5,25,646.5
+69209,69209,Overige administratiekantoren,5,42,1067.5
+69_overig,69105,Overige activiteiten binnen SBI 69 (Octrooibureaus),2,<10,<10
+70101,70101,Concerndiensten binnen eigen concern,5,234,6596.85
+70102,70102,Holdings (geen financiële),5,517,15409.97
+70221,70221,Organisatie-adviesbureaus,5,292,8161.97
+70222,70222,Advisering op het gebied van management en bedrijfsvoering (geen public relations en organisatie- adviesbureaus),5,73,2142.93
+70_overig,70210,Overige activiteiten binnen SBI 70 (Public relationsbureaus),2,<10,<10
+71111,71111,Architecten (geen interieurarchitecten),5,27,854.33
+71120,71120,Ingenieurs en overig technisch ontwerp en advies,5,447,14975.68
+71201,71201,Keuring en controle van agrarische producten en voedingsmiddelen,5,48,1194.62
+71_overig,"71112, 71202, 71203","Overige activiteiten binnen SBI 71 (Interieurarchitecten, Keuring en controle van machines, apparaten en materialen, Overige keuring en controle)",2,13,353.33
+72191,72191,Speur- en ontwikkelingswerk op het gebied van landbouw en visserij (niet biotechnologisch),5,15,417.2
+72199,72199,Overig natuurwetenschappelijk speur- en ontwikkelingswerk (niet biotechnologisch),5,16,407.2
+721_overig,"72111, 72112, 72192, 72193","Overige activiteiten binnen SBI 721 (Biotechnologisch speur- en ontwikkelingswerk op het gebied van agrarische producten en processen, Biotechnologisch speur- en ontwikkelingswerk op het gebied van medische producten en farmaceutische processen en van voe, Speur- en ontwikkelingswerk op het gebied van gezondheid en voeding (niet biotechnologisch), Technisch speur- en ontwikkelingswerk)",3,16,560.0
+72200,72200,Speur- en ontwikkelingswerk op het gebied van de maatschappij- en geesteswetenschappen,5,13,380.4
+73110,73110,Reclamebureaus,5,66,1809.0
+73_overig,"73120, 73200","Overige activiteiten binnen SBI 73 (Handel in advertentieruimte en -tijd, Markt- en opinieonderzoekbureaus)",2,14,386.0
+7410_overig,"74101, 74102, 74103","Overige activiteiten binnen SBI 7410 (Communicatie- en grafisch ontwerp, Industrieel en productontwerp, Interieur- en ruimtelijk ontwerp)",4,18,563.5
+74900,74900,Overige specialistische zakelijke dienstverlening,5,23,656.0
+74_overig,74201,Overige activiteiten binnen SBI 74 (Fotografie),2,<10,<10
+75000,75000,Veterinaire dienstverlening,5,62,1507.5
+77210,77210,Verhuur van sport- en recreatieartikelen,5,72,1756.49
+77320,77320,Verhuur en lease van machines en installaties voor de bouw,5,28,964.12
+773_overig,"77310, 77340, 77399","Overige activiteiten binnen SBI 773 (Verhuur en lease van landbouwmachines en -werktuigen, Verhuur en lease van overige machines en werktuigen en van overige goederen (geenautomaten), Verhuur en lease van schepen)",3,14,395.65
+77_overig,"77111, 77112, 77120, 77292, 77299, 77400","Overige activiteiten binnen SBI 77 (Lease van niet-financiële immateriële activa, Operational lease van personenauto’s en lichte bedrijfsauto’s, Verhuur en lease van vrachtwagens, autobussen, caravans en aanhangwagens, Verhuur van kleding en huishoudelijke artikelen, Verhuur van overige consumentenartikelen n.e.g., Verhuur van personenauto’s en lichte bedrijfsauto’s (geen operational lease))",2,23,587.92
+78100,78100,Arbeidsbemiddeling,5,44,1186.32
+78201,78201,Uitzendbureaus,5,1081,20476.04
+78202,78202,Uitleenbureaus,5,142,2703.48
+78203,78203,Banenpools (werkgelegenheidsprojecten),5,15,402.0
+78300,78300,Payrolling (personeelsbeheer),5,32,524.5
+791_overig,"79110, 79120","Overige activiteiten binnen SBI 791 (Reisbemiddeling, Reisorganisatie)",3,13,292.6
+79900,79900,Informatieverstrekking op het gebied van toerisme en reserveringsbureaus,5,17,352.18
+80100,80100,Particuliere beveiliging,5,62,1052.73
+80_overig,80200,Overige activiteiten binnen SBI 80 (Beveiliging via beveiligingssystemen),2,<10,<10
+81210,81210,Interieurreiniging van gebouwen,5,544,7925.03
+81221,81221,Glazenwassen,5,12,308.0
+81229,81229,Overige gespecialiseerde reiniging ,5,81,1792.6
+81300,81300,Landschapsverzorging,5,138,4585.21
+81_overig,"81100, 81290","Overige activiteiten binnen SBI 81 (Facility management, Overige reiniging)",2,12,352.75
+821_overig,"82110, 82190","Overige activiteiten binnen SBI 821 (Brede administratieve dienstverlening, Secretariële dienstverlening)",3,12,290.54
+82200,82200,Callcenters,5,129,2942.38
+82300,82300,Organiseren van congressen en beurzen,5,13,381.0
+82910,82910,Kredietinformatie- en incassobureaus,5,17,558.0
+82920,82920,"Pakken, sorteren e.d. in loon",5,70,2259.31
+82999,82999,Overige zakelijke dienstverlening n.e.g.,5,16,377.75
+84110,84110,Algemeen overheidsbestuur,5,2636,80095.45
+84120,84120,"Openbaar bestuur op het gebied van gezondheidszorg, onderwijs, cultuur en welzijn (geen sociale verzekeringen)",5,193,6543.19
+84250,84250,Brandweer,5,326,5542.2
+85201,85201,Basisonderwijs voor leerplichtigen,5,1417,36234.41
+85202,85202,Speciaal basisonderwijs,5,217,5949.22
+85203,85203,Speciaal onderwijs in expertisecentra,5,17,521.13
+85312,85312,Voorbereidend middelbaar beroepsonderwijs,5,438,11175.21
+85313,85313,Praktijkonderwijs,5,13,405.15999999999997
+85314,85314,Brede scholengemeenschappen voor voortgezet onderwijs,5,737,21186.59
+85321,85321,Middelbaar beroepsonderwijs,5,495,15920.95
+85323,85323,Middelbaar beroepsonderwijs en educatie (gecombineerd),5,231,6066.21
+85410,85410,Niet-universitair hoger onderwijs,5,472,13645.99
+85511,85511,Zeil- en surfscholen,5,16,342.77
+85519,85519,Overig sport- en recreatieonderwijs,5,13,187.75
+85522,85522,Kunstzinnige vorming van amateurs (geen dansscholen),5,35,433.22
+85530,85530,Auto- en motorrijscholen,5,36,944.38
+85592,85592,Bedrijfsopleiding en -training,5,49,983.75
+85599,85599,"Studiebegeleiding, vorming en onderwijs n.e.g.",5,43,944.4
+85600,85600,Dienstverlening voor het onderwijs,5,10,172.4
+85_overig,"85322, 85591","Overige activiteiten binnen SBI 85 (Afstandsonderwijs, Educatie)",2,<10,<10
+86102,86102,Algemene ziekenhuizen,5,2413,55155.72
+86103,86103,Categorale ziekenhuizen,5,87,1965.92
+86104,86104,Geestelijke gezondheids- en verslavingszorg met overnachting,5,525,14102.85
+86210,86210,Praktijken van huisartsen,5,453,8652.57
+86221,86221,Praktijken van medisch specialisten en medische dagbehandelcentra (geen tandheelkunde of psychiatrie),5,122,3342.62
+86222,86222,Praktijken van psychiaters en dagbehandelcentra voor geestelijke gezondheids- en verslavingszorg,5,29,684.0
+86231,86231,Praktijken van tandartsen,5,206,4471.3
+86232,86232,Praktijken van tandheelkundig specialisten,5,30,731.02
+86912,86912,Praktijken van fysiotherapeuten,5,128,2203.31
+86913,86913,Praktijken van psychotherapeuten en psychologen,5,57,1224.98
+86919,86919,Overige paramedische praktijken (geen fysiotherapie en psychologie) en alternatieve genezers,5,24,392.5
+86921,86921,Gezondheidscentra,5,10,269.22
+86922,86922,Arbobegeleiding en reïntegratie,5,35,971.0
+86924,86924,"Medische laboratoria, trombodediensten en overig behandelingsondersteunend onderzoek",5,74,2004.85
+86925,86925,Ambulancediensten en centrale posten,5,38,1202.1
+86929,86929,Samenwerkingsorganen op het gebied van gezondheidszorg en overige gezondheidszorgondersteunende diensten,5,53,916.0
+869_overig,"86911, 86923","Overige activiteiten binnen SBI 869 (Praktijken van verloskundigen, Preventieve gezondheidszorg (geen arbobegeleiding))",3,16,283.12
+87100,87100,Verpleeghuizen,5,1385,28906.21
+87200,87200,Huizen en dagverblijven voor verstandelijk gehandicapten en psychiatrische cliënten,5,1760,39793.58
+87301,87301,Huizen en dagverblijven voor niet-verstandelijk gehandicapten,5,13,254.0
+87302,87302,Verzorgingshuizen,5,1594,32667.92
+87901,87901,Jeugdzorg met overnachting en dagverblijven voor jeugdzorg,5,140,3761.71
+87902,87902,Maatschappelijk opvang met overnachting,5,172,4688.41
+88101,88101,Thuiszorg,5,3437,53689.28
+88102,88102,Welzijnswerk voor ouderen,5,11,151.0
+88103,88103,Ondersteuning en begeleiding van gehandicapten,5,38,883.17
+88910,88910,Kinderopvang en peuterspeelzaalwerk,5,462,8610.23
+88991,88991,Ambulante jeugdzorg,5,77,2168.88
+88992,88992,Maatschappelijk werk,5,60,1325.46
+88993,88993,Lokaal welzijnswerk,5,130,3222.13
+88999,88999,"Overig maatschappelijk advies, gemeenschapshuizen en samenwerkingsorganen op het gebied van welzijn",5,89,1684.45
+90020,90020,Dienstverlening voor uitvoerende kunst,5,33,710.71
+90030,90030,Schrijven en overige scheppende kunst,5,12,280.0
+90041,90041,Theaters en schouwburgen,5,56,1005.99
+900_overig,"90011, 90012, 90042","Overige activiteiten binnen SBI 900 (Beoefening van podiumkunst, Evenementenhallen, Producenten van podiumkunst)",3,18,398.44
+91011,91011,Openbare bibliotheken,5,108,2265.5
+91019,91019,Overige culturele uitleencentra en openbare archieven,5,31,838.17
+91021,91021,Musea,5,86,1855.1
+91030,91030,Monumentenzorg,5,25,616.9
+91042,91042,Natuurbehoud,5,29,913.7
+91_overig,"91022, 91041","Overige activiteiten binnen SBI 91 (Dieren- en plantentuinen, kinderboerderijen, Kunstgalerieën en –expositieruimten)",2,<10,<10
+92_overig,92009,Overige activiteiten binnen SBI 92 (Exploitatie van amusements- en speelautomaten),2,<10,<10
+93111,93111,Zwembaden,5,42,1097.85
+93112,93112,"Sporthallen, sportzalen en gymzalen",5,42,928.5
+93119,93119,Overige sportaccommodaties,5,32,422.0
+93121,93121,Veldvoetbal,5,49,789.02
+9312_overig,"93122, 93124, 93125, 93128, 93129","Overige activiteiten binnen SBI 9312 (Overige buitensport, Paardensport en maneges, Tennis, Veldsport in teamverband (geen voetbal), Wintersport)",4,24,502.92
+93130,93130,Fitnesscentra,5,40,518.83
+93146,93146,Sportscholen,5,12,167.85
+93196,93196,Overkoepelende organen en samenwerkings- en adviesorganen op het gebied van sport,5,73,851.02
+93291,93291,Jachthavens,5,67,2021.65
+93299,93299,Overige recreatie n.e.g.(geen jachthavens),5,11,205.5
+93_overig,"93113, 93141, 93143, 93149, 93152, 93193, 93195, 93199, 93211","Overige activiteiten binnen SBI 93 (Individuele zaalsport, Kracht- en vechtsport, Organiseren van sportevenementen, Overige binnensport en omnisport, Overige sportactiviteiten n.e.g., Pret- en themaparken, Roei-, kano-, zeil- en surfsport e.d., Sportvelden, Verzorgen van vistochten)",2,14,274.81
+94911,94911,Religieuze organisaties,5,161,2832.32
+94993,94993,Steunfondsen (niet op het gebied van welzijnszorg),5,35,799.49
+94994,94994,"Vriendenkringen op het gebied van cultuur, fanclubs en overige kunstbevordering",5,15,358.44
+94995,94995,"Overkoepelende organen en samenwerkings- en adviesorganen (niet op het gebied van gezondheids- en welzijnszorg, sport en",5,81,1773.68
+94996,94996,Overige ideële organisaties n.e.g.,5,25,656.0
+94997,94997,Overige belangenbehartiging n.e.g.,5,38,977.5
+94_overig,"94110, 94919, 94920, 94992","Overige activiteiten binnen SBI 94 (Bedrijfs- en werkgeversorganisaties, Hobbyclubs, Overige levensbeschouwelijke organisaties, Politieke organisaties)",2,10,267.0
+95240,95240,Reparatie en stoffering van meubels,5,12,353.58
+95_overig,"95110, 95220, 95230, 95290","Overige activiteiten binnen SBI 95 (Reparatie van computers en randapparatuur, Reparatie van elektrische huishoudelijke apparaten, Reparatie van overige consumentenartikelen, Reparatie van schoenen en lederwaren)",2,10,267.66
+96011,96011,Wasserijen en linnenverhuur,5,140,4241.12
+96021,96021,Haarverzorging,5,53,985.35
+96022,96022,"Schoonheidsverzorging, pedicures en manicures",5,11,101.97
+96031,96031,Uitvaartverzorging,5,86,622.81
+96040,96040,"Sauna's, solaria, baden e.d.",5,25,344.48
+96090,96090,Overige dienstverlening n.e.g.,5,13,358.5
+960_overig,"96012, 96013, 96032","Overige activiteiten binnen SBI 960 (Chemische wasserijen en ververijen, Crematoria, mortuaria en begraafplaatsen, Wassalons en -verzendinrichtingen)",3,17,455.75
+97000,97000,Huishoudens als werkgever van huishoudelijk personeel,5,695,16014.86

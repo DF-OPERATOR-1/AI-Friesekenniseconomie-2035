@@ -1,4 +1,5 @@
 .venv/
+.venv-*/
 .DS_Store
 __pycache__/
 .pytest_cache/
@@ -54,3 +55,6 @@ docs/methodology/
 
 # Lokale ML-modelgewichten en herbruikbare embeddingcaches.
 data/processed/models/
+
+# Lokale afgeleide arbeidsmarktuitvoer; verversen via de CBS-import.
+/data/processed/arbeidsmarkt/

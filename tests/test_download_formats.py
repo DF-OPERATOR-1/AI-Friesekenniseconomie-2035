@@ -31,6 +31,22 @@ class DownloadFormatsTest(unittest.TestCase):
             with pd.io.stata.StataReader(source.with_suffix('.dta')) as reader:
                 self.assertEqual(reader.variable_labels()['isco_08_code'], 'ISCO_08_code')
 
+    def test_comma_separated_sbi_exports_preserve_codes_and_suppression(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / 'sbi.csv'
+            source.write_text('sbi_aggregatie,sbi_oorspronkelijk,aantal,uren\n01110,01110,<10,0\n01_overig,"01120,01130",12,468.25\n')
+            export_formats(source, sep=',')
+            sheet = load_workbook(source.with_suffix('.xlsx'))['Gegevens']
+            self.assertEqual(sheet['A2'].value, '01110')
+            self.assertEqual(sheet['B3'].value, '01120,01130')
+            self.assertEqual(sheet['C2'].value, '<10')
+            self.assertEqual(sheet['D2'].value, 0)
+            frame = pd.read_stata(source.with_suffix('.dta'))
+            self.assertEqual(frame['sbi_aggregatie'].tolist(), ['01110', '01_overig'])
+            self.assertEqual(frame['sbi_oorspronkelijk'].tolist(), ['01110', '01120,01130'])
+            self.assertEqual(frame['aantal'][0], '<10')
+            self.assertEqual(frame['uren'].tolist(), [0, 468.25])
+
     def test_formats_only_allowed_for_explicitly_approved_csv(self):
         review = dict(approved=True, evidence='test', formats=['xlsx', 'dta'], format_evidence='test')
         allowed = allowed_data_files('/tmp/nonexistent-download-test', {'files': {'sample.csv': review}})

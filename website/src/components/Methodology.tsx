@@ -1,3 +1,4 @@
+import { FutureSources, FutureSourceLinks } from './FutureSources';
 import { EducationAccountability } from './EducationAccountability';
 import { References } from './References';
 import { TopicIcon } from './TopicIcon';
@@ -84,7 +85,7 @@ export function Methodology() {
         </article>
         <article className="methodology-research-card">
           <TopicIcon name="werk" />
-          <h2>Werkgelegenheid en uitstroom</h2>
+          <h2>Werkgelegenheid en demografie</h2>
           <p>
             Hoeveel mensen werken in Fryslân en hoeveel professionals zullen naar
             verwachting uitstromen?
@@ -107,7 +108,7 @@ export function Methodology() {
           ['methodologie-ai', 'Invloed van AI'],
           ['methodologie-werkgelegenheid', 'Werkgelegenheid en demografie'],
           ['methodologie-onderwijs-instroom', 'Onderwijs en instroom'],
-          ['methodologie-samenhang', 'Samenhang richting 2035'],
+          ['methodologie-samenhang', 'Toekomst 2035'],
         ].map(([id, label]) => (
           <a className="button primary" key={id} onClick={jumpToTopic} href={`#${id}`}>
             {label}
@@ -351,14 +352,13 @@ export function Methodology() {
               Voor AI Index Fryslân koppelen we die aan ISCO-08: de internationale
               beroepsindeling van de International Labour Organization (ILO). We
               gebruiken de Nederlandse codelijst van het Centraal Bureau voor de
-              Statistiek (CBS), met 436 beroepsgroepen en bijbehorende Nederlandse
-              namen.
+              Statistiek (CBS), met 436 beroepsgroepen.
             </p>
             <ol>
               <li>
                 We koppelen SOC-2010-codes aan viercijferige ISCO-08-groepen met de
-                officiële BLS-koppeltabel. Daarbij controleren we de versie en dubbele
-                relaties.
+                koppeltabel van het Amerikaanse Bureau of Labor Statistics (BLS).
+                Daarbij controleren we de versie en dubbele relaties.
               </li>
               <li>
                 Bij meerdere gekoppelde beroepen nemen we het gemiddelde van de
@@ -367,8 +367,7 @@ export function Methodology() {
               <li>
                 Voor 422 van de 436 groepen zijn scores beschikbaar; voor 14 ontbreken
                 ze. Bij 50 beschikbare groepen is niet voor ieder gekoppeld bronberoep
-                een exposure-score beschikbaar. Ontbrekende scores worden niet als nul
-                ingevuld.
+                een exposure-score beschikbaar.
               </li>
             </ol>
             <p>
@@ -424,23 +423,205 @@ export function Methodology() {
       <section className="methodology-topic" id="methodologie-werkgelegenheid">
         <h2>Werkgelegenheid en demografie</h2>
         <p>
-          We onderzoeken hoeveel mensen in Fryslân werken, hoe de werkgelegenheid is
-          verdeeld over beroepen en hoeveel werknemers naar verwachting uitstromen,
-          bijvoorbeeld door pensionering.
-        </p>
-        <p>
-          Er wordt nog microdata toegevoegd om de uitstroom en leeftijdsopbouw van
-          werkenden in Fryslân in beeld te brengen.
+          We gebruiken CBS-microdata om te laten zien hoeveel mensen in Fryslân wonen en
+          werken, wat de leeftijdsopbouw is en hoeveel contracturen zij hebben. Ook
+          schatten we hoeveel werknemers in 2035 naar verwachting uitstromen door
+          pensionering. De cijfers zijn ingedeeld naar bedrijfsactiviteit.
         </p>
         <details className="methodology-disclosure" id="methodologie-arbeidsmarkt">
-          <summary>Welke arbeidsmarktgegevens gebruiken we?</summary>
+          <summary>
+            Hoe zijn de werkgelegenheidsgegevens geselecteerd en verwerkt?
+          </summary>
           <div className="methodology-disclosure-content">
-            <h3>Werkgelegenheid en demografie</h3>
+            <h3>Welke werkenden zijn meegenomen?</h3>
             <p>
-              We willen in kaart brengen hoeveel mensen in Fryslân werken, in welke
-              beroepen en hoeveel werknemers naar verwachting uitstromen.
+              De cijfers gaan over mensen die in Fryslân wonen en werken. We bepalen de
+              werkregio aan de hand van de gemeente van de hoofdvestiging van hun
+              werkgever. Met de woonplaatsgegevens selecteren we vervolgens de werkenden
+              die ook in Fryslân wonen.
+            </p>
+            <p>
+              Hiervoor koppelen we drie CBS-bestanden voor 2018–2025: SPOLISBUS (banen
+              en contracturen), BETAB (bedrijfsgegevens) en WoonbasePopulatiePersonen
+              (woonplaats). De gemeente van de hoofdvestiging komt uit BETAB, via het
+              gegeven GEMVHJJJ.
+            </p>
+            <h3>Wat betekenen de aantallen en uren?</h3>
+            <p>
+              De bestanden met leeftijdsopbouw laten per leeftijdsgroep zien hoeveel
+              mensen werken en hoeveel contracturen zij samen hebben. In de grafieken
+              kun je de totale contracturen of het gemiddelde per persoon bekijken.
+              Contracturen worden weergegeven in uren.
+            </p>
+            <p>
+              Bedrijfsactiviteiten zijn ingedeeld volgens SBI 2008. Met een SBI-code
+              kies je bijvoorbeeld een activiteit binnen de landbouw, zorg of ICT. De
+              drie resultaatbestanden zijn in 2026 gepubliceerd en staan als CSV, Excel
+              en Stata bij{' '}
+              <a href="#open-data/werkgelegenheid-microcbs">Bronnen en open data</a>.
+            </p>
+            <h3 id="methodologie-uitstroom">Hoe is de uitstroom in 2035 geschat?</h3>
+            <p>
+              Met de vastgestelde en verwachte AOW-leeftijden schatten we hoeveel
+              werknemers in 2035 naar verwachting met pensioen gaan. Met hun
+              contracturen uit SPOLISBUS schatten we hoeveel arbeidsuren daardoor
+              vrijkomen. Dit is een verwachting, geen vaststaand aantal.
+            </p>
+            <h3 id="methodologie-sbi-detail">
+              Waarom zijn sommige SBI-codes samengevoegd?
+            </h3>
+            <p>
+              We tonen bedrijfsactiviteiten zo gedetailleerd mogelijk, liefst met een
+              vijfcijferige SBI-code. Zijn er binnen een code minder dan tien werkenden
+              in totaal? Dan voegen we activiteiten samen binnen een hoger SBI-niveau.
+              Dat gebeurt totdat er minimaal tien werkenden zijn, waar nodig tot het
+              SBI-bedrijfstakniveau (tweecijferige SBI-code).
+            </p>
+            <h3>Waarom staat er soms ‘&lt;10’?</h3>
+            <p>
+              We schermen kleine aantallen af om groepsonthulling te voorkomen. Na het
+              samenvoegen worden resterende aantallen onder tien weergegeven als
+              ‘&lt;10’. Zijn er binnen een leeftijdsgroep en SBI-code minder dan tien
+              werkenden? Dan worden ook de contracturen afgeschermd, ongeacht of er
+              nulurencontracten zijn.
+            </p>
+            <p>
+              Bij tien of meer werkenden kunnen nul contracturen wel zichtbaar zijn. Het
+              gaat hierbij om werkenden met een nulurencontract. Een nulwaarde is dus
+              iets anders dan een afgeschermde waarde.
             </p>
             <References topic="labour" />
+          </div>
+        </details>
+        <details
+          className="methodology-disclosure"
+          id="methodologie-beroepsactiviteiten"
+        >
+          <summary>Hoe koppelen we SBI-bedrijfsactiviteiten aan beroepen?</summary>
+          <div className="methodology-disclosure-content">
+            <p>
+              Bij één bedrijfsactiviteit kunnen mensen met verschillende beroepen
+              werken. We vergelijken daarom beroepsbeschrijvingen en werkzaamheden uit
+              CompetentNL met de SBI 2008-beschrijvingen van het CBS. Voor een deel van
+              de koppelingen gebruiken we ook ESCO-beroepsinformatie en de
+              ESCO/NACE-koppeltabel. Zo vinden we beroepen die inhoudelijk aansluiten.
+              We kijken naar de betekenis en context van de werkzaamheden, niet alleen
+              naar trefwoorden. Ook controleren we welke werkzaamheden volgens de
+              SBI-beschrijving buiten een activiteit vallen. Iedere aansluitende
+              ISCO-beroepsgroep telt één keer mee. De herkomst en onderbouwing blijven
+              bewaard in de brongegevens.
+            </p>
+            <p>
+              Alle beschikbare beroepen en tekstkoppelingen zijn vergeleken met de
+              ESCO/NACE-tabel. We controleren de beroepskoppeling, de indelingsversies
+              en de aansluiting bij SBI 2008. Niet elk beroep heeft een eenduidige
+              ESCO-koppeling. De vergelijking geeft daarom een aanvullende onderbouwing.
+            </p>
+            <p>
+              De koppeling is gebaseerd op overeenkomsten tussen de werkzaamheden van
+              een beroep en de hoofdactiviteiten van bedrijven. Een beroep kan ook
+              voorkomen bij bedrijven met andere hoofdactiviteiten. De getoonde
+              bedrijfsactiviteiten geven daarom geen volledig beeld van waar mensen met
+              dit beroep werken. Een ontbrekende koppeling betekent niet dat het beroep
+              daar niet voorkomt. De cijfers vertellen niet hoeveel mensen binnen een
+              bedrijfsactiviteit een bepaald beroep hebben. In een scenario kun je zelf
+              een beroepsaandeel invullen. Daarmee berekenen we een schatting van de
+              werkenden en uitstroom voor dat beroep.
+            </p>
+            <h3>Welke indelingen gebruiken we?</h3>
+            <p>
+              ISCO-08 deelt beroepen in en blijft de centrale indeling van AI Index
+              Fryslân. SBI beschrijft de hoofdactiviteiten van bedrijven. Een SBI-code
+              zegt dus niet welk beroep iedere werknemer heeft.
+            </p>
+            <p>
+              ESCO beschrijft Europese beroepen en hun vaardigheden. NACE deelt Europese
+              bedrijfsactiviteiten in. We gebruiken SBI 2008. De ESCO/NACE-tabel
+              gebruikt NACE Rev. 2.1 en ESCO 1.2; de gebruikte ESCO-beroepenexport is
+              versie 1.2.1.
+            </p>
+            <h3>Hoe beoordelen we tekstovereenkomst?</h3>
+            <p>
+              De inhoudelijke tekstvergelijking gebruikt beroepsbeschrijvingen,
+              werkzaamheden, taken, vaardigheden en kennisgebieden, naast de
+              SBI-beschrijvingen van bedrijfsactiviteiten. Algemene woorden zoals ICT,
+              software of gegevens zijn op zichzelf onvoldoende voor een sterke
+              koppeling. Kernwoorden kunnen helpen de tekst te herkennen, maar bepalen
+              de koppeling niet zelfstandig.
+            </p>
+            <p>
+              We bewaren de gebruikte teksten, modelversie, score, bron en
+              uitsluitingscontrole per voorstel. Ook de overige tekstvoorstellen blijven
+              mogelijke aansluitingen: zij zijn niet allemaal afzonderlijk door een
+              beroepsdeskundige beoordeeld. Een vastgelegde inhoudelijke controle kan
+              een tekstvoorstel of Europese vertaling uitsluiten als alleen
+              ondersteunende werkzaamheden overeenkomen. Beroepenpagina’s, aansluitende
+              beroepsgroepen bij Werkenden in Fryslân, zoeksuggesties en scenario’s
+              gebruiken dezelfde selectie.
+            </p>
+            <h3>Hoe gebruiken we de Europese koppeltabel?</h3>
+            <p>
+              We onderscheiden inhoudelijke tekstmatches, Europese
+              classificatiekoppelingen en statistische aanwijzingen via BRC in de
+              achterliggende data. Voor ESCO gebruiken we een directe
+              beroepsidentificatie of een unieke gelijke naam als kandidaat. Een gelijke
+              naam garandeert geen gelijke werkzaamheden. Bij meerdere kandidaten kiezen
+              we niet willekeurig.
+            </p>
+            <p>
+              NACE Rev. 2.1 wordt via de SBI 2025-structuur en het CBS-schakelschema SBI
+              2025–SBI 2008 naar mogelijke SBI 2008-activiteiten vertaald. We
+              controleren bestaande codes, secties en versieroutes. Uit een Europese
+              code leiden we geen Nederlandse vijfde digit af. Brede en specifiekere
+              voorstellen voor dezelfde activiteit worden in het overzicht niet dubbel
+              getoond; de specifiekere codes krijgen voorrang.
+            </p>
+            <aside
+              className="methodology-references"
+              aria-labelledby="references-occupation-activities"
+            >
+              <h3 id="references-occupation-activities">Literatuurlijst</h3>
+              <ul className="reference-list">
+                <li>
+                  Centraal Bureau voor de Statistiek. (2022).{' '}
+                  <em>
+                    <a href="https://www.cbs.nl/nl-nl/onze-diensten/methoden/classificaties/activiteiten/standaard-bedrijfsindeling--sbi--/de-toelichting-op-de-sbi-2008-versie-2018-update-2022">
+                      Toelichting SBI 2008 (versie 2018, update 2022)
+                    </a>
+                  </em>
+                  .
+                </li>
+                <li>
+                  CompetentNL. (z.d.).{' '}
+                  <em>
+                    <a href="https://www.competentnl.nl/">CompetentNL</a>
+                  </em>
+                  .{' '}
+                  <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">
+                    CC BY 4.0
+                  </a>
+                  . Bewerkt.
+                </li>
+                <li>
+                  Europese Commissie. (z.d.).{' '}
+                  <em>
+                    <a href="https://esco.ec.europa.eu/en/classification">
+                      ESCO — beroepsinformatie
+                    </a>
+                  </em>{' '}
+                  (versie 1.2.1).
+                </li>
+                <li>
+                  Europese Commissie. (z.d.).{' '}
+                  <em>
+                    <a href="https://esco.ec.europa.eu/en/use-esco/other-crosswalks">
+                      ESCO/NACE-koppeltabel
+                    </a>
+                  </em>{' '}
+                  (ESCO 1.2 en NACE Rev. 2.1).
+                </li>
+              </ul>
+            </aside>
           </div>
         </details>
       </section>
@@ -539,15 +720,165 @@ export function Methodology() {
         <EducationAccountability />
       </section>
       <section className="methodology-topic" id="methodologie-samenhang">
-        <h2 id="methodologie-scenario">Samenhang richting 2035</h2>
+        <h2 id="methodologie-scenario">Toekomst 2035</h2>
         <p>
-          Uiteindelijk brengen we de drie onderzoeksgebieden samen om mogelijke
-          ontwikkelingen op de Friese arbeidsmarkt te verkennen.
+          De door NHL Stenden ontwikkelde toekomstscenario’s vormen het uitgangspunt
+          voor Toekomst 2035. Deze scenario’s beschrijven mogelijke ontwikkelingen van
+          de arbeidsmarkt richting 2035 en hebben richting gegeven aan de selectie en
+          verzameling van gegevens.
         </p>
         <p>
-          De gecombineerde scenarioberekening is nog in ontwikkeling. Er zijn nog geen
-          gevalideerde voorspellingen van personeelstekorten per beroep in 2035.
+          Binnen de AI Index Fryslân worden gegevens over onderwijs, werkgelegenheid,
+          verwachte uitstroom en de invloed van AI in samenhang gebracht. Met behulp van
+          brongegevens, modelberekeningen en aannames worden de toekomstscenario’s op
+          beroepsniveau verkend. Deze verkenning biedt een basis voor verdere analyses
+          en het ontwikkelen van prognoses.
         </p>
+        <details className="methodology-disclosure" id="scenario-beschrijvingen">
+          <summary>Welke toekomstscenario’s onderscheiden we?</summary>
+          <div className="methodology-disclosure-content">
+            <h3>De vijf toekomstscenario’s</h3>
+            <h4>Verdringing en overschot</h4>
+            <p>
+              Er zijn mogelijk meer mensen beschikbaar voor een beroep dan nodig.
+              Tegelijkertijd kan AI een deel van het werk overnemen. Begeleiding naar
+              ander werk en omscholing kunnen dan belangrijker worden.
+            </p>
+            <h4>Versterking bij krapte</h4>
+            <p>
+              De vraag naar mensen is groter dan het beschikbare aanbod. AI kan
+              medewerkers ondersteunen en helpen om meer werk te verzetten. Instroom en
+              behoud van personeel blijven belangrijk.
+            </p>
+            <h4>Transformatie zonder groot banenverlies</h4>
+            <p>
+              Het aantal werkenden blijft ongeveer gelijk, maar taken veranderen door
+              AI. Bijscholing en aanpassing van opleidingen en functies kunnen helpen om
+              daarop aan te sluiten.
+            </p>
+            <h4>De startersparadox</h4>
+            <p>
+              AI neemt mogelijk werkzaamheden over waarmee starters normaal ervaring
+              opdoen. Nieuwe leerwerkplekken en begeleiding kunnen helpen om de toegang
+              tot een beroep open te houden.
+            </p>
+            <h4>Regionale mobiliteit als kans</h4>
+            <p>
+              In het ene beroep zijn mensen beschikbaar, terwijl in een verwant beroep
+              tekorten ontstaan. Overstappen en omscholen kunnen helpen om vraag en
+              aanbod in Fryslân beter op elkaar aan te laten sluiten.
+            </p>
+            <FutureSources />
+          </div>
+        </details>
+        <details className="methodology-disclosure" id="scenario-gegevens">
+          <summary>Welke cijfers gebruiken we en hoe rekenen we?</summary>
+          <div className="methodology-disclosure-content">
+            <h3>Instroom vanuit het onderwijs</h3>
+            <p>
+              Voor de berekening van de potentiële onderwijsinstroom worden DUO-cijfers
+              over afgestudeerden gebruikt: voor mbo tot en met 2025 en voor hbo en wo
+              tot en met 2024.
+            </p>
+            <p>
+              Op basis van de gekoppelde opleidingen wordt geschat hoeveel
+              afgestudeerden beschikbaar kunnen komen voor een beroep in Fryslân.
+              Hierbij wordt rekening gehouden met:
+            </p>
+            <ul>
+              <li>De jaarlijkse ontwikkeling van het aantal afgestudeerden.</li>
+              <li>Het aandeel afgestudeerden dat voor het betreffende beroep kiest.</li>
+              <li>
+                Het aandeel afgestudeerden dat in Fryslân blijft of vanuit andere
+                regio’s naar Fryslân komt.
+              </li>
+            </ul>
+            <p>
+              De standaardaanname is dat 70% in Fryslân blijft en 0% van buiten Fryslân
+              instroomt. Deze percentages zijn aanpasbare aannames en geen gemeten
+              aandelen.
+            </p>
+            <h4>Hoe rekenen we de instroom door?</h4>
+            <p>
+              Per opleiding starten we met het meest recente aantal afgestudeerden. Uit
+              de ontwikkeling tussen 2021 en dat bronjaar berekenen we een gemiddeld
+              jaarlijks groeipercentage. Dit doen we apart voor de Friese
+              onderwijsselectie en voor de rest van Nederland: de landelijke aantallen
+              afgestudeerden minus de Friese onderwijsselectie.
+            </p>
+            <p>
+              Daarmee ramen we voor ieder jaar van 2025 tot en met 2035 het aantal
+              nieuwe afgestudeerden. De groei of afname werkt ieder jaar verder door. Op
+              elk jaaraantal passen we vervolgens het beroepsaandeel en het aandeel dat
+              in Fryslân blijft of daarheen komt toe. Zo ontstaat per opleiding en per
+              jaar een potentiële bijdrage aan het beroep.
+            </p>
+            <p>
+              De bijdragen van alle geselecteerde opleidingen uit de Friese
+              onderwijsselectie en de rest van Nederland worden daarna opgeteld. Bij
+              afgeschermde aantallen gebruiken we voor de historische groei het midden
+              van de bandbreedte. De onder- en bovengrens van de broncijfers blijven in
+              de berekende instroom zichtbaar. De instroomkaart, grafiek en
+              scenarioberekening gebruiken dezelfde totalen.
+            </p>
+            <h3>Werkgelegenheid en verwachte uitstroom</h3>
+            <p>
+              Voor de scenarioberekening gebruiken we een selectie van
+              bedrijfsactiviteiten (SBI) die inhoudelijk aansluiten bij het betreffende
+              beroep. De herkomst en selectie van de cijfers zijn toegelicht bij{' '}
+              <a href="#methodologie/methodologie-werkgelegenheid">
+                Werkgelegenheid en demografie
+              </a>
+              .
+            </p>
+            <p>
+              Omdat niet bekend is hoeveel mensen binnen deze bedrijfsactiviteiten het
+              betreffende beroep uitoefenen, wordt gewerkt met een aanpasbaar
+              beroepsaandeel. Dit aandeel staat standaard op 100%, waarbij alle
+              werkenden binnen de geselecteerde bedrijfsactiviteiten worden meegenomen.
+              Door dit percentage aan te passen, kunnen verschillende inschattingen van
+              het aantal werkenden en de verwachte uitstroom op beroepsniveau worden
+              verkend.
+            </p>
+            <p>
+              De verwachte uitstroom is vooraf berekend en wordt één keer meegenomen in
+              de berekening richting 2035. Bij ontbrekende uitstroomcijfers kan een
+              eigen raming worden toegevoegd.
+            </p>
+            <h3>Samenhang tussen de gegevens</h3>
+            <p>
+              Het potentiële arbeidsaanbod in 2035 wordt berekend door de verwachte
+              uitstroom af te trekken van het aantal werkenden in 2025 en de cumulatieve
+              onderwijsinstroom hierbij op te tellen. De toekomstige arbeidsvraag wordt
+              geschat op basis van de werkgelegenheid in 2025 en de ingestelde
+              jaarlijkse groei of afname.
+            </p>
+            <p>
+              Door het berekende arbeidsaanbod en de arbeidsvraag te vergelijken,
+              ontstaat inzicht in een mogelijk tekort, overschot of evenwicht. In
+              combinatie met het AI-profiel van het beroep wordt verkend welk
+              toekomstscenario hierbij aansluit. De scenario’s bieden aanknopingspunten
+              voor onderwijs, werkgevers en beleid, bijvoorbeeld op het gebied van
+              instroom, personeelsbehoud, bijscholing en regionale arbeidsmobiliteit.
+            </p>
+            <p>
+              De uitkomsten zijn indicatief en afhankelijk van de beschikbare
+              brongegevens, de gemaakte koppelingen en de gehanteerde aannames. Ze
+              vormen geen vaststaande voorspelling van de toekomstige arbeidsmarkt.
+            </p>
+            <p>
+              De koppeling tussen beroepen en bedrijfsactiviteiten geeft geen gemeten
+              verdeling van werkenden naar beroep. Ook worden AI-scores niet
+              rechtstreeks vertaald naar aantallen banen die verdwijnen of ontstaan.
+            </p>
+            <p>
+              Wanneer aantallen niet precies bekend zijn, worden waar mogelijk
+              bandbreedtes weergegeven. Ontbrekende gegevens en bijdragen worden bij de
+              uitkomsten vermeld.
+            </p>
+            <FutureSourceLinks />
+          </div>
+        </details>
       </section>
     </section>
   );

@@ -4,6 +4,7 @@ import { educationChartTrend, includesCourse } from './educationTrendData';
 import type { EducationType, CourseSelection, CodePeriod } from './educationTrendData';
 import { interpretMapPoint } from './perceptualSelection';
 
+export const SCENARIO_DEFAULTS = { stayShare: 70, arrivalShare: 0 } as const;
 export const START_YEAR = 2025;
 export const END_YEAR = 2035;
 export type Interval = { lower: number; upper: number };
@@ -32,19 +33,29 @@ export function linkedScenarioCourses(
   local: ScenarioEducation[],
   national: ScenarioEducation[],
   isco: string,
+  directOnly = false,
+  includeMboProposals = false,
 ): LinkedCourse[] {
   if (!/^\d{4}$/.test(isco)) return [];
   const locals = new Map(
-    local.map((course) => [`${course.education_type}:${course.code}`, course]),
+    local.flatMap((course) => {
+      const codes = Array.isArray(course.countCodes)
+        ? course.countCodes
+        : [course.countCodes ?? course.code];
+      return [...new Set([course.code, ...codes])].map(
+        (code) => [`${course.education_type}:${code}`, course] as const,
+      );
+    }),
   );
   const selected = new Map<string, LinkedCourse>();
   for (const course of [...national, ...local]) {
     if (!['mbo', 'hbo', 'wo'].includes(course.education_type)) continue;
-    const codes = Array.isArray(course.countCodes)
-      ? [...course.countCodes].sort().join(',')
-      : course.code;
-    const key = `${course.education_type}:${codes}`;
     const resident = locals.get(`${course.education_type}:${course.code}`);
+    const countSource = resident ?? course;
+    const codes = Array.isArray(countSource.countCodes)
+      ? [...countSource.countCodes].sort().join(',')
+      : (countSource.countCodes ?? countSource.code);
+    const key = `${course.education_type}:${codes}`;
     const year = resident && Object.keys(resident.years).sort().at(-1);
     const levels = year
       ? resident!.years[year].levels.map((level) => level.toLowerCase())
@@ -52,6 +63,12 @@ export function linkedScenarioCourses(
     const relations = (course.occupations ?? []).filter(
       (row) =>
         /^\d{4}$/.test(row.code) &&
+        (!directOnly ||
+          row.kind === 'DIRECT' ||
+          (course.education_type === 'mbo' && row.kind === 'INHOUDELIJK') ||
+          (includeMboProposals &&
+            course.education_type === 'mbo' &&
+            row.kind === 'VOORSTEL')) &&
         (!levels || !row.degree || levels.includes(row.degree.toLowerCase())),
     );
     const matches = relations.filter((row) => row.code === isco);
@@ -68,18 +85,21 @@ export function linkedScenarioCourses(
       key,
       code: course.code,
       type: course.education_type as EducationType,
-      countCodes: course.countCodes,
-      countPeriods: course.countPeriods,
-      countScopes: course.countScopes,
+      countCodes: countSource.countCodes,
+      countPeriods: countSource.countPeriods,
+      countScopes: countSource.countScopes,
       name: year
         ? resident!.years[year].names?.join(' / ') || course.name || course.code
         : course.name || course.code,
       kind:
         previous?.kind === 'DIRECT' || matches.some((row) => row.kind === 'DIRECT')
           ? 'DIRECT'
-          : course.education_type === 'mbo'
-            ? 'VOORSTEL'
-            : 'KANDIDAAT',
+          : previous?.kind === 'INHOUDELIJK' ||
+              matches.some((row) => row.kind === 'INHOUDELIJK')
+            ? 'INHOUDELIJK'
+            : course.education_type === 'mbo'
+              ? 'VOORSTEL'
+              : 'KANDIDAAT',
       localYear: year,
       ...(keepPrevious
         ? { code: previous.code, name: previous.name, localYear: previous.localYear }
@@ -100,19 +120,38 @@ export function linkedScenarioCourses(
         a.name.localeCompare(b.name, 'nl'),
     );
 }
-/** Only occupations linked to an existing course in the Friese DUO selection. */
+/** Occupations with an available local or national course relation. */
 export function availableScenarioProfiles(
   profiles: OccupationProfile[],
   courses: ScenarioEducation[],
+  national: ScenarioEducation[] = [],
 ) {
   return profiles.filter(
     (profile) =>
       !profile.cbs_relevance &&
-      linkedScenarioCourses(courses, [], profile.isco_code).some(
-        (course) => course.localYear,
-      ),
+      linkedScenarioCourses(
+        courses.filter((course) => Object.keys(course.years).length > 0),
+        national,
+        profile.isco_code,
+        true,
+        true,
+      ).length > 0,
   );
 }
+/** Include direct HO routes and checked MBO content routes. */
+export function scenarioCourseIncluded(
+  course: LinkedCourse,
+  isco: string,
+  excluded: Record<string, boolean>,
+) {
+  if (!course.occupations.includes(isco)) return false;
+  const choice = excluded[`${isco}:${course.key}`];
+  return choice === undefined
+    ? course.kind === 'DIRECT' ||
+        (course.type === 'mbo' && ['INHOUDELIJK', 'VOORSTEL'].includes(course.kind))
+    : !choice;
+}
+
 export function parseAssumption(
   value: string,
   min = 0,
@@ -171,6 +210,7 @@ export function courseAllocation(
   course: LinkedCourse,
   isco: string,
   overrides: AllocationOverrides,
+  requireExplicit = false,
 ) {
   if (!course.occupations.includes(isco))
     return { value: null, error: 'Dit beroep is niet aan deze opleiding gekoppeld.' };
@@ -191,6 +231,8 @@ export function courseAllocation(
       error:
         'De toedeling over alle beroepen samen mag niet hoger zijn dan 100%. Verlaag een eerdere toedeling.',
     };
+  if (requireExplicit && explicit[isco] === undefined)
+    return { value: null, error: null };
   const remaining = course.occupations.length - applicable.length;
   return {
     value:
@@ -269,6 +311,25 @@ export function addIntervals(values: Interval[]): Interval {
     { lower: 0, upper: 0 },
   );
 }
+/** De grafiek en arbeidsmarktbalans gebruiken dezelfde beschikbare bijdragen. */
+export function scenarioInflowTotals(
+  rows: {
+    included: boolean;
+    projection: CourseProjection | null;
+    projectionComplete: boolean;
+  }[],
+) {
+  const included = rows.filter((row) => row.included);
+  const points = aggregateProjections(
+    included.flatMap((row) => (row.projection ? [row.projection] : [])),
+  );
+  return {
+    points,
+    cumulative: points ? addIntervals(points.map((point) => point.inflow)) : null,
+    missingCount: included.filter((row) => !row.projectionComplete).length,
+  };
+}
+
 export function aggregateProjections(projections: CourseProjection[]) {
   if (!projections.length) return null;
   const years = Array.from(
@@ -358,6 +419,8 @@ export type LabourInputs = {
   aiEffect: number | null;
 };
 export type MarketResult = {
+  demandRange?: Interval;
+  replacementOnly?: boolean;
   supply: Interval;
   gap: Interval;
   demand: number;
@@ -435,6 +498,49 @@ export function calculateMarket(
     stableDemand: Math.abs(adjusted - stock) <= (stock * tolerance) / 100,
   };
 }
+/** Vergelijk opleidingsinstroom met vervangingsvraag; onzekerheid blijft een interval. */
+export function calculateReplacementMarket(
+  stock: Interval | null,
+  replacement: Interval | null,
+  inflow: Interval | null,
+  tolerance: number | null,
+  aiEffect: number | null,
+): MarketResult | null {
+  if (
+    !stock ||
+    !replacement ||
+    !inflow ||
+    ![stock.lower, stock.upper, replacement.lower, replacement.upper].every(
+      Number.isFinite,
+    ) ||
+    stock.lower < 0 ||
+    stock.upper < stock.lower ||
+    replacement.lower < 0 ||
+    replacement.upper < replacement.lower ||
+    replacement.lower > stock.upper
+  )
+    return null;
+  const calculate = (demand: number) =>
+    calculateMarket(
+      { source: 'data', stock: 0, outflow: 0, demand, tolerance, aiEffect },
+      inflow,
+    );
+  const low = calculate(replacement.lower),
+    high = calculate(replacement.upper);
+  if (!low || !high) return null;
+  return {
+    ...low,
+    stock: stock.lower,
+    outflow: replacement.lower,
+    supply: inflow,
+    demandRange: { lower: low.demand, upper: high.demand },
+    gap: { lower: high.gap.lower, upper: low.gap.upper },
+    balance: low.balance === high.balance ? low.balance : 'uncertain',
+    stableDemand: false,
+    replacementOnly: true,
+  };
+}
+
 export const SCENARIOS = [
   {
     id: 1,
@@ -523,4 +629,97 @@ export function formatInterval(value: Interval | null): string {
   return value.upper === value.lower
     ? format(Math.round(value.lower))
     : `${format(Math.floor(value.lower))}–${format(Math.ceil(value.upper))}`;
+}
+
+/** Arbeidsmarktbalans met expliciete werkgelegenheidsaanname en behoud van bronintervallen. */
+export function calculateScenarioMarket(
+  stock: Interval | null,
+  outflow: Interval | null,
+  inflow: Interval | null,
+  growth: number | null,
+  tolerance: number | null,
+  aiEffect: number | null,
+  growthPeriod: 'total' | 'annual' = 'total',
+): MarketResult | null {
+  if (
+    !stock ||
+    !outflow ||
+    !inflow ||
+    growth === null ||
+    tolerance === null ||
+    aiEffect === null
+  )
+    return null;
+  if (
+    ![
+      stock.lower,
+      stock.upper,
+      outflow.lower,
+      outflow.upper,
+      inflow.lower,
+      inflow.upper,
+      growth,
+      tolerance,
+      aiEffect,
+    ].every(Number.isFinite) ||
+    stock.lower < 0 ||
+    stock.upper < stock.lower ||
+    outflow.lower < 0 ||
+    outflow.upper < outflow.lower ||
+    outflow.lower > stock.upper ||
+    inflow.lower < 0 ||
+    inflow.upper < inflow.lower ||
+    growth < -100 ||
+    growth > 100 ||
+    tolerance < 0 ||
+    tolerance > 100 ||
+    aiEffect < -100 ||
+    aiEffect > 100
+  )
+    return null;
+  const factor =
+    (1 + growth / 100) ** (growthPeriod === 'annual' ? 10 : 1) * (1 + aiEffect / 100);
+  const demandRange = { lower: stock.lower * factor, upper: stock.upper * factor };
+  const supply = {
+    lower: Math.max(0, stock.lower - outflow.upper) + inflow.lower,
+    upper: stock.upper - outflow.lower + inflow.upper,
+  };
+  // Hetzelfde startaantal komt in aanbod én vraag voor: behoud die samenhang.
+  const change = [(1 - factor) * stock.lower, (1 - factor) * stock.upper];
+  const gap = {
+    lower: Math.min(...change) - outflow.upper + inflow.lower,
+    upper: Math.max(...change) - outflow.lower + inflow.upper,
+  };
+  if (
+    ![
+      demandRange.lower,
+      demandRange.upper,
+      supply.lower,
+      supply.upper,
+      gap.lower,
+      gap.upper,
+    ].every((value) => Number.isSafeInteger(Math.ceil(value)))
+  )
+    return null;
+  const minMargin = (demandRange.lower * tolerance) / 100,
+    maxMargin = (demandRange.upper * tolerance) / 100;
+  const balance =
+    gap.upper < -maxMargin
+      ? 'shortage'
+      : gap.lower > maxMargin
+        ? 'surplus'
+        : gap.lower >= -minMargin && gap.upper <= minMargin
+          ? 'balanced'
+          : 'uncertain';
+  return {
+    stock: stock.lower,
+    outflow: outflow.lower,
+    supply,
+    demand: demandRange.lower,
+    demandRange,
+    gap,
+    balance,
+    tolerance,
+    stableDemand: Math.abs(factor - 1) <= tolerance / 100,
+  };
 }

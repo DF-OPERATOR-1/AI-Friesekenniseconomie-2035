@@ -1,10 +1,12 @@
+import { HoSource } from './HoOccupations';
+import { EducationPagination } from './EducationSourceTable';
 import { useEffect, useId, useState } from 'react';
 import {
   nationalCoursesForOccupation,
   loadNationalHoCourses,
 } from './nationalHoCourses';
 import type { NationalHoCourse } from './nationalHoCourses';
-import { loadMatches } from './MboMatches';
+import { loadMatches, MboSource } from './MboMatches';
 import type { MboRelation } from './MboMatches';
 
 type Courses = NationalHoCourse[];
@@ -24,6 +26,23 @@ export function filterOccupationCourses<T extends { name: string; year?: string 
       (!onlyFriesland || Boolean(item.year)) &&
       terms.every((term) => normalizeSearch(item.name).includes(term)),
   );
+}
+
+export function paginateOccupationCourses<T>(
+  items: T[],
+  requestedPage: number,
+  pageSize = 10,
+) {
+  const pages = Math.max(1, Math.ceil(items.length / pageSize));
+  const page = Math.max(0, Math.min(requestedPage, pages - 1));
+  const start = page * pageSize;
+  return {
+    items: items.slice(start, start + pageSize),
+    page,
+    pages,
+    start: items.length ? start + 1 : 0,
+    end: Math.min(start + pageSize, items.length),
+  };
 }
 
 function EducationIcon() {
@@ -91,7 +110,10 @@ export function OccupationCourseContent({
 }) {
   const controlId = useId();
   const [query, setQuery] = useState('');
+  const [selectedLevel, setSelectedLevel] = useState<number | null>(null);
+  const [pagesByLevel, setPagesByLevel] = useState<Record<string, number>>({});
   const [onlyFriesland, setOnlyFriesland] = useState(false);
+  useEffect(() => setPagesByLevel({}), [query, onlyFriesland, isco]);
   const mbo = mboCoursesForOccupation(relations ?? [], isco);
   const ho = [
     ...new Map(
@@ -109,12 +131,15 @@ export function OccupationCourseContent({
     const ready = type === 'mbo' ? relations !== null : courses !== null;
     const error = type === 'mbo' ? mboError : hoError;
     const count = type === 'mbo' ? mboItems.length : items.length;
-    const visibleMbo = mboItems;
+    const mboPage = paginateOccupationCourses(mboItems, pagesByLevel[type] ?? 0);
+    const visibleMbo = mboPage.items;
     const orderedItems = [
       ...items.filter((item) => item.kind === 'DIRECT'),
       ...items.filter((item) => item.kind !== 'DIRECT'),
     ];
-    const visibleItems = orderedItems;
+    const hoPage = paginateOccupationCourses(orderedItems, pagesByLevel[type] ?? 0);
+    const visibleItems = hoPage.items;
+    const pagination = type === 'mbo' ? mboPage : hoPage;
     const countText = count === total ? String(count) : `${count} van ${total}`;
     const label = { mbo: 'Mbo', hbo: 'Hbo', wo: 'Wo' }[type];
     return {
@@ -126,9 +151,16 @@ export function OccupationCourseContent({
       visibleMbo,
       visibleItems,
       countText,
+      pagination,
       label,
     };
   });
+  const activeLevel =
+    selectedLevel ??
+    Math.max(
+      0,
+      levels.findIndex((level) => level.count > 0),
+    );
   return (
     <section className="profile-section profile-education-section">
       <p className="eyebrow">Opleidingen</p>
@@ -139,60 +171,84 @@ export function OccupationCourseContent({
           toegang bieden tot verschillende beroepen en leidt niet automatisch tot een
           specifiek beroep.
         </p>
-        <div className="occupation-course-grid">
-          {levels.map(({ type, label, error, ready, count, total, countText }) => (
-            <div className="occupation-course-kpi" key={type}>
-              <header className="occupation-course-heading">
-                <h3 className="occupation-course-label">{label}</h3>
-                <p className="occupation-course-count" aria-live="polite">
-                  {error
-                    ? 'Niet beschikbaar'
-                    : !ready
-                      ? 'Opleidingen laden…'
-                      : type === 'mbo'
-                        ? `${countText} voorgestelde ${count === 1 && count === total ? 'koppeling' : 'koppelingen'}`
+        <div
+          className="occupation-course-controls"
+          role="search"
+          aria-label="Gekoppelde opleidingen zoeken"
+        >
+          <label htmlFor={`${controlId}-search`}>
+            Zoek een opleiding
+            <input
+              id={`${controlId}-search`}
+              type="search"
+              value={query}
+              placeholder="Zoek op opleidingsnaam…"
+              onChange={(event) => {
+                setQuery(event.target.value);
+              }}
+            />
+          </label>
+          <label
+            className="occupation-course-region-filter"
+            htmlFor={`${controlId}-region`}
+          >
+            <input
+              id={`${controlId}-region`}
+              type="checkbox"
+              checked={onlyFriesland}
+              onChange={(event) => {
+                setOnlyFriesland(event.target.checked);
+              }}
+            />
+            Alleen aangeboden in Fryslân
+          </label>
+        </div>
+        <div
+          className="occupation-course-grid"
+          role="tablist"
+          aria-label="Opleidingsniveau"
+        >
+          {levels.map(
+            ({ type, label, error, ready, count, total, countText }, index) => (
+              <div className="occupation-course-kpi" key={type}>
+                <button
+                  className="occupation-course-heading"
+                  type="button"
+                  role="tab"
+                  id={`${controlId}-level-${index}`}
+                  aria-controls={`${controlId}-panel-${index}`}
+                  aria-selected={activeLevel === index}
+                  tabIndex={activeLevel === index ? 0 : -1}
+                  onClick={() => setSelectedLevel(index)}
+                  onKeyDown={(event) => {
+                    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key))
+                      return;
+                    event.preventDefault();
+                    const next =
+                      event.key === 'Home'
+                        ? 0
+                        : event.key === 'End'
+                          ? 2
+                          : (activeLevel + (event.key === 'ArrowRight' ? 1 : -1) + 3) %
+                            3;
+                    setSelectedLevel(next);
+                    document.getElementById(`${controlId}-level-${next}`)?.focus();
+                  }}
+                >
+                  <span className="occupation-course-label">{label}</span>
+                  <span className="occupation-course-count" aria-live="polite">
+                    {error
+                      ? 'Niet beschikbaar'
+                      : !ready
+                        ? 'Opleidingen laden…'
                         : `${countText} ${count === 1 && count === total ? 'opleiding' : 'opleidingen'}`}
-                </p>
-              </header>
-            </div>
-          ))}
+                  </span>
+                </button>
+              </div>
+            ),
+          )}
         </div>
         <div className="occupation-course-results">
-          <div className="occupation-course-results-heading">
-            <h3>Gekoppelde opleidingen</h3>
-          </div>
-          <div
-            className="occupation-course-controls"
-            role="search"
-            aria-label="Gekoppelde opleidingen zoeken"
-          >
-            <label htmlFor={`${controlId}-search`}>
-              Zoek een opleiding
-              <input
-                id={`${controlId}-search`}
-                type="search"
-                value={query}
-                placeholder="Zoek op opleidingsnaam…"
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                }}
-              />
-            </label>
-            <label
-              className="occupation-course-region-filter"
-              htmlFor={`${controlId}-region`}
-            >
-              <input
-                id={`${controlId}-region`}
-                type="checkbox"
-                checked={onlyFriesland}
-                onChange={(event) => {
-                  setOnlyFriesland(event.target.checked);
-                }}
-              />
-              Alleen aangeboden in Fryslân
-            </label>
-          </div>
           {levels.every(
             (level) => level.ready && !level.error && level.count === 0,
           ) && (
@@ -203,16 +259,35 @@ export function OccupationCourseContent({
             </p>
           )}
           {levels.map(
-            ({ type, label, error, ready, count, visibleMbo, visibleItems }) => {
-              if (ready && !error && count === 0) return null;
+            (
+              {
+                type,
+                label,
+                error,
+                ready,
+                count,
+                visibleMbo,
+                visibleItems,
+                pagination,
+              },
+              index,
+            ) => {
               return (
                 <section
                   className="occupation-course-level"
                   key={type}
-                  aria-label={label}
+                  role="tabpanel"
+                  id={`${controlId}-panel-${index}`}
+                  aria-labelledby={`${controlId}-level-${index}`}
+                  hidden={activeLevel !== index}
                 >
-                  <h4 className="occupation-course-list-label">{label}</h4>
                   <div className="occupation-course-body">
+                    {!error && ready && count === 0 && (
+                      <p role="status">
+                        Geen {label.toLowerCase()}-opleidingen gevonden met deze
+                        zoekopdracht of dit filter.
+                      </p>
+                    )}
                     {error && (
                       <p role="alert">
                         De opleidingskoppelingen konden niet worden geladen. Open de
@@ -222,7 +297,7 @@ export function OccupationCourseContent({
                     {!error && !ready && <p role="status">Opleidingen laden…</p>}
                     {!error && ready && count > 0 && (
                       <div
-                        className="occupation-course-scroll"
+                        className="occupation-course-paged-list"
                         role="region"
                         aria-label={`${label}-opleidingen`}
                         tabIndex={0}
@@ -236,7 +311,9 @@ export function OccupationCourseContent({
                                   href={`#opleiding/mbo/${course.code}/${course.year}`}
                                 >
                                   <EducationIcon />
-                                  <span>{course.name}</span>
+                                  <span className="occupation-course-local">
+                                    {course.name}
+                                  </span>
                                 </a>
                               </li>
                             ))}
@@ -252,11 +329,9 @@ export function OccupationCourseContent({
                             return (
                               matches.length > 0 && (
                                 <div key={kind}>
-                                  <h3>
-                                    {kind === 'DIRECT'
-                                      ? 'Directe koppelingen'
-                                      : 'Afgeleide koppelingen · kandidaten'}
-                                  </h3>
+                                  {kind === 'KANDIDAAT' && (
+                                    <h3>Afgeleide koppelingen</h3>
+                                  )}
                                   <ul className="occupation-course-links">
                                     {matches.map((course) => (
                                       <li key={course.code}>
@@ -266,10 +341,7 @@ export function OccupationCourseContent({
                                           >
                                             <EducationIcon />
                                             <span className="occupation-course-local">
-                                              <span>{course.name}</span>
-                                              <span className="occupation-course-region">
-                                                Aangeboden in Fryslân
-                                              </span>
+                                              {course.name}
                                             </span>
                                           </a>
                                         ) : (
@@ -290,24 +362,27 @@ export function OccupationCourseContent({
                     <footer className="occupation-course-footer">
                       {!error && ready && count > 0 && (
                         <p className="occupation-course-shown" role="status">
-                          {count} {count === 1 ? 'opleiding' : 'opleidingen'} in deze
-                          lijst
+                          {pagination.start}–{pagination.end} van {count} opleidingen
                         </p>
                       )}
-                      {(type === 'mbo' || (!error && ready && count > 0)) && (
-                        <p className={type === 'mbo' ? undefined : 'source-caption'}>
-                          {type === 'mbo' ? (
-                            'De koppelingen zijn voorlopig, nog in ontwikkeling en worden aangevuld.'
-                          ) : (
-                            <>
-                              Er is gebruik gemaakt van de data van Landelijk Centrum
-                              Studiekeuze.{' '}
-                              <a href="https://lcsk.nl/over-ons/studiekeuzedata-raadplegen/">
-                                Landelijk Centrum Studiekeuze
-                              </a>{' '}
-                              – Studiekeuzedatabase, versie 26.6.
-                            </>
-                          )}
+                      {!error && ready && pagination.pages > 1 && (
+                        <EducationPagination
+                          label={`Paginering ${label.toLowerCase()}-opleidingen`}
+                          page={pagination.page}
+                          pages={pagination.pages}
+                          results={count}
+                          onChange={(page) =>
+                            setPagesByLevel((current) => ({ ...current, [type]: page }))
+                          }
+                        />
+                      )}
+                      {(type === 'mbo' || (!error && ready && count > 0)) &&
+                        (type === 'mbo' ? <MboSource /> : <HoSource />)}
+                      {type === 'mbo' && (
+                        <p className="occupation-course-sources-link">
+                          <a href="#methodologie/opleiding-beroep-verantwoording">
+                            Bronnen en methodologische toelichting
+                          </a>
                         </p>
                       )}
                     </footer>
@@ -317,11 +392,6 @@ export function OccupationCourseContent({
             },
           )}
         </div>
-        <p className="occupation-course-sources-link">
-          <a href="#methodologie/opleiding-beroep-verantwoording">
-            Bronnen en methodologische toelichting
-          </a>
-        </p>
       </div>
     </section>
   );

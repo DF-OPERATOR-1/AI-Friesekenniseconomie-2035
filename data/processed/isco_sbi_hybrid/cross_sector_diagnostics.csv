@@ -1,0 +1,5 @@
+example;isco_code;sbi_code;similarity_score;semantic_rank;selected;interpretation
+"Data scientist bij ziekenhuis (ISCO-proxy; controleer concrete functienaam)";2120;Q;0.5856892343236314;9;False;diagnostisch_voorbeeld_geen_gold_standard
+Accountant in industrie;2411;C;0.6153457318356426;9;True;diagnostisch_voorbeeld_geen_gold_standard
+HR in onderwijs;2423;P;0.6221105787966946;7;True;diagnostisch_voorbeeld_geen_gold_standard
+Softwareontwikkelaar bij bank;2512;K;0.5624911694543556;8;True;diagnostisch_voorbeeld_geen_gold_standard

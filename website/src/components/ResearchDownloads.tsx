@@ -38,10 +38,6 @@ export function sourceGroups(rows: Dataset[]) {
       items: rows.filter((row) => row.classification.startsWith('DUO')),
     },
     { title: 'Opleidingskoppelingen', items: [], education: true },
-    {
-      title: 'Vacatures',
-      items: rows.filter((row) => row.classification.startsWith('BRC')),
-    },
   ].sort((a, b) => a.title.localeCompare(b.title, 'nl'));
 }
 export function ResearchDownloads() {
@@ -227,6 +223,91 @@ export function ResearchDownloads() {
             )
           ),
         )}
+        <section className="source-group" id="werkgelegenheid-microcbs">
+          <h2>Werkenden in Fryslân</h2>
+          <p className="reference-note">
+            Resultaten gebaseerd op eigen berekeningen DataFryslân in projectnummer 9378
+            op basis van niet-openbare microdata van het Centraal Bureau voor de
+            Statistiek.
+          </p>
+          {[
+            {
+              file: 'leeftijdsopbouw_per_sbi_aantal.csv',
+              name: 'Leeftijdsopbouw - aantal werkenden',
+              description:
+                'Laat zien hoeveel mensen er per leeftijdscategorie werkzaam zijn binnen een SBI in Fryslân.',
+            },
+            {
+              file: 'leeftijdsopbouw_per_sbi_uren.csv',
+              name: 'Leeftijdsopbouw - contracturen',
+              description:
+                'Laat zien hoeveel contracturen er per leeftijdscategorie zijn binnen een SBI in Fryslân.',
+            },
+            {
+              file: 'uitstroom_tot_2035_frl.csv',
+              name: 'Verwachte uitstroom in 2035',
+              description:
+                'Laat zien hoeveel mensen er in 2035 naar verwachting uitstromen van de arbeidsmarkt in Fryslân, uitgesplitst naar SBI-code.',
+            },
+          ].map((row) => (
+            <article className="source-row" key={row.file}>
+              <div className="source-summary source-summary-downloads">
+                <div>
+                  <h3>{row.name}</h3>
+                  <p className="source-geography">
+                    Mensen die in Fryslân wonen en werken
+                  </p>
+                </div>
+                <div className="source-download-formats">
+                  {[
+                    ['csv', 'CSV'],
+                    ['xlsx', 'Excel'],
+                    ['dta', 'Stata'],
+                  ].map(([extension, label]) => (
+                    <a
+                      key={extension}
+                      className="source-download"
+                      href={`${import.meta.env.BASE_URL}data/research/${row.file.replace(/\.csv$/, `.${extension}`)}`}
+                      download
+                      aria-label={`${row.name} downloaden als ${label}`}
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <SourceInformation
+                file={row.file}
+                contents={[row.description]}
+                organization="DataFryslân; Centraal Bureau voor de Statistiek"
+                processing={
+                  <>
+                    Eigen berekeningen DataFryslân op basis van
+                    WoonbasePopulatiePersonen, SPOLISBUS en BETAB (2018–2025). We
+                    selecteren werkenden in Fryslân via de gemeente van de
+                    hoofdvestiging van de werkgever (GEMVHJJJ). Met
+                    WoonbasePopulatiePersonen bepalen we welke van deze werkenden ook in
+                    Fryslân wonen. SBI-codes zijn zoveel mogelijk op het meest
+                    gedetailleerde niveau behouden. Bij minder dan tien werkenden zijn
+                    activiteiten samengevoegd binnen een hoger SBI-niveau, tot maximaal
+                    het niveau van de SBI-bedrijfstak (tweecijferige SBI-code).
+                    Resterende kleine waarden zijn vervangen door ‘&lt;10’.
+                  </>
+                }
+                year="2026"
+                classification="SBI 2008"
+                license="Niet vastgesteld"
+                limitations="De cijfers gaan over werkenden die in Fryslân wonen en werken. Voor de werkregio is de gemeente van de hoofdvestiging van de werkgever gebruikt. Cijfers voor samengevoegde SBI-codes gelden voor de hele groep."
+                references={
+                  <p className="apa-citation">
+                    DataFryslân. (2026). {row.name} [Databestand]. Eigen berekeningen in
+                    projectnummer 9378 op basis van niet-openbare CBS-microdata.
+                  </p>
+                }
+              />
+            </article>
+          ))}
+        </section>
       </div>
     </section>
   );

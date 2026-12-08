@@ -33,7 +33,7 @@ for row in json.loads((BUILD / 'data/atlas/catalogue.json').read_text()):
 print(f'Pages-controle geslaagd: routes, profieldata en publicatieregister; {len(removed)} niet-toegestane datakopieën verwijderd.')
 
 # Opleidings-/beroepskoppelingen uitsluitend voor websiteweergave.
-allowed_csv = {f'{kind}_{level}_friesland.csv' for kind in ('studenten', 'afgestudeerden') for level in ('mbo', 'hbo', 'wo')} | {'ISCO08_AIOE.csv', 'ISCO08_C_AIOE.csv', 'ISCO08_Complementary.csv'}
+allowed_csv = {f'{kind}_{level}_friesland.csv' for kind in ('studenten', 'afgestudeerden') for level in ('mbo', 'hbo', 'wo')} | {'ISCO08_AIOE.csv', 'ISCO08_C_AIOE.csv', 'ISCO08_Complementary.csv', 'leeftijdsopbouw_per_sbi_aantal.csv', 'leeftijdsopbouw_per_sbi_uren.csv', 'uitstroom_tot_2035_frl.csv'}
 assert all(p.name in allowed_csv for p in (BUILD / 'data').rglob('*.csv')), 'Niet-toegestane CSV-publicatie'
 for course in courses:
     for occupation in course.get('occupations', []):

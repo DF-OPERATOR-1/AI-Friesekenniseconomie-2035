@@ -1,0 +1,63 @@
+{
+  "method": "esco_nace_met_mogelijke_sbi2008_versievertaling",
+  "crosswalk_esco_version": "1.2.0 (metadata: 1.2)",
+  "occupation_export_esco_version": "1.2.1",
+  "nace_version": "2.1",
+  "occupation_sector_suggestions": 660,
+  "occupations_with_suggestions": 488,
+  "isco_difference_suggestions": 109,
+  "suggestions_with_sbi_translation": 660,
+  "unmatched_or_ambiguous_members": 2899,
+  "classification_policy": "Bestaande ISCO-indeling blijft behouden; afwijkende ESCO-code afzonderlijk vastgelegd.",
+  "occupation_link_policy": "Directe ESCO-URI of unieke gelijke voorkeurstitel. Naamovereenkomst is kandidaat, geen gevalideerde identiteit.",
+  "translation_policy": "NACE/SBI2025-hiërarchie gecontroleerd op bestaande code en sectie; CBS-versietabel naar SBI2008; maximaal vier cijfers, grovere bron behoudt bredere kandidaten.",
+  "limitations": "Mogelijke sectoren, geen vacature- of werknemersaandelen. Nationale uitzonderingen en gedeeltelijke versieroutes vragen inhoudelijke beoordeling. Geen nationalere vijfde digit afgeleid.",
+  "sources": {
+    "esco_nace_rev21.xlsx": {
+      "url": "https://esco.ec.europa.eu/system/files/2026-02/ESCO-NACE%20rev.%202.1%20crosswalk.xlsx",
+      "sha256": "b0e6db8589cd7a54e13aeb4c9062d5188c93f381e99dff36586ca2eb4dc30f9e"
+    },
+    "sbi2025_sbi2008_v20.xlsx": {
+      "url": "https://www.cbs.nl/-/media/cbs/onze-diensten/methoden/classificaties/documents/2026/schakelschema-sbi2025sbi2008-v20.xlsx",
+      "sha256": "d1fa7dfde0375985180d519502e9af85312635fe8f264b1addcabf705cf3107b"
+    },
+    "sbi2025_structure_2026.xlsx": {
+      "url": "https://www.cbs.nl/-/media/cbs/onze-diensten/methoden/classificaties/documents/2025/sbi2025-structuur-versie-2026-code-zonder-puntjes-nl-en-en.xlsx",
+      "sha256": "e45bb9d28b83cf6c87a6671a0411bd275d714967b3fccdf79c2a8a0cf7bafc46"
+    }
+  },
+  "source_sha256": {
+    "data/raw/esco/v1.2.1/nl/occupations_nl.csv": "fff52e5e9917571d68391e32b9c215c423db3e34b8db278dd15cde0057d4f7dc",
+    "data/processed/competentnl_members.json.gz": "753dc4bba3b806e958492cff30b2e1b924618e0fd200e99340c88df748fbb76d",
+    "data/processed/esco_aanvulling.json.gz": "0fd0c62e86596f52a2bfcf2235de6606f483e3e37a1f8f24426edeab456d5406",
+    "data/raw/cbs/sbi2008/SBI_2008_update_2022_toelichting.md": "116863d33bf3c14424cb59fb1e51c94dad9b98cf775f4f32ac8cd0d566b18734",
+    "data/raw/esco_nace/esco_nace_rev21.xlsx": "b0e6db8589cd7a54e13aeb4c9062d5188c93f381e99dff36586ca2eb4dc30f9e",
+    "data/raw/esco_nace/sbi2025_sbi2008_v20.xlsx": "d1fa7dfde0375985180d519502e9af85312635fe8f264b1addcabf705cf3107b",
+    "data/raw/esco_nace/sbi2025_structure_2026.xlsx": "e45bb9d28b83cf6c87a6671a0411bd275d714967b3fccdf79c2a8a0cf7bafc46"
+  },
+  "validation": {
+    "scope": "Alle beschikbare CompetentNL-beroepen en ESCO-aanvullingen, alle tekstkandidaten en alle ESCO/NACE-SBI-routes.",
+    "occupations_checked": 3387,
+    "coverage_status": {
+      "geen_naamgelijke_esco_bron": 2898,
+      "esco_route_beschikbaar": 488,
+      "ambigue_naam": 1
+    },
+    "semantic_candidates_checked": 6656,
+    "comparison_status": {
+      "geen_vergelijkbare_esco_route": 5738,
+      "andere_bedrijfsactiviteiten_geen_weerlegging": 583,
+      "zelfde_sbi_code": 150,
+      "alleen_brede_sector_geen_sbi_codevergelijking": 4,
+      "overlap_in_sbi_hierarchie": 181
+    },
+    "crosswalk_targets_checked": 1305,
+    "isco_difference_targets": 200,
+    "pending_exclusion_targets": 36,
+    "source_sha256": {
+      "data/processed/occupation_sbi_semantic/branch_candidates.csv": "e7d116b8cc54ed353ce5d86ffa135f89ad76916a379140c8c8dc646b9d8cb784",
+      "data/processed/occupation_sbi_semantic/exclusion_reviews.csv": "e2820303e4a2b201e332b9a7d9b401832d0d28d30044ba0701ba22985a0c8747"
+    },
+    "interpretation": "Volledige controle op beschikbare bronroutes en overeenkomsten; geen volledige inhoudelijke validatie. Naamgelijke CompetentNL–ESCO-kandidaten blijven onzeker. Hiërarchie-overlap bewijst geen vijfde digit. Ontbrekende of andere bronactiviteiten weerleggen een tekstkoppeling niet. ISCO blijft ongewijzigd; geen automatische promotie of nieuwe koppelingen."
+  }
+}

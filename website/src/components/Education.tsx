@@ -1,3 +1,6 @@
+import { RelatedSearch, matchesSearch, occupationQueryProfiles } from './RelatedSearch';
+import type { OccupationProfile } from '../atlas/model';
+import { loadMatches, MboSource, type MboRelation } from './MboMatches';
 import { EducationPagination } from './EducationSourceTable';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -100,6 +103,7 @@ export function filterCourses(
   level: string,
   query: string,
   educationType = '',
+  occupationLabels: Record<string, string[]> = {},
 ) {
   const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
   return courses
@@ -117,12 +121,14 @@ export function filterCourses(
           ...current.pathways,
           pathwaySummary(current.pathways, education_type),
           ...(current.offer_names ?? []),
+          ...(occupationLabels[`${education_type}:${code}`] ?? []),
         ].join(' '),
       );
       return (
         (!educationType || education_type === educationType) &&
         (!level || current.levels.includes(level)) &&
-        terms.every((term) => haystack.includes(term))
+        (terms.every((term) => haystack.includes(term)) ||
+          Boolean(occupationLabels[`${education_type}:${code}`]?.length))
       );
     })
     .sort((a, b) => a.current.names[0].localeCompare(b.current.names[0], 'nl'));
@@ -171,6 +177,53 @@ export function groupCourseResults(results: ReturnType<typeof filterCourses>) {
     .sort((a, b) => a.current.names[0].localeCompare(b.current.names[0], 'nl'));
 }
 
+export function courseOccupationSearchLabels(
+  courses: Course[],
+  year: string,
+  relations: MboRelation[],
+  profiles: OccupationProfile[],
+  query: string,
+) {
+  if (!query.trim()) return {};
+  const matched = new Map(
+    occupationQueryProfiles(profiles, query).map((profile) => [
+      profile.isco_code,
+      profile,
+    ]),
+  );
+  const labels: Record<string, string[]> = {};
+  for (const course of courses) {
+    const current = course.years[year];
+    if (!current) continue;
+    const names =
+      course.education_type === 'mbo'
+        ? relations
+            .filter(
+              (row) =>
+                row.code === course.code &&
+                row.years.includes(year) &&
+                (matchesSearch(`${row.occupation} ${row.isco}`, query) ||
+                  (matched.has(row.isco) &&
+                    matchesSearch(
+                      `${row.isco} ${matched.get(row.isco)!.title}`,
+                      query,
+                    ))),
+            )
+            .map((row) => row.occupation)
+        : (course.occupations ?? [])
+            .filter(
+              (row) =>
+                current.levels.includes(row.degree) &&
+                (matchesSearch(`${row.name} ${row.code}`, query) ||
+                  matched.has(row.code)),
+            )
+            .map((row) => row.name);
+    if (names.length)
+      labels[`${course.education_type}:${course.code}`] = [...new Set(names)];
+  }
+  return labels;
+}
+
 // Zoek in bronregistraties, maar behoud op de kaart de volledige opleidingsgroep.
 export function filteredCourseGroups(
   courses: Course[],
@@ -178,9 +231,10 @@ export function filteredCourseGroups(
   level: string,
   query: string,
   educationType = '',
+  occupationLabels: Record<string, string[]> = {},
 ) {
   const matches = new Set(
-    filterCourses(courses, year, level, query, educationType).map(
+    filterCourses(courses, year, level, query, educationType, occupationLabels).map(
       (course) => `${course.education_type}:${course.code}`,
     ),
   );
@@ -481,14 +535,12 @@ export function EducationDetail({
           </div>
         )}
         {course.education_type === 'mbo' && occupations.matches.length > 0 && (
-          <p className="education-inline-source">
-            Bronnen beroepskoppelingen: CompetentNL —{' '}
-            <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>,
-            bewerkt; Europese Commissie,{' '}
-            <a href="https://esco.ec.europa.eu/en/classification">ESCO v1.2.1</a>. Deze
-            dienst maakt gebruik van de ESCO-classificatie van de Europese Commissie.
-            Koppeling en beoordeling: DataFryslân.
-          </p>
+          <div className="education-inline-source">
+            <MboSource />
+            <a href="#methodologie/opleiding-beroep-verantwoording">
+              Bronnen en methodologische toelichting
+            </a>
+          </div>
         )}
 
         <EducationDetailedFigures
@@ -502,7 +554,15 @@ export function EducationDetail({
   );
 }
 
-export function Education({ route = '' }: { route?: string }) {
+export function Education({
+  route = '',
+  profiles = [],
+  profilesLoading = false,
+}: {
+  route?: string;
+  profiles?: OccupationProfile[];
+  profilesLoading?: boolean;
+}) {
   const [data, setData] = useState<EducationData | null>(null);
   const [error, setError] = useState(false);
   const [year, setYear] = useState(
@@ -514,6 +574,33 @@ export function Education({ route = '' }: { route?: string }) {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(10);
+  const [relations, setRelations] = useState<MboRelation[] | null>(null);
+  const [relationError, setRelationError] = useState(false);
+  useEffect(() => {
+    let active = true;
+    loadMatches()
+      .then((matches) => {
+        if (active) setRelations(matches.relations);
+      })
+      .catch(() => {
+        if (active) setRelationError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const occupationLabels = useMemo(
+    () =>
+      courseOccupationSearchLabels(
+        data?.courses ?? [],
+        year,
+        relations ?? [],
+        profiles,
+        query,
+      ),
+    [data, year, relations, profiles, query],
+  );
+
   useEffect(() => {
     const controller = new AbortController();
     fetch(`${import.meta.env.BASE_URL}data/atlas/opleidingen.json`, {
@@ -530,8 +617,16 @@ export function Education({ route = '' }: { route?: string }) {
     return () => controller.abort();
   }, []);
   const found = useMemo(
-    () => filteredCourseGroups(data?.courses ?? [], year, level, query, educationType),
-    [data, year, level, query, educationType],
+    () =>
+      filteredCourseGroups(
+        data?.courses ?? [],
+        year,
+        level,
+        query,
+        educationType,
+        occupationLabels,
+      ),
+    [data, year, level, query, educationType, occupationLabels],
   );
   useEffect(() => setPage(0), [year, level, query, educationType]);
   const pages = Math.max(1, Math.ceil(found.length / pageSize));
@@ -612,16 +707,47 @@ export function Education({ route = '' }: { route?: string }) {
         role="search"
         aria-label="Opleidingen zoeken"
       >
-        <label htmlFor="course-search">
-          Zoek een opleiding
-          <input
-            id="course-search"
-            type="search"
-            value={query}
-            placeholder="Bijvoorbeeld verpleegkunde of techniek"
-            onChange={(event) => setQuery(event.target.value)}
+        <div className="related-search-field">
+          <label htmlFor="course-search">
+            Zoek een opleiding of beroep
+            <input
+              id="course-search"
+              type="search"
+              autoComplete="off"
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                  event.preventDefault();
+                  event.currentTarget.blur();
+                }
+              }}
+              value={query}
+              placeholder="Bijvoorbeeld verpleegkunde of verpleegkundige"
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
+          <RelatedSearch
+            query={query}
+            loading={profilesLoading || (!relations && !relationError)}
+            error={relationError}
+            suggestions={found.map((course) => {
+              const labels = [
+                ...new Set(
+                  course.registrations.flatMap(
+                    (registration) =>
+                      occupationLabels[
+                        `${registration.education_type}:${registration.code}`
+                      ] ?? [],
+                  ),
+                ),
+              ];
+              return {
+                title: course.current.names.join(' / '),
+                href: courseHref(course.education_type, course.code, year),
+                context: `${course.education_type.toUpperCase()} ${course.code}${labels.length ? ` — Via beroep of beroepsgroep: ${labels.slice(0, 2).join(', ')}` : ''}`,
+              };
+            })}
           />
-        </label>
+        </div>
         <label htmlFor="course-year">
           Jaar
           <select
@@ -725,6 +851,18 @@ export function Education({ route = '' }: { route?: string }) {
           </>
         )}
       </div>
+      {found.some(
+        (course) =>
+          course.education_type !== 'mbo' &&
+          course.registrations.some(
+            (registration) =>
+              (
+                occupationLabels[
+                  `${registration.education_type}:${registration.code}`
+                ] ?? []
+              ).length > 0,
+          ),
+      ) && <HoSource />}
     </section>
   );
 }

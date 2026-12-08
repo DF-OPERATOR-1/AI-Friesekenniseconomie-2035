@@ -13,14 +13,17 @@ import {
 import { locale } from '../content/nl';
 import {
   mapExposureVariants,
+  exposureChartRows,
+  exposureMedianScale,
+  exposureBarRange,
   matchesOccupation,
   occupationSuggestions,
 } from './perceptualSelection';
 const metrics = {
   exposure: {
     label: mapExposureVariants.raw.label,
-    unit: 'Gestandaardiseerde AIOE-index',
-    note: 'Afgeleid van Felten et al. (2021). Negatieve scores betekenen een lagere blootstelling ten opzichte van de oorspronkelijke referentie; nul betekent niet dat er geen blootstelling is.',
+    unit: 'Ongestandaardiseerde AIOE-index',
+    note: 'Afgeleid van Felten et al. (2021), op dezelfde oorspronkelijke schaal als de perceptuele kaart en beroepspagina’s.',
   },
   language: {
     label: mapExposureVariants.language.label,
@@ -43,7 +46,7 @@ const sortLabels: Record<SortOrder, string> = {
 type Row = { code: string; occupation: string; occupation_names?: string[] } & Record<
   Metric,
   number | null
->;
+> & { raw: number | null };
 const format = (value: number) =>
   new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(value);
 export function ExposureChart() {
@@ -79,7 +82,7 @@ export function ExposureChart() {
       })
       .then((data) => {
         if (!Array.isArray(data.rows)) throw new Error();
-        setRows(data.rows);
+        setRows(exposureChartRows(data.rows as Row[]));
       })
       .catch((error) => {
         if (error.name !== 'AbortError') setError(true);
@@ -134,14 +137,11 @@ export function ExposureChart() {
   const values = (rows ?? []).flatMap((row) =>
     row[metric] === null ? [] : [row[metric]!],
   );
-  const domain: [number, number] = [Math.min(0, ...values), Math.max(0, ...values)];
-  const ticks =
-    domain[0] < 0 && domain[1] > 0
-      ? [domain[0], domain[0] / 2, 0, domain[1] / 2, domain[1]]
-      : Array.from(
-          { length: 5 },
-          (_, index) => domain[0] + ((domain[1] - domain[0]) * index) / 4,
-        );
+  const { median, domain, ticks } = exposureMedianScale(values);
+  const plottedRows = chartRows.map((row) => ({
+    ...row,
+    exposureRange: exposureBarRange(row[metric]!, median ?? row[metric]!),
+  }));
   const info = metrics[metric];
   return (
     <div className="chart-card">
@@ -324,6 +324,9 @@ export function ExposureChart() {
           </p>
           {chartRows.length ? (
             <figure aria-label={`${info.label} per ISCO-08-beroepsgroep`}>
+              <figcaption className="source-caption">
+                De balken beginnen bij de mediaan. Links is laag, rechts is hoog.
+              </figcaption>
               <div
                 ref={chartScroll}
                 className="occupation-chart-scroll exposure-named-chart"
@@ -337,12 +340,15 @@ export function ExposureChart() {
                       className="exposure-direction"
                       style={{ paddingLeft: labelWidth, paddingRight: chartRight }}
                     >
-                      <span>← Lagere AI-blootstelling</span>
-                      <span>Hogere AI-blootstelling →</span>
+                      <span>← Laag</span>
+                      <strong>
+                        {median !== null ? `Mediaan ${format(median)}` : ''}
+                      </strong>
+                      <span>Hoog →</span>
                     </div>
                     <ResponsiveContainer width="100%" height={44}>
                       <BarChart
-                        data={chartRows}
+                        data={plottedRows}
                         layout="vertical"
                         margin={{ left: 0, right: chartRight, top: 4, bottom: 0 }}
                       >
@@ -377,7 +383,7 @@ export function ExposureChart() {
                   >
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart
-                        data={chartRows}
+                        data={plottedRows}
                         layout="vertical"
                         margin={{ left: 0, right: chartRight, top: 0, bottom: 0 }}
                         accessibilityLayer={true}
@@ -429,7 +435,13 @@ export function ExposureChart() {
                             );
                           }}
                         />
-                        <ReferenceLine x={0} stroke="var(--muted)" />
+                        {median !== null && (
+                          <ReferenceLine
+                            x={median}
+                            stroke="var(--map-median)"
+                            strokeDasharray="4 4"
+                          />
+                        )}
                         <Tooltip
                           cursor={{ fill: 'var(--surface-alt)' }}
                           contentStyle={{
@@ -444,12 +456,21 @@ export function ExposureChart() {
                               ? `${payload[0].payload.code} | ${payload[0].payload.occupation}`
                               : ''
                           }
-                          formatter={(value) => [format(Number(value)), info.label]}
+                          formatter={(_value, _name, item) => {
+                            const value = Number(item.payload[metric]);
+                            const position =
+                              median === null || value === median
+                                ? 'Op de mediaan'
+                                : value < median
+                                  ? 'Laag'
+                                  : 'Hoog';
+                            return [format(value), `${info.label} (${position})`];
+                          }}
                         />
                         <Bar
-                          dataKey={metric}
+                          dataKey="exposureRange"
                           fill="var(--chart-bar)"
-                          radius={[0, 4, 4, 0]}
+                          radius={[4, 4, 4, 4]}
                           barSize={23}
                           isAnimationActive={false}
                         >

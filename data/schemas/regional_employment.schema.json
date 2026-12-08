@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Regionale SBI-werkgelegenheidswaarneming, zonder ISCO-toerekening",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "source_id",
+    "source_url",
+    "retrieved_at",
+    "reference_start",
+    "reference_end",
+    "geography_system",
+    "geography_code",
+    "geography_name",
+    "geography_version",
+    "geography_basis",
+    "classification_system",
+    "classification_version",
+    "classification_edition",
+    "classification_reference",
+    "sbi_code",
+    "sbi_section",
+    "sbi_level",
+    "statistical_unit",
+    "establishment_role",
+    "activity_role",
+    "measure",
+    "measure_definition",
+    "unit",
+    "population_id",
+    "record_scope",
+    "entity_id",
+    "observation_status",
+    "value",
+    "additivity"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrieved_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "reference_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "geography_system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geography_code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geography_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geography_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geography_basis": {
+      "enum": [
+        "workplace",
+        "residence",
+        "registered_address",
+        "head_office_address",
+        "unknown"
+      ]
+    },
+    "classification_system": {
+      "enum": ["SBI"]
+    },
+    "classification_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification_edition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sbi_code": {
+      "type": "string",
+      "pattern": "^([A-V]|[0-9]{2,5})$"
+    },
+    "sbi_section": {
+      "type": "string",
+      "pattern": "^[A-V]$"
+    },
+    "sbi_level": {
+      "enum": [1, 2, 3, 4, 5]
+    },
+    "statistical_unit": {
+      "enum": ["enterprise", "legal_unit", "establishment", "unknown"]
+    },
+    "establishment_role": {
+      "enum": [
+        "head_office",
+        "secondary_establishment",
+        "all_establishments",
+        "not_applicable",
+        "unknown"
+      ]
+    },
+    "activity_role": {
+      "enum": ["principal", "secondary", "all_activities", "unknown"]
+    },
+    "measure": {
+      "enum": ["employed_persons", "employees", "jobs", "fte"]
+    },
+    "measure_definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "enum": ["persons", "jobs", "fte"]
+    },
+    "population_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_scope": {
+      "enum": ["aggregate", "unit_record"]
+    },
+    "entity_id": {
+      "type": ["string", "null"]
+    },
+    "observation_status": {
+      "enum": ["observed", "estimated", "suppressed", "missing"]
+    },
+    "value": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "source_note": {
+      "type": "string"
+    },
+    "additivity": {
+      "enum": ["exclusive_partition", "nonexclusive", "unknown"]
+    }
+  },
+  "$id": "urn:ai-index-fryslan:regional-employment:v1",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "statistical_unit": {
+            "enum": ["enterprise", "legal_unit"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "establishment_role": {
+            "const": "not_applicable"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "statistical_unit": {
+            "const": "establishment"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "establishment_role": {
+            "not": {
+              "const": "not_applicable"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_scope": {
+            "const": "unit_record"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entity_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "entity_id": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observation_status": {
+            "enum": ["missing", "suppressed"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "measure": {
+            "const": "employed_persons"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "const": "persons"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "measure": {
+            "const": "employees"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "const": "persons"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "measure": {
+            "const": "jobs"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "const": "jobs"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "measure": {
+            "const": "fte"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "const": "fte"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "sbi_level": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sbi_code": {
+            "pattern": "^[A-V]$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "sbi_level": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sbi_code": {
+            "pattern": "^[0-9]{2}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "sbi_level": {
+            "const": 3
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sbi_code": {
+            "pattern": "^[0-9]{3}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "sbi_level": {
+            "const": 4
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sbi_code": {
+            "pattern": "^[0-9]{4}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "sbi_level": {
+            "const": 5
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sbi_code": {
+            "pattern": "^[0-9]{5}$"
+          }
+        }
+      }
+    }
+  ]
+}

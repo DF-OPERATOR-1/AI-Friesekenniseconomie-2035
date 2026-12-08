@@ -1,3 +1,5 @@
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -6,25 +8,43 @@ const cache = new URL('../node_modules/.cache/scenario-tests/', import.meta.url)
 await fs.mkdir(cache, { recursive: true });
 for (const name of [
   'scenario2035',
+  'restStudents2035',
+  'graduateScenario',
   'scenarioLabour',
+  'scenarioAvailability',
+  'employmentEligibility',
+  'sectorTrend',
+  'sectorTotals',
+  'ScenarioResults',
+  'EducationInfo',
+  'ScenarioEmploymentChart',
   'scenarioPresentation',
   'educationTrendData',
   'educationPathways',
   'perceptualSelection',
 ]) {
   const source = await fs.readFile(
-    new URL(`../src/components/${name}.ts`, import.meta.url),
+    new URL(
+      `../src/components/${name}.${['ScenarioResults', 'ScenarioEmploymentChart', 'EducationInfo'].includes(name) ? 'tsx' : 'ts'}`,
+      import.meta.url,
+    ),
     'utf8',
   );
   const output = ts
     .transpileModule(source, {
-      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+      compilerOptions: {
+        module: ts.ModuleKind.ESNext,
+        target: ts.ScriptTarget.ES2022,
+        jsx: ts.JsxEmit.ReactJSX,
+      },
     })
     .outputText.replace(/from '\.\/(\w+)'/g, "from './$1.mjs'");
   await fs.writeFile(new URL(`${name}.mjs`, cache), output);
 }
 const m = await import(new URL('scenario2035.mjs', cache));
 const labourData = await import(new URL('scenarioLabour.mjs', cache));
+const sectorTotals = await import(new URL('sectorTotals.mjs', cache));
+const { ScenarioResults } = await import(new URL('ScenarioResults.mjs', cache));
 const presentation = await import(new URL('scenarioPresentation.mjs', cache));
 const base = { year: 2024, lower: 100, upper: 104 };
 const extra = {
@@ -862,4 +882,1053 @@ test('Dutch count input displays grouping and keeps raw numbers, emptiness and v
     m.parseAssumption(presentation.normalizeScenarioCountInput('10.000')),
     10000,
   );
+});
+
+test('ISCO 2149 includes national-only courses and their exact external DUO counts', async () => {
+  const { courses: local } = JSON.parse(
+    await fs.readFile(
+      new URL('../public/data/atlas/opleidingen.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const { courses: national } = JSON.parse(
+    await fs.readFile(
+      new URL(
+        '../public/data/atlas/scenario_opleidingen_landelijk.json',
+        import.meta.url,
+      ),
+      'utf8',
+    ),
+  );
+  const rest = JSON.parse(
+    await fs.readFile(
+      new URL('../public/data/atlas/restgroep_studenten.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const students = await import(new URL('restStudents2035.mjs', cache));
+  const linked = m.linkedScenarioCourses(local, national, '2149');
+  const external = linked.filter((course) => !course.localYear);
+  assert.ok(external.length > 100);
+  const engineering = external.find(
+    (course) => course.code === '30107' && course.type === 'hbo',
+  );
+  assert.ok(engineering);
+  const baseline = students.restCourseBaseline(rest, engineering);
+  assert.ok(baseline && baseline.upper > 0);
+  const expected = rest.levels.hbo.courses.find((course) => course.code === '30107')
+    .years['2025'];
+  assert.deepEqual(baseline, {
+    year: 2025,
+    lower: expected.lower,
+    upper: expected.upper,
+  });
+  const forecast = students.projectRestStudents(baseline, 0, 10).at(-1);
+  assert.equal(forecast.potential.upper, (baseline.upper * 10) / 100);
+});
+
+test('a national-only occupational route is available without inventing a local course page', () => {
+  const courses = [
+    {
+      code: '30107',
+      education_type: 'hbo',
+      name: 'Engineering',
+      years: {},
+      occupations: [{ code: '2149', kind: 'DIRECT' }],
+    },
+  ];
+  const profile = { isco_code: '2149' };
+  assert.equal(m.availableScenarioProfiles([profile], [], courses).length, 1);
+  assert.equal(m.linkedScenarioCourses([], courses, '2149')[0].localYear, undefined);
+});
+
+test('national mbo codes in one local code family are counted once', () => {
+  const resident = {
+    code: 'new',
+    countCodes: ['old', 'new'],
+    education_type: 'mbo',
+    years: { 2025: { levels: ['4'] } },
+    occupations: [{ code: '2149', kind: 'VOORSTEL' }],
+  };
+  const national = ['old', 'new'].map((code) => ({
+    code,
+    education_type: 'mbo',
+    years: {},
+    occupations: [{ code: '2149', kind: 'VOORSTEL' }],
+  }));
+  const linked = m.linkedScenarioCourses([resident], national, '2149');
+  assert.equal(linked.length, 1);
+  assert.deepEqual(linked[0].countCodes, ['old', 'new']);
+});
+
+test('local and external graduate cohorts produce one annual inflow without student stock', async () => {
+  const { projectGraduateScope } = await import(new URL('graduateScenario.mjs', cache));
+  const local = projectGraduateScope({ year: 2024, lower: 100, upper: 100 }, 0, 50, 80);
+  const external = projectGraduateScope(
+    { year: 2024, lower: 200, upper: 200 },
+    0,
+    50,
+    10,
+  );
+  const combined = m.aggregateProjections([local, external]);
+  assert.equal(combined.at(-1).inflow.lower, 50);
+  assert.equal(m.addIntervals(combined.map((row) => row.inflow)).lower, 550);
+  assert.equal(
+    projectGraduateScope({ year: 2025, lower: 0, upper: 0 }, null, 100, 100).at(-1)
+      .inflow.upper,
+    0,
+  );
+  assert.equal(
+    projectGraduateScope({ year: 2024, lower: 200, upper: 200 }, null, 100, 0).at(-1)
+      .inflow.upper,
+    0,
+  );
+  assert.equal(projectGraduateScope(null, 0, 100, 0), null);
+  assert.equal(
+    projectGraduateScope({ year: 2024, lower: 100, upper: 100 }, 10, 100, 100).at(-1)
+      .inflow.lower,
+    100 * 1.1 ** 11,
+  );
+});
+
+test('only a source-linked course can count; candidate relations require explicit selection', () => {
+  const course = { key: 'hbo:1', kind: 'DIRECT', occupations: ['2165'] };
+  assert.equal(m.scenarioCourseIncluded(course, '2165', {}), true);
+  assert.equal(
+    m.scenarioCourseIncluded(course, '2149', { '2149:hbo:1': false }),
+    false,
+  );
+  const candidate = { ...course, kind: 'KANDIDAAT' };
+  assert.equal(m.scenarioCourseIncluded(candidate, '2165', {}), false);
+  assert.equal(
+    m.scenarioCourseIncluded(candidate, '2165', { '2165:hbo:1': false }),
+    true,
+  );
+  assert.equal(m.scenarioCourseIncluded(course, '2165', { '2165:hbo:1': true }), false);
+  assert.equal(
+    m.scenarioCourseIncluded({ ...course, kind: 'VOORSTEL' }, '2165', {}),
+    false,
+  );
+});
+
+test('strict scenario selection removes candidate courses and candidate allocation routes completely', () => {
+  const national = [
+    {
+      code: '1',
+      education_type: 'hbo',
+      years: {},
+      occupations: [
+        { code: '2165', kind: 'DIRECT' },
+        { code: '2149', kind: 'KANDIDAAT' },
+      ],
+    },
+    {
+      code: '2',
+      education_type: 'hbo',
+      years: {},
+      occupations: [{ code: '2165', kind: 'KANDIDAAT' }],
+    },
+    {
+      code: '3',
+      education_type: 'mbo',
+      years: {},
+      occupations: [{ code: '2165', kind: 'VOORSTEL' }],
+    },
+  ];
+  const courses = m.linkedScenarioCourses([], national, '2165', true);
+  assert.equal(courses.length, 1);
+  assert.equal(courses[0].code, '1');
+  assert.deepEqual(courses[0].occupations, ['2165']);
+  assert.equal(m.courseAllocation(courses[0], '2165', {}).value, 100);
+  assert.equal(m.linkedScenarioCourses([], national, '2149', true).length, 0);
+  assert.equal(
+    m.availableScenarioProfiles([{ isco_code: '2149' }], [], national).length,
+    0,
+  );
+});
+
+test('a compatibility relation supplies no measured occupation share, even with only one linked profession', () => {
+  const course = { key: 'hbo:1', occupations: ['2165'] };
+  assert.equal(m.courseAllocation(course, '2165', {}, true).value, null);
+  assert.equal(
+    m.courseAllocation(course, '2165', { 'hbo:1': { 2165: '40' } }, true).value,
+    40,
+  );
+  assert.equal(
+    m.courseAllocation(course, '2165', { 'hbo:1': { 2165: '0' } }, true).value,
+    0,
+  );
+  const multiple = { ...course, occupations: ['2165', '2149'] };
+  assert.equal(
+    m.courseAllocation(multiple, '2149', { 'hbo:1': { 2165: '40' } }, true).value,
+    null,
+  );
+  assert.ok(
+    m.courseAllocation(multiple, '2149', { 'hbo:1': { 2165: '80', 2149: '30' } }, true)
+      .error,
+  );
+});
+
+test('agreed default scenario combines direct route allocation, 70% retention and 0% attraction', async () => {
+  const { projectGraduateScope } = await import(new URL('graduateScenario.mjs', cache));
+  const course = { key: 'hbo:test', occupations: ['2165', '2149'] };
+  const allocation = m.courseAllocation(course, '2165', {}).value;
+  const local = projectGraduateScope(
+    { year: 2024, lower: 100, upper: 100 },
+    0,
+    allocation,
+    m.SCENARIO_DEFAULTS.stayShare,
+  );
+  const external = projectGraduateScope(
+    { year: 2024, lower: 200, upper: 200 },
+    0,
+    allocation,
+    m.SCENARIO_DEFAULTS.arrivalShare,
+  );
+  assert.equal(m.aggregateProjections([local, external]).at(-1).inflow.lower, 35);
+  assert.equal(m.SCENARIO_DEFAULTS.arrivalShare, 0);
+  assert.equal(external.at(-1).inflow.upper, 0);
+  const custom = m.courseAllocation(course, '2165', {
+    'hbo:test': { 2165: '60' },
+  }).value;
+  assert.equal(custom, 60);
+  assert.equal(
+    m.courseAllocation(course, '2149', { 'hbo:test': { 2165: '60' } }).value,
+    40,
+  );
+});
+
+test('scenario enables existing mbo routes while excluding candidate relations', () => {
+  const national = [
+    {
+      code: '1',
+      education_type: 'mbo',
+      years: {},
+      occupations: [{ code: '7212', kind: 'VOORSTEL' }],
+    },
+    {
+      code: '2',
+      education_type: 'hbo',
+      years: {},
+      occupations: [{ code: '7212', kind: 'KANDIDAAT' }],
+    },
+    {
+      code: '3',
+      education_type: 'wo',
+      years: {},
+      occupations: [{ code: '7212', kind: 'DIRECT' }],
+    },
+    {
+      code: '4',
+      education_type: 'mbo',
+      years: {},
+      occupations: [{ code: '7212', kind: 'KANDIDAAT' }],
+    },
+  ];
+  const courses = m.linkedScenarioCourses([], national, '7212', true, true);
+  assert.deepEqual(
+    courses.map((c) => c.code),
+    ['1', '3'],
+  );
+  assert.equal(courses[0].kind, 'VOORSTEL');
+  assert.equal(m.scenarioCourseIncluded(courses[0], '7212', {}), true);
+  assert.equal(
+    m.scenarioCourseIncluded(courses[0], '7212', { [`7212:${courses[0].key}`]: true }),
+    false,
+  );
+  assert.equal(
+    m.availableScenarioProfiles([{ isco_code: '7212' }], [], [national[0]]).length,
+    1,
+  );
+});
+
+test('microCBS requires an explicit occupation share and preserves sector uncertainty', () => {
+  const stock = {
+    year: 2025,
+    source_code: '62090',
+    original_codes: ['62090'],
+    count: null,
+    ages: {
+      '<20': { value: null, display: '<10' },
+      '20-40': { value: 103 },
+      '40-65': { value: 135 },
+      '65+': { value: null, display: '<10' },
+    },
+  };
+  const outflow = { original_codes: ['62090'], outflow: { value: 40, display: '40' } };
+  assert.equal(labourData.sectorLabourEstimate({ stock, outflow }, null), null);
+  assert.equal(labourData.sectorLabourEstimate({ stock, outflow }, 101), null);
+  assert.equal(
+    labourData.sectorLabourEstimate({ stock: { ...stock, year: 2024 }, outflow }, 25),
+    null,
+  );
+  const result = labourData.sectorLabourEstimate({ stock, outflow }, 25);
+  assert.deepEqual(result, {
+    stock: { lower: 59.5, upper: 64 },
+    outflow: { lower: 10, upper: 10 },
+    demand: { lower: 10, upper: 10 },
+  });
+  assert.equal(
+    labourData.sectorLabourEstimate(
+      { stock, outflow: { ...outflow, original_codes: ['62010'] } },
+      25,
+    ).demand,
+    null,
+  );
+  assert.deepEqual(labourData.sectorLabourEstimate({ stock, outflow }, 0).stock, {
+    lower: 0,
+    upper: 0,
+  });
+});
+test('replacement balance compares inflow with replacement, without subtracting outflow twice', () => {
+  const result = m.calculateReplacementMarket(
+    { lower: 240, upper: 250 },
+    { lower: 40, upper: 50 },
+    { lower: 45, upper: 45 },
+    5,
+    0,
+  );
+  assert.deepEqual(result.supply, { lower: 45, upper: 45 });
+  assert.deepEqual(result.demandRange, { lower: 40, upper: 50 });
+  assert.deepEqual(result.gap, { lower: -5, upper: 5 });
+  assert.equal(result.balance, 'uncertain');
+  assert.equal(result.replacementOnly, true);
+  assert.equal(result.stableDemand, false);
+  assert.equal(
+    m.calculateReplacementMarket(
+      { lower: 240, upper: 250 },
+      { lower: 40, upper: 50 },
+      { lower: 5, upper: 10 },
+      5,
+      0,
+    ).balance,
+    'shortage',
+  );
+  assert.equal(
+    m.calculateReplacementMarket(
+      { lower: 240, upper: 250 },
+      { lower: 40, upper: 50 },
+      { lower: 80, upper: 90 },
+      5,
+      0,
+    ).balance,
+    'surplus',
+  );
+  assert.equal(
+    m.calculateReplacementMarket(
+      { lower: 240, upper: 250 },
+      null,
+      { lower: 5, upper: 10 },
+      5,
+      0,
+    ),
+    null,
+  );
+  assert.equal(
+    m.calculateReplacementMarket(
+      { lower: 10, upper: 10 },
+      { lower: 11, upper: 11 },
+      { lower: 5, upper: 10 },
+      5,
+      0,
+    ),
+    null,
+  );
+});
+
+test('bronwerkgelegenheid en uitstroom sluiten aan op de vijf scenario’s met expliciete groeiaanname', () => {
+  const stock = { lower: 1000, upper: 1000 },
+    outflow = { lower: 100, upper: 100 },
+    inflow = { lower: 100, upper: 100 };
+  const stable = m.calculateScenarioMarket(stock, outflow, inflow, 0, 5, 0);
+  assert.deepEqual(stable.supply, { lower: 1000, upper: 1000 });
+  assert.deepEqual(stable.demandRange, stock);
+  assert.deepEqual(stable.gap, { lower: 0, upper: 0 });
+  assert.equal(stable.stableDemand, true);
+  assert.equal(
+    m.selectScenarios(stable, high, { lower: 10, upper: 10 }, extra).main.id,
+    3,
+  );
+  const growing = m.calculateScenarioMarket(stock, outflow, inflow, 20, 5, 0);
+  assert.equal(growing.balance, 'shortage');
+  assert.equal(
+    m.selectScenarios(growing, high, { lower: 10, upper: 10 }, extra).main.id,
+    2,
+  );
+  const shrinking = m.calculateScenarioMarket(stock, outflow, inflow, -20, 5, 0);
+  assert.equal(shrinking.balance, 'surplus');
+  assert.equal(
+    m.selectScenarios(shrinking, high, { lower: 10, upper: 10 }, extra).main.id,
+    1,
+  );
+  assert.ok(
+    m
+      .selectScenarios(
+        stable,
+        high,
+        { lower: 10, upper: 10 },
+        { ...extra, juniorAutomation: true },
+      )
+      .additional.some((scenario) => scenario.id === 4),
+  );
+  assert.ok(
+    m
+      .selectScenarios(
+        shrinking,
+        high,
+        { lower: 10, upper: 10 },
+        { ...extra, relatedConfirmed: true },
+      )
+      .additional.some((scenario) => scenario.id === 5),
+  );
+});
+test('scenario balance preserves the shared startpopulation in supply and demand', () => {
+  const result = m.calculateScenarioMarket(
+    { lower: 1000, upper: 1200 },
+    { lower: 100, upper: 110 },
+    { lower: 100, upper: 110 },
+    0,
+    5,
+    0,
+  );
+  assert.deepEqual(result.supply, { lower: 990, upper: 1210 });
+  assert.deepEqual(result.demandRange, { lower: 1000, upper: 1200 });
+  assert.deepEqual(result.gap, { lower: -10, upper: 10 });
+  assert.equal(result.balance, 'balanced');
+  assert.equal(
+    m.calculateScenarioMarket(
+      { lower: 10, upper: 10 },
+      { lower: 11, upper: 11 },
+      { lower: 0, upper: 0 },
+      0,
+      5,
+      0,
+    ),
+    null,
+  );
+  assert.equal(
+    m.calculateScenarioMarket(
+      null,
+      { lower: 1, upper: 1 },
+      { lower: 0, upper: 0 },
+      0,
+      5,
+      0,
+    ),
+    null,
+  );
+  assert.equal(
+    m.calculateScenarioMarket(
+      { lower: 10, upper: 10 },
+      { lower: 1, upper: 1 },
+      { lower: 0, upper: 0 },
+      101,
+      5,
+      0,
+    ),
+    null,
+  );
+});
+
+test('wijzigingen in gezamenlijke SBI-selectie werken door in alle vijf scenario’s', () => {
+  const stock = [
+    { original_codes: ['62010'], count: 500 },
+    { original_codes: ['62020'], count: 500 },
+  ];
+  const outflow = [
+    { original_codes: ['62010'], outflow: { value: 50 } },
+    { original_codes: ['62020'], outflow: { value: 50 } },
+  ];
+  const all = sectorTotals.allocateSectorTotals(
+    sectorTotals.selectedSectorTotals(stock, outflow),
+    50,
+  );
+  const one = sectorTotals.allocateSectorTotals(
+    sectorTotals.selectedSectorTotals([stock[0]], outflow),
+    50,
+  );
+  assert.deepEqual(all, {
+    stock: { lower: 500, upper: 500 },
+    outflow: { lower: 50, upper: 50 },
+  });
+  assert.deepEqual(one, {
+    stock: { lower: 250, upper: 250 },
+    outflow: { lower: 25, upper: 25 },
+  });
+  const calculate = (input, growth = 0) =>
+    m.calculateScenarioMarket(
+      input.stock,
+      input.outflow,
+      { lower: 50, upper: 50 },
+      growth,
+      5,
+      0,
+    );
+  const result = (market, patch = {}) =>
+    m.selectScenarios(market, high, { lower: 5, upper: 5 }, { ...extra, ...patch });
+  assert.equal(result(calculate(all)).main.id, 3);
+  assert.equal(result(calculate(one)).main.id, 1);
+  assert.equal(result(calculate(all, 100)).main.id, 2);
+  assert.ok(
+    result(calculate(all), { juniorAutomation: true }).additional.some(
+      (scenario) => scenario.id === 4,
+    ),
+  );
+  assert.ok(
+    result(calculate(one), { relatedConfirmed: true }).additional.some(
+      (scenario) => scenario.id === 5,
+    ),
+  );
+  assert.equal(
+    sectorTotals.allocateSectorTotals(
+      sectorTotals.selectedSectorTotals(stock, outflow),
+      null,
+    ),
+    null,
+  );
+  const missing = sectorTotals.allocateSectorTotals(
+    sectorTotals.selectedSectorTotals(stock, [outflow[0]]),
+    50,
+  );
+  assert.equal(missing.outflow, null);
+  assert.equal(
+    m.calculateScenarioMarket(
+      missing.stock,
+      missing.outflow,
+      { lower: 50, upper: 50 },
+      0,
+      5,
+      0,
+    ),
+    null,
+  );
+});
+test('scenarioresultaten tonen hoofdscenario, aanvullende scenario’s en ontbrekende invoer', () => {
+  const market = m.calculateScenarioMarket(
+    { lower: 1000, upper: 1000 },
+    { lower: 100, upper: 100 },
+    { lower: 100, upper: 100 },
+    0,
+    5,
+    0,
+  );
+  const scenarios = m.selectScenarios(
+    market,
+    high,
+    { lower: 10, upper: 10 },
+    { ...extra, juniorAutomation: true },
+  );
+  const html = renderToStaticMarkup(
+    React.createElement(ScenarioResults, { market, ai: high, scenarios, reason: '' }),
+  );
+  assert.match(
+    html,
+    /id="scenario-result-title">Transformatie zonder groot banenverlies/,
+  );
+  assert.match(html, /Aanvullend: De startersparadox/);
+  assert.match(html, /Wat betekenen deze ontwikkelingen voor het beroep/);
+  assert.match(html, /class="scenario-result-callout"/);
+  assert.match(html, /Bronnen en methodologische toelichting/);
+  assert.ok(
+    html.indexOf('scenario-result-callout') < html.indexOf('scenario-balance-summary'),
+  );
+  assert.ok(html.indexOf('scenario-result-notes') > html.indexOf('Wat kun je doen?'));
+
+  assert.match(html, /Alle vijf scenario’s en voorwaarden/);
+  assert.match(html, /Werkenden beschikbaar in 2035/);
+  const empty = renderToStaticMarkup(
+    React.createElement(ScenarioResults, {
+      market: null,
+      ai: high,
+      scenarios: null,
+      reason: 'Vul eerst het beroepsaandeel in.',
+    }),
+  );
+  assert.match(empty, /Vul eerst het beroepsaandeel in/);
+  assert.match(empty, /id="scenario-result-title">Nog niet berekend/);
+});
+
+test('SBI-trend telt alleen identieke bronpopulaties op en bewaart ontbrekende jaren', async () => {
+  const { selectedSectorTrend, sectorAnnualGrowth } = await import(
+    new URL('sectorTrend.mjs', cache)
+  );
+  const record = (year, codes, count) => ({ year, original_codes: codes, count });
+  const selected = [record(2025, ['01110'], 120), record(2025, ['01120', '01130'], 60)];
+  const history = [
+    record(2023, ['01110'], 100),
+    record(2023, ['01130', '01120'], 50),
+    record(2024, ['01110'], 110),
+    record(2024, ['01120'], 55),
+    ...selected,
+  ];
+  const points = selectedSectorTrend(selected, history);
+  assert.deepEqual(points, [
+    { year: 2023, stock: { lower: 150, upper: 150 } },
+    { year: 2024, stock: null },
+    { year: 2025, stock: { lower: 180, upper: 180 } },
+  ]);
+  assert.ok(
+    Math.abs(sectorAnnualGrowth(points).value - (Math.sqrt(1.2) - 1) * 100) < 1e-10,
+  );
+  assert.equal(
+    selectedSectorTrend(selected, [...history, record(2025, ['01110'], 120)]).at(-1)
+      .stock,
+    null,
+  );
+  assert.equal(selectedSectorTrend([], history)[0].stock, null);
+  assert.equal(
+    sectorAnnualGrowth([{ year: 2025, stock: { lower: 0, upper: 9 } }]),
+    null,
+  );
+});
+test('historische groei gebruikt bandbreedtes zonder nulvoorraden als groei te interpreteren', async () => {
+  const { sectorAnnualGrowth, projectedSectorTrend } = await import(
+    new URL('sectorTrend.mjs', cache)
+  );
+  const trend = sectorAnnualGrowth([
+    { year: 2020, stock: { lower: 90, upper: 100 } },
+    { year: 2025, stock: { lower: 100, upper: 120 } },
+  ]);
+  assert.equal(trend.lower, 0);
+  assert.ok(trend.value > 0 && trend.value < trend.upper);
+  assert.equal(
+    sectorAnnualGrowth([
+      { year: 2020, stock: { lower: 0, upper: 9 } },
+      { year: 2025, stock: { lower: 100, upper: 120 } },
+    ]),
+    null,
+  );
+  assert.equal(
+    projectedSectorTrend({ lower: 100, upper: 110 }, 0).at(-1).stock.upper,
+    110,
+  );
+  assert.deepEqual(projectedSectorTrend(null, 2), []);
+});
+test('jaarlijkse groei wordt tien keer samengesteld en uitstroom eenmaal van beroepsvoorraad afgetrokken', async () => {
+  const { projectedSectorTrend } = await import(new URL('sectorTrend.mjs', cache));
+  const stock = { lower: 1000, upper: 1100 },
+    outflow = { lower: 100, upper: 109 },
+    inflow = { lower: 200, upper: 220 };
+  for (const rate of [-2, 0, 2, 10]) {
+    const result = m.calculateScenarioMarket(
+      stock,
+      outflow,
+      inflow,
+      rate,
+      5,
+      0,
+      'annual',
+    );
+    assert.ok(result);
+    assert.deepEqual(result.supply, { lower: 1091, upper: 1220 });
+    assert.ok(
+      Math.abs(result.demandRange.lower - 1000 * (1 + rate / 100) ** 10) < 1e-8,
+    );
+    assert.deepEqual(
+      projectedSectorTrend(stock, rate).at(-1).stock,
+      result.demandRange,
+    );
+  }
+  const allocated = sectorTotals.allocateSectorTotals({ stock, outflow }, 25);
+  const result = m.calculateScenarioMarket(
+    allocated.stock,
+    allocated.outflow,
+    inflow,
+    2,
+    5,
+    0,
+    'annual',
+  );
+  assert.equal(result.outflow, 25);
+  assert.equal(result.supply.lower, 250 - 109 * 0.25 + 200);
+  assert.ok(Math.abs(result.demand - 250 * 1.02 ** 10) < 1e-8);
+});
+
+test('ontbrekende SBI-uitstroom kan met eigen invoer worden aangevuld zonder bronbandbreedtes te overschrijven', () => {
+  const totals = { stock: { lower: 1000, upper: 1009 }, outflow: null };
+  assert.deepEqual(sectorTotals.completeScenarioSectorTotals(totals, {}), totals);
+  for (const value of ['', ' ', '-1', 'NaN', 'Infinity', '1e3', '10abc'])
+    assert.equal(
+      sectorTotals.completeScenarioSectorTotals(totals, { outflow: value }).outflow,
+      null,
+    );
+  assert.deepEqual(
+    sectorTotals.completeScenarioSectorTotals(totals, { outflow: '0' }).outflow,
+    { lower: 0, upper: 0 },
+  );
+  const completed = sectorTotals.completeScenarioSectorTotals(totals, {
+    outflow: '100,5',
+  });
+  assert.deepEqual(completed, {
+    stock: totals.stock,
+    outflow: { lower: 100.5, upper: 100.5 },
+  });
+  assert.equal(totals.outflow, null);
+  const actual = { stock: totals.stock, outflow: { lower: 100, upper: 109 } };
+  assert.deepEqual(
+    sectorTotals.completeScenarioSectorTotals(actual, { outflow: '900' }),
+    actual,
+  );
+});
+
+test('eigen uitstroom bij ontbrekende brondekking herstelt alle vijf scenario’s met hetzelfde beroepsaandeel', () => {
+  const source = { stock: { lower: 1000, upper: 1000 }, outflow: null };
+  const resolved = sectorTotals.completeScenarioSectorTotals(source, {
+    outflow: '100',
+  });
+  const allocated = sectorTotals.allocateSectorTotals(resolved, 50);
+  assert.deepEqual(allocated, {
+    stock: { lower: 500, upper: 500 },
+    outflow: { lower: 50, upper: 50 },
+  });
+  const calculate = (inflow, growth = 0) =>
+    m.calculateScenarioMarket(
+      allocated.stock,
+      allocated.outflow,
+      { lower: inflow, upper: inflow },
+      growth,
+      5,
+      0,
+      'annual',
+    );
+  const select = (market, patch = {}) =>
+    m.selectScenarios(market, high, { lower: 5, upper: 5 }, { ...extra, ...patch });
+  assert.equal(select(calculate(200)).main.id, 1);
+  assert.equal(select(calculate(50, 10)).main.id, 2);
+  assert.equal(select(calculate(50)).main.id, 3);
+  assert.ok(
+    select(calculate(50), { juniorAutomation: true }).additional.some(
+      (row) => row.id === 4,
+    ),
+  );
+  assert.ok(
+    select(calculate(200), { relatedConfirmed: true }).additional.some(
+      (row) => row.id === 5,
+    ),
+  );
+  const market = calculate(50);
+  const scenarios = select(market);
+  const html = renderToStaticMarkup(
+    React.createElement(ScenarioResults, {
+      market,
+      ai: high,
+      scenarios,
+      reason: '',
+      ownOutflow: true,
+    }),
+  );
+  assert.match(html, /De uitstroom is je eigen raming/);
+  assert.doesNotMatch(html, /Nog niet berekend/);
+});
+
+test('de eerder blokkerende selectie uit de werkelijke CSV-bron blijft berekenbaar met een eigen uitstroomraming', async () => {
+  const data = JSON.parse(
+    await fs.readFile(
+      new URL('../public/data/atlas/microcbs_werkgelegenheid.json', import.meta.url),
+    ),
+  );
+  const stock = data.records.filter((row) => row.year === 2025);
+  const outflow = data.records.filter((row) => row.outflow);
+  const row = stock.find(
+    (row) => sectorTotals.selectedSectorTotals([row], outflow).outflow === null,
+  );
+  assert.ok(row, 'De bron bevat populaties met onvolledige uitstroomdekking');
+  const source = sectorTotals.selectedSectorTotals([row], outflow);
+  assert.equal(source.outflow, null);
+  const completed = sectorTotals.completeScenarioSectorTotals(source, {
+    outflow: String(Math.floor(source.stock.lower / 10)),
+  });
+  const input = sectorTotals.allocateSectorTotals(completed, 25);
+  assert.ok(
+    m.calculateScenarioMarket(
+      input.stock,
+      input.outflow,
+      { lower: 10, upper: 19 },
+      0,
+      5,
+      0,
+      'annual',
+    ),
+  );
+  assert.deepEqual(completed.stock, source.stock);
+  assert.equal(source.outflow, null);
+});
+
+test('een ontbrekende opleidingsbijdrage blokkeert de zichtbare instroom niet voor de scenariobalans', () => {
+  const projection = Array.from({ length: m.END_YEAR - m.START_YEAR + 1 }, (_, i) => ({
+    year: m.START_YEAR + i,
+    graduates: { lower: 10, upper: 19 },
+    inflow: { lower: 5, upper: 9 },
+  }));
+  const input = m.scenarioInflowTotals([
+    { included: true, projection, projectionComplete: true },
+    { included: true, projection: null, projectionComplete: false },
+    { included: false, projection: null, projectionComplete: false },
+  ]);
+  assert.deepEqual(input.points, m.aggregateProjections([projection]));
+  assert.deepEqual(input.cumulative, { lower: 55, upper: 99 });
+  assert.equal(input.missingCount, 1);
+  const market = m.calculateScenarioMarket(
+    { lower: 500, upper: 509 },
+    { lower: 150, upper: 159 },
+    input.cumulative,
+    0,
+    5,
+    0,
+    'annual',
+  );
+  assert.ok(market);
+  const scenarios = m.selectScenarios(market, high, input.points.at(-1).inflow, extra);
+  assert.equal(scenarios.main.id, 2);
+  const html = renderToStaticMarkup(
+    React.createElement(ScenarioResults, {
+      market,
+      ai: high,
+      scenarios,
+      reason: '',
+      missingInflowCount: input.missingCount,
+    }),
+  );
+  assert.match(html, /Bij 1 opleiding ontbreken/);
+  assert.doesNotMatch(html, /Nog niet berekend/);
+  assert.equal(
+    m.scenarioInflowTotals([
+      { included: true, projection: null, projectionComplete: false },
+    ]).cumulative,
+    null,
+  );
+});
+
+test('uitstroombalken tonen 2025 en 2035 per SBI met hetzelfde beroepsaandeel als de KPI’s', async () => {
+  const row = {
+    id: 'software',
+    source_code: '62010',
+    original_codes: ['62010'],
+    label: 'Software',
+    count: 100,
+  };
+  const outflow = [{ original_codes: ['62010'], outflow: { value: 20 } }];
+  const [bar] = sectorTotals.sectorOutflowBars([row], outflow, 25);
+  assert.deepEqual(bar.stock, { lower: 25, upper: 25 });
+  assert.deepEqual(bar.outflow, { lower: 5, upper: 5 });
+  assert.deepEqual(bar.percentage, { lower: 20, upper: 20 });
+  const { ScenarioEmploymentChart } = await import(
+    new URL('ScenarioEmploymentChart.mjs', cache)
+  );
+  const html = renderToStaticMarkup(
+    React.createElement(ScenarioEmploymentChart, {
+      rows: [row],
+      allOutflow: outflow,
+      professionShare: 25,
+      total: { stock: bar.stock, outflow: bar.outflow },
+    }),
+  );
+  assert.match(html, /5 uitstroom \(20%\)/);
+  assert.match(html, /25 werkenden/);
+  assert.doesNotMatch(html, /<figcaption/);
+  assert.equal(
+    renderToStaticMarkup(
+      React.createElement(ScenarioEmploymentChart, {
+        rows: [row],
+        allOutflow: outflow,
+        professionShare: null,
+        total: null,
+      }),
+    ),
+    '',
+  );
+
+  assert.doesNotMatch(html, /doorgetrokken|2026|recharts/);
+  assert.deepEqual(
+    sectorTotals.outflowPercentage(
+      { lower: 100, upper: 109 },
+      { lower: 20, upper: 29 },
+    ),
+    { lower: 2000 / 109, upper: 29 },
+  );
+  assert.equal(
+    sectorTotals.outflowPercentage({ lower: 0, upper: 0 }, { lower: 0, upper: 0 }),
+    null,
+  );
+  assert.equal(
+    sectorTotals.outflowPercentage({ lower: 10, upper: 10 }, { lower: 20, upper: 20 }),
+    null,
+  );
+  assert.equal(sectorTotals.sectorOutflowBars([row], outflow, null)[0].stock, null);
+});
+
+test('een samengevoegde of eigen uitstroomraming wordt niet als afzonderlijke SBI-uitstroom getekend', async () => {
+  const rows = [
+    {
+      id: 'a',
+      source_code: '62010',
+      original_codes: ['62010'],
+      label: 'Software',
+      count: 100,
+    },
+    {
+      id: 'b',
+      source_code: '62020',
+      original_codes: ['62020'],
+      label: 'Advies',
+      count: 100,
+    },
+  ];
+  const outflow = [{ original_codes: ['62010', '62020'], outflow: { value: 20 } }];
+  const bars = sectorTotals.sectorOutflowBars(rows, outflow, 50);
+  assert.ok(bars.every((bar) => bar.outflow === null && bar.percentage === null));
+  const { ScenarioEmploymentChart } = await import(
+    new URL('ScenarioEmploymentChart.mjs', cache)
+  );
+  const html = renderToStaticMarkup(
+    React.createElement(ScenarioEmploymentChart, {
+      rows,
+      allOutflow: [],
+      professionShare: 50,
+      total: { stock: { lower: 100, upper: 100 }, outflow: { lower: 10, upper: 10 } },
+      ownOutflow: true,
+    }),
+  );
+  assert.equal((html.match(/Uitstroom niet beschikbaar/g) ?? []).length, 2);
+  assert.match(html, /De eigen uitstroomraming staat alleen bij het totaal/);
+  assert.match(html, /10 uitstroom \(10%\)/);
+});
+
+test('KPI start met de bronstand en schakelt alleen bij eigen groei naar de raming voor 2035', () => {
+  const stock = { lower: 100, upper: 109 };
+  assert.deepEqual(sectorTotals.scenarioStockKpi(stock, ''), {
+    label: 'Werkenden in 2025',
+    value: stock,
+  });
+  const projected = sectorTotals.scenarioStockKpi(stock, '10');
+  assert.equal(projected.label, 'Geraamde werkenden in 2035');
+  assert.equal(projected.value.lower, 100 * 1.1 ** 10);
+  assert.equal(projected.value.upper, 109 * 1.1 ** 10);
+  assert.deepEqual(sectorTotals.scenarioStockKpi(stock, '0').value, stock);
+  for (const growth of ['-101', '101', 'NaN', ' '])
+    assert.equal(sectorTotals.scenarioStockKpi(stock, growth).value, null);
+  assert.deepEqual(stock, { lower: 100, upper: 109 });
+});
+
+test('gecontroleerde mbo-koppelingen blijven standaard actief in de scenario’s', () => {
+  const course = {
+    key: 'mbo:27145',
+    code: '27145',
+    name: 'Mbo-Verpleegkundige',
+    type: 'mbo',
+    kind: 'INHOUDELIJK',
+    occupations: ['3221'],
+    years: {},
+  };
+  const routes = m.linkedScenarioCourses(
+    [],
+    [
+      {
+        code: '27145',
+        education_type: 'mbo',
+        name: 'Mbo-Verpleegkundige',
+        years: {},
+        occupations: [{ code: '3221', kind: 'INHOUDELIJK' }],
+      },
+    ],
+    '3221',
+    true,
+  );
+  assert.equal(routes.length, 1);
+  assert.equal(routes[0].kind, 'INHOUDELIJK');
+  assert.equal(m.scenarioCourseIncluded(course, '3221', {}), true);
+  assert.equal(
+    m.scenarioCourseIncluded(course, '3221', { '3221:mbo:27145': true }),
+    false,
+  );
+});
+
+test('beroepskeuze vereist volledige uitstroomdekking en bekende werkenden uit dezelfde bronselectie', async () => {
+  const { knownScenarioEmploymentSources } = await import(
+    new URL('sectorTotals.mjs', cache)
+  );
+  const activities = [{ code: '62', version: 'SBI 2008' }];
+  const stock = {
+    id: 'stock',
+    year: 2025,
+    codes: ['6201', '6202'],
+    original_codes: ['62010', '62020'],
+    grouped: true,
+    source_code: '62_overig',
+    count: 100,
+  };
+  const outflow = {
+    id: 'outflow',
+    codes: ['6201', '6202'],
+    original_codes: ['62010', '62020'],
+    grouped: true,
+    source_code: '62_overig',
+    outflow: { value: 20, display: '20' },
+  };
+  assert.equal(knownScenarioEmploymentSources(activities, [stock, outflow]), true);
+  assert.equal(knownScenarioEmploymentSources(activities, [stock]), false);
+  assert.equal(knownScenarioEmploymentSources(activities, [outflow]), false);
+  assert.equal(knownScenarioEmploymentSources(activities, []), false);
+  assert.equal(
+    knownScenarioEmploymentSources(activities, [
+      stock,
+      { ...outflow, outflow: { value: 101, display: '101' } },
+    ]),
+    false,
+  );
+  const partlyCovered = { ...outflow, original_codes: ['62010'], codes: ['6201'] };
+  assert.equal(
+    knownScenarioEmploymentSources(activities, [stock, partlyCovered]),
+    false,
+  );
+  assert.equal(
+    knownScenarioEmploymentSources(activities, [
+      stock,
+      { ...outflow, outflow: { value: null, display: '<10' } },
+    ]),
+    true,
+  );
+  assert.equal(
+    knownScenarioEmploymentSources(activities, [
+      stock,
+      { ...outflow, outflow: { value: 0, display: '0' } },
+    ]),
+    true,
+  );
+  assert.equal(
+    knownScenarioEmploymentSources(activities, [
+      stock,
+      { ...outflow, outflow: { value: null, display: 'onbekend' } },
+    ]),
+    false,
+  );
+  assert.equal(
+    knownScenarioEmploymentSources(
+      [{ code: '86', version: 'SBI 2008' }],
+      [stock, outflow],
+    ),
+    false,
+  );
+  assert.equal(
+    knownScenarioEmploymentSources(
+      [{ code: '62', version: 'SBI 2025' }],
+      [stock, outflow],
+    ),
+    false,
+  );
+});
+
+test('beroepskeuze vereist een berekenbare onderwijsinstroom en behoudt nul en bandbreedtes', async () => {
+  const { knownScenarioGraduateSources } = await import(
+    new URL('scenarioAvailability.mjs', cache)
+  );
+  const first = { year: 2021, lower: 10, upper: 10 };
+  const latest = { year: 2024, lower: 14, upper: 18 };
+  const outside = { year: 2024, lower: 30, upper: 34 };
+  assert.equal(knownScenarioGraduateSources(latest, first, outside, first), true);
+  assert.equal(knownScenarioGraduateSources(null, first, outside, first), false);
+  assert.equal(knownScenarioGraduateSources(latest, null, outside, first), false);
+  assert.equal(knownScenarioGraduateSources(latest, first, null, first), false);
+  const zero = { year: 2024, lower: 0, upper: 0 };
+  assert.equal(knownScenarioGraduateSources(zero, null, zero, null), true);
 });

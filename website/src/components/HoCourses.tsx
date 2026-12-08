@@ -77,9 +77,7 @@ export function HoCourseList({ courses, isco }: { courses: Course[]; isco: strin
           items.length > 0 && (
             <div key={kind}>
               <h3>
-                {kind === 'DIRECT'
-                  ? 'Directe koppelingen'
-                  : 'Afgeleide koppelingen · kandidaten'}
+                {kind === 'DIRECT' ? 'Directe koppelingen' : 'Afgeleide koppelingen'}
               </h3>
               <ul className="education-occupation-list">
                 {items.map((link) => (

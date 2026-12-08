@@ -68,6 +68,33 @@ type MapRow = {
 
 // Project the chosen existing score onto the map's horizontal coordinate.
 // The original input rows and stored scores are never modified or rescaled.
+/** De algemene blootstellingsgrafiek gebruikt dezelfde bronschaal als de kaart. */
+export function exposureChartRows<
+  T extends { raw: number | null; exposure: number | null },
+>(rows: T[]) {
+  return rows.map((row) => ({ ...row, exposure: row.raw }));
+}
+
+/** De mediaan van alle beschikbare beroepen blijft gelijk bij zoeken en sorteren. */
+export function exposureMedianScale(values: number[]) {
+  const ordered = values.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!ordered.length)
+    return { median: null, domain: [0, 1] as [number, number], ticks: [] as number[] };
+  const middle = Math.floor(ordered.length / 2);
+  const median =
+    ordered.length % 2 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) / 2;
+  const distance = Math.max(...ordered.map((value) => Math.abs(value - median))) || 1;
+  return {
+    median,
+    domain: [median - distance, median + distance] as [number, number],
+    ticks: [-1, -0.5, 0, 0.5, 1].map((position) => median + position * distance),
+  };
+}
+
+export function exposureBarRange(value: number, median: number): [number, number] {
+  return [Math.min(value, median), Math.max(value, median)];
+}
+
 export function mapExposureRows<
   T extends MapRow & { language: number | null; image: number | null },
 >(rows: T[], variant: MapExposureVariant) {

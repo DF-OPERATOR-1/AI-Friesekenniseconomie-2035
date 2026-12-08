@@ -13,6 +13,7 @@ export function Navigation({
 }) {
   const [open, setOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
   const aiMenu = useRef<HTMLDivElement>(null);
   const aiTrigger = useRef<HTMLButtonElement>(null);
   const closeMenus = () => {
@@ -38,9 +39,25 @@ export function Navigation({
       window.removeEventListener('hashchange', closeMenus);
     };
   }, [aiOpen]);
+  useEffect(() => {
+    const element = header.current;
+    if (!element) return;
+    const measure = () =>
+      document.documentElement.style.setProperty(
+        '--site-header-height',
+        `${element.getBoundingClientRect().height}px`,
+      );
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty('--site-header-height');
+    };
+  }, []);
   const { theme, toggleTheme } = useTheme();
   return (
-    <header className="site-header">
+    <header className="site-header" ref={header}>
       <div className="nav-inner">
         <a
           className="brand"

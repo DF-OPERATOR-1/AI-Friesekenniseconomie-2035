@@ -1,3 +1,4 @@
+import { ContentTabs } from '../components/ContentTabs';
 import { EducationPagination } from '../components/EducationSourceTable';
 import { useEffect, useId, useState } from 'react';
 import type {
@@ -15,6 +16,7 @@ import {
 } from './search';
 import { TopicIcon } from '../components/TopicIcon';
 import { OccupationCourses } from '../components/OccupationCourses';
+import { OccupationSectors } from '../components/OccupationSectors';
 export function useProfiles() {
   const [profiles, setProfiles] = useState<OccupationProfile[]>([]);
   const [error, setError] = useState(false);
@@ -397,15 +399,15 @@ function ScoreCard({
   const medianPosition = max === min ? 50 : ((median - min) / (max - min)) * 100;
   return (
     <article className="score-card">
-      <h3 className="score-label">{title}</h3>
-      <p className="score-number">
+      <div className="score-card-heading">
+        <h3 className="score-label">{title}</h3>
+        {value !== null && <span className="availability">{classification}</span>}
+      </div>
+      <p className={`score-number${value === null ? ' score-unavailable' : ''}`}>
         {value === null
           ? 'Niet beschikbaar'
           : value.toLocaleString('nl-NL', { maximumFractionDigits: 3 })}
       </p>
-      <span className="availability">
-        {value === null ? 'Niet beschikbaar' : classification}
-      </span>
       {value !== null && (
         <div className="profile-score-scale">
           <div
@@ -424,15 +426,22 @@ function ScoreCard({
             />
             <span style={{ left: `${position ?? 50}%` }} />
           </div>
-          <div className="profile-scale-labels">
-            <span>{min.toLocaleString('nl-NL', { maximumFractionDigits: 2 })}</span>
-            <span>{max.toLocaleString('nl-NL', { maximumFractionDigits: 2 })}</span>
+          <div className="profile-scale-annotations">
+            <div className="profile-median-label-track" aria-hidden="true">
+              <span
+                className={`profile-median-label${medianPosition < 30 ? ' near-start' : medianPosition > 70 ? ' near-end' : ''}`}
+                style={{ left: `${medianPosition}%` }}
+              >
+                Mediaan: {median.toLocaleString('nl-NL', { maximumFractionDigits: 3 })}
+              </span>
+            </div>
+            <div className="profile-scale-labels">
+              <span>{min.toLocaleString('nl-NL', { maximumFractionDigits: 2 })}</span>
+              <span>{max.toLocaleString('nl-NL', { maximumFractionDigits: 2 })}</span>
+            </div>
           </div>
         </div>
       )}
-      <p className="profile-median-value">
-        Mediaan: {median.toLocaleString('nl-NL', { maximumFractionDigits: 3 })}
-      </p>
     </article>
   );
 }
@@ -510,40 +519,51 @@ export function OccupationCategory({
   entries,
   label,
   kind = 'skills',
+  showLabel = true,
+  showToggle = true,
+  expanded: controlledExpanded,
 }: {
   entries: OccupationItem[];
   label: string;
   kind?: 'tasks' | 'skills' | 'knowledge_areas';
+  showLabel?: boolean;
+  showToggle?: boolean;
+  expanded?: boolean;
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const [localExpanded, setExpanded] = useState(false);
+  const expanded = controlledExpanded ?? localExpanded;
   const id = useId();
   const visible = expanded ? entries : entries.slice(0, 6);
   return (
     <section
       className={`occupation-item-group${kind === 'tasks' ? ' task-category-panel' : ' competency-category-panel'}`}
     >
-      <div className="skill-category-heading">
-        <h4>
-          {label} <span className="skill-count">({entries.length})</span>
-        </h4>
-        {entries.length > 6 && (
-          <button
-            type="button"
-            className="skills-toggle"
-            aria-expanded={expanded}
-            aria-controls={id}
-            onClick={() => setExpanded(!expanded)}
-          >
-            {expanded
-              ? 'Toon minder'
-              : kind === 'tasks'
-                ? 'Toon alle taken'
-                : kind === 'knowledge_areas'
-                  ? 'Toon alle kennisgebieden'
-                  : 'Toon alle vaardigheden'}
-          </button>
-        )}
-      </div>
+      {(showLabel || (showToggle && entries.length > 6)) && (
+        <div className="skill-category-heading">
+          {showLabel && (
+            <h4>
+              {label} <span className="skill-count">({entries.length})</span>
+            </h4>
+          )}
+          {showToggle && entries.length > 6 && (
+            <button
+              type="button"
+              className="skills-toggle"
+              aria-expanded={expanded}
+              aria-controls={id}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded
+                ? 'Toon minder'
+                : kind === 'tasks'
+                  ? 'Toon alle taken'
+                  : kind === 'knowledge_areas'
+                    ? 'Toon alle kennisgebieden'
+                    : 'Toon alle vaardigheden'}
+            </button>
+          )}
+        </div>
+      )}
       {kind === 'tasks' ? (
         <TaskBlocks entries={visible} id={id} />
       ) : (
@@ -577,6 +597,7 @@ function GroupedItems({
   items: OccupationItem[];
   kind: 'tasks' | 'skills' | 'knowledge_areas';
 }) {
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
   const levels =
     kind === 'tasks'
       ? ['essentieel', 'optioneel']
@@ -587,37 +608,70 @@ function GroupedItems({
       items.map((item) => item.importance).filter((level) => !levels.includes(level)),
     ),
   ];
+  const available = groups
+    .map((level) => ({
+      level,
+      entries: items.filter((item) => item.importance === level),
+      label:
+        level === 'enigszins'
+          ? 'Enigszins belangrijk'
+          : level
+            ? level.charAt(0).toUpperCase() + level.slice(1)
+            : 'Niet ingedeeld',
+    }))
+    .filter((group) => group.entries.length);
+  if (!available.length)
+    return (
+      <p>
+        {kind === 'tasks'
+          ? 'Voor dit beroep zijn nog geen taken beschikbaar.'
+          : kind === 'knowledge_areas'
+            ? 'Voor dit beroep zijn nog geen kennisgebieden beschikbaar.'
+            : 'Voor dit beroep zijn nog geen vaardigheden beschikbaar.'}
+      </p>
+    );
   return (
-    <div className={kind !== 'tasks' ? 'skills-categories' : 'task-categories'}>
-      {items.length ? (
-        groups.map((level) => {
-          const entries = items.filter((item) => item.importance === level);
-          if (!entries.length) return null;
-          const label =
-            level === 'enigszins'
-              ? 'Enigszins belangrijk'
-              : level
-                ? level.charAt(0).toUpperCase() + level.slice(1)
-                : 'Niet ingedeeld';
-          return (
-            <OccupationCategory
-              key={level}
-              entries={entries}
-              label={label}
-              kind={kind}
-            />
-          );
-        })
-      ) : (
-        <p>
-          {kind === 'tasks'
-            ? 'Voor dit beroep zijn nog geen taken beschikbaar.'
-            : kind === 'knowledge_areas'
-              ? 'Voor dit beroep zijn nog geen kennisgebieden beschikbaar.'
-              : 'Voor dit beroep zijn nog geen vaardigheden beschikbaar.'}
-        </p>
-      )}
-    </div>
+    <ContentTabs
+      className={`${kind !== 'tasks' ? 'skills-categories' : 'task-categories'} competency-level-tabs`}
+      labels={available.map((group) => `${group.label} (${group.entries.length})`)}
+      ariaLabel={`Belangrijkheid ${kind === 'tasks' ? 'taken' : kind === 'skills' ? 'vaardigheden' : 'kennisgebieden'}`}
+      leading={(index, panelId) => {
+        const group = available[index];
+        if (group.entries.length <= 6) return null;
+        const expanded = Boolean(expandedGroups[group.level]);
+        return (
+          <button
+            type="button"
+            className="skills-toggle competency-show-all"
+            aria-expanded={expanded}
+            aria-controls={panelId}
+            onClick={() =>
+              setExpandedGroups((current) => ({ ...current, [group.level]: !expanded }))
+            }
+          >
+            {expanded
+              ? 'Toon minder'
+              : kind === 'tasks'
+                ? 'Toon alle taken'
+                : kind === 'skills'
+                  ? 'Toon alle vaardigheden'
+                  : 'Toon alle kennisgebieden'}
+          </button>
+        );
+      }}
+    >
+      {available.map((group) => (
+        <OccupationCategory
+          key={group.level}
+          entries={group.entries}
+          label={group.label}
+          kind={kind}
+          showLabel={false}
+          showToggle={false}
+          expanded={Boolean(expandedGroups[group.level])}
+        />
+      ))}
+    </ContentTabs>
   );
 }
 export function SpecificOccupationDetails({ member }: { member: SpecificOccupation }) {
@@ -641,9 +695,12 @@ export function SpecificOccupationDetails({ member }: { member: SpecificOccupati
         )}
       </div>
       <CompetentSource source={member.source} version={member.source_version} />
-      <div className="professional-information">
+      <ContentTabs
+        className="professional-information"
+        labels={['Taken', 'Vaardigheden', 'Kennisgebieden']}
+        ariaLabel="Werkzaamheden"
+      >
         <div className="profile-narrative">
-          <h3>Taken</h3>
           {member.source === 'ESCO' ? (
             <div className="competency-unavailable">
               <strong>Niet beschikbaar</strong>
@@ -654,10 +711,6 @@ export function SpecificOccupationDetails({ member }: { member: SpecificOccupati
           )}
         </div>
         <div className="profile-narrative competency-section">
-          <h3>
-            Vaardigheden{' '}
-            <span className="competency-total">{member.skills.length}</span>
-          </h3>
           {member.skills.some((item) => item.description) && (
             <p className="competency-help">
               Klik op een vaardigheid voor de toelichting.
@@ -672,12 +725,6 @@ export function SpecificOccupationDetails({ member }: { member: SpecificOccupati
           <GroupedItems kind="skills" items={member.skills} />
         </div>
         <div className="profile-narrative competency-section">
-          <h3>
-            Kennisgebieden{' '}
-            <span className="competency-total">
-              {(member.knowledge_areas ?? []).length}
-            </span>
-          </h3>
           {(member.knowledge_areas ?? []).some((item) => item.description) && (
             <p className="competency-help">
               Klik op een kennisgebied voor de toelichting.
@@ -685,16 +732,18 @@ export function SpecificOccupationDetails({ member }: { member: SpecificOccupati
           )}
           <GroupedItems kind="knowledge_areas" items={member.knowledge_areas ?? []} />
         </div>
-      </div>
+      </ContentTabs>
     </div>
   );
 }
 function ProfessionalContent({
   row,
   occupationName = '',
+  onOccupationChange,
 }: {
   row: OccupationProfile;
   occupationName?: string;
+  onOccupationChange?: (name: string) => void;
 }) {
   const [entries, setEntries] = useState<SpecificOccupation[]>([]);
   const [selected, setSelected] = useState('');
@@ -727,6 +776,9 @@ function ProfessionalContent({
     if (entries.length) setSelected(selectedOccupationUri(entries, occupationName));
   }, [entries, occupationName]);
   const member = entries.find((item) => item.uri === selected);
+  useEffect(() => {
+    if (member) onOccupationChange?.(member.name);
+  }, [member, onOccupationChange]);
   return (
     <section className="profile-section">
       <p className="eyebrow">Werkzaamheden</p>
@@ -750,7 +802,9 @@ function ProfessionalContent({
             <select
               id={id}
               value={selected}
-              onChange={(event) => setSelected(event.target.value)}
+              onChange={(event) => {
+                setSelected(event.target.value);
+              }}
             >
               {entries.map((item) => (
                 <option key={item.uri} value={item.uri}>
@@ -774,6 +828,8 @@ export function Profile({
   profiles: OccupationProfile[];
   occupationName?: string;
 }) {
+  const [sectorOccupationName, setSectorOccupationName] = useState(occupationName);
+  useEffect(() => setSectorOccupationName(occupationName), [code, occupationName]);
   const row = profiles.find((p) => p.isco_code === code);
   if (!row)
     return (
@@ -799,11 +855,6 @@ export function Profile({
   const complementarityMedian = median(
     complete.map((p) => p.ai_complementarity.value!),
   );
-  const exposureDisplayMedian = median(
-    complete.flatMap((p) =>
-      p.ai_exposure.value === null ? [] : [p.ai_exposure.value],
-    ),
-  );
   const classify = (value: number | null, median: number) =>
     value === null
       ? 'Niet beschikbaar'
@@ -819,9 +870,7 @@ export function Profile({
     exposureMedian,
     complementarityMedian,
   );
-  const exposureValues = profiles.flatMap((p) =>
-    p.ai_exposure.value === null ? [] : [p.ai_exposure.value],
-  );
+  const exposureValues = complete.map((p) => p.map_exposure!);
   const exposureRange: [number, number] = exposureValues.length
     ? [Math.min(...exposureValues), Math.max(...exposureValues)]
     : [0, 1];
@@ -868,8 +917,8 @@ export function Profile({
           <div className="score-grid">
             <ScoreCard
               title="AI-blootstelling"
-              indicator={row.ai_exposure}
-              median={exposureDisplayMedian}
+              indicator={{ ...row.ai_exposure, value: row.map_exposure }}
+              median={exposureMedian}
               classification={classify(row.map_exposure, exposureMedian)}
               range={exposureRange}
             />
@@ -910,25 +959,14 @@ export function Profile({
               key={row.isco_code}
               row={row}
               occupationName={occupationName}
+              onOccupationChange={setSectorOccupationName}
             />
-            <section className="profile-section">
-              <h2>Regionale context</h2>
-              <dl className="labour-stats">
-                <div>
-                  <dt>Aantal werkenden en leeftijdsopbouw</dt>
-                  <dd>
-                    Nog niet beschikbaar per beroep
-                    <details>
-                      <summary>Toelichting</summary>
-                      <p>
-                        Gegevens over het aantal werkenden en hun leeftijdsopbouw zijn
-                        nog niet aan dit beroep gekoppeld.
-                      </p>
-                    </details>
-                  </dd>
-                </div>
-              </dl>
-            </section>
+            <OccupationSectors
+              key={`sectors:${row.isco_code}`}
+              sectors={row.sectors ?? []}
+              escoSuggestions={row.esco_sector_suggestions ?? []}
+              occupationName={sectorOccupationName}
+            />
           </>
         )}
       </div>

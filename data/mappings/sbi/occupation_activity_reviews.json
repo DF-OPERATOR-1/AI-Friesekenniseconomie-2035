@@ -1,0 +1,19 @@
+{
+  "method": "Inhoudelijke controle door de assistent op basis van de bestaande beroepsomschrijving en SBI-2008-activiteiten; geen onafhankelijke vakexpertvalidatie.",
+  "reviews": [
+    {
+      "occupation_uri": "https://linkeddata.competentnl.nl/id/uwv/occupation/EECEF52E23",
+      "sbi_code": "5812",
+      "status": "supporting",
+      "reason": "Ruwe data verwerken en voorspellende modellen ontwikkelen is niet hetzelfde als databanken samenstellen en beschikbaar stellen als hoofdactiviteit. De tekstscore alleen onderbouwt geen directe branchekoppeling voor data scientist.",
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "occupation_uri": "https://linkeddata.competentnl.nl/id/uwv/occupation/EECEF52E23",
+      "sbi_code": "6203",
+      "status": "supporting",
+      "reason": "Systeem- en netwerkbeheer is geen hoofdwerkzaamheid in de aangeleverde omschrijving van data scientist. Deze kandidaat komt voort uit een brede NACE-naar-SBI-vertaling en is onvoldoende onderbouwd als directe aansluiting.",
+      "reviewed_at": "2026-12-07"
+    }
+  ]
+}
