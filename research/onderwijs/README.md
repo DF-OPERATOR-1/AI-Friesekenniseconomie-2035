@@ -505,7 +505,7 @@ Een breed percentage ‘werk in eigen vakgebied’ is geen aandeel per ISCO-groe
 ### Afgesproken startscenario
 
 Op expliciet verzoek gebruikt Toekomst 2035 een gelijk beroepsaandeel over de
-direct gekoppelde beroepen, 70% behoud binnen Fryslân en 1% aantrekking van buiten
+direct gekoppelde beroepen, 66% behoud binnen Fryslân en 0% aantrekking van buiten
 Fryslân. Dit vervangt de eerdere verplichting om ieder beroepsaandeel eerst zelf
 in te vullen. Het betreft transparante rekenaannames, geen empirisch gemeten
 uitstroompercentages. Kandidaten blijven uitgesloten. Alle percentages blijven
@@ -519,3 +519,12 @@ De bestaande mbo-modelkoppelingen tellen mee in de rekentool en in de beschikbar
 beroepsgroepen. Ze behouden bronstatus `VOORSTEL`; hbo/wo-relaties met status
 `KANDIDAAT` blijven uitgesloten. Het standaard beroepsaandeel wordt gelijk
 verdeeld over de toegelaten beroepen, inclusief deze mbo-koppelingen.
+
+
+Het blijfaandeel van 66% is vanaf de ImagoMonitor 2025 gebaseerd op werkintentie:
+Markteffect, *Friese ImagoMonitor 2025: deelmeting wonen, werken en studeren*,
+in opdracht van Provincie Fryslân, infographic p. 2 (CC BY-SA 4.0):
+https://ebf.frl/wp-content/uploads/2025/10/infographic_imagomonitor2025_def.pdf.
+De 66% betreft Friese studenten die overwegen te blijven werken, geen gemeten
+arbeidsmarktstroom. De onderzoekspopulatie is niet identiek aan de DUO-selectie.
+Het startscenario van buiten blijft 0%, als aanpasbare aanname.

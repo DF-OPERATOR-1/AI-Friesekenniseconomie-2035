@@ -10,7 +10,7 @@ import openpyxl
 from .esco import canonical
 from .isco_sbi_hybrid import ROOT, digest, dump, section, write_csv
 from .occupation_source_comparison import name_key, read
-from .sbi_content import parse_sbi
+from .sbi_content import load_sbi_records
 from .sbi_paths import SBI_SOURCE
 
 SOURCE = 'https://esco.ec.europa.eu/en/use-esco/other-crosswalks'
@@ -109,7 +109,7 @@ def run(root=ROOT):
     for row in crosswalk:
         by_esco[row['ESCO URI']].append(row)
     old_names = {r['sbi_code']: r['title']
-                 for r in parse_sbi((root/SBI_SOURCE).read_text())}
+                 for r in load_sbi_records(root)}
     sections = json.loads(
         (root/'data/mappings/sbi/sbi2008_secties.json').read_text())['sections']
     member_path = root/'data/processed/competentnl_members.json.gz'
@@ -175,7 +175,7 @@ def load_esco_sector_profiles(root):
     report = json.loads((folder/'report.json').read_text())
     if report['nace_version'] != '2.1':
         raise ValueError('Onverwachte NACE-versie; vertaling niet toegepast')
-    catalogue = {r['sbi_code']: r for r in parse_sbi((root/SBI_SOURCE).read_text())}
+    catalogue = {r['sbi_code']: r for r in load_sbi_records(root)}
     review_path = root/'data/processed/occupation_sbi_semantic/exclusion_reviews.csv'
     reviews = {(r['occupation_uri'], r['sbi_code'])
                for r in read(review_path, ';')} if review_path.exists() else set()

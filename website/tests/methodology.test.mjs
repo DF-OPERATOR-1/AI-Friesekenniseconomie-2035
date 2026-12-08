@@ -16,6 +16,7 @@ for (const name of [
   'EducationAccountability',
   'EducationSources',
   'HoOccupations',
+  'EducationInfo',
   'ResearchDownloads',
   'SourceInformation',
 ]) {
@@ -33,7 +34,7 @@ for (const name of [
     })
     .outputText.replaceAll('import.meta.env.BASE_URL', "'/'")
     .replace(
-      /from '\.\/(References|TopicIcon|ui|EducationAccountability|EducationSources|SourceInformation|HoOccupations|FutureSources)'/g,
+      /from '\.\/(References|TopicIcon|ui|EducationAccountability|EducationSources|SourceInformation|HoOccupations|EducationInfo|FutureSources)'/g,
       "from './$1.mjs'",
     )
     .replace(
@@ -118,7 +119,7 @@ test('opleidingskoppelingen staan als uitklapper binnen Onderwijs en instroom', 
     education,
     /<summary>Hoe koppelen wij opleidingen aan beroepen\?<\/summary>/,
   );
-  assert.match(education, /Hbo en wo · koppeling aan ISCO-08/);
+  assert.match(education, /Hbo en wo koppeling aan ISCO-08/);
   assert.match(education, /Mbo en aansluitende beroepen/);
   assert.match(education, /Literatuurlijst/);
   assert.doesNotMatch(
@@ -156,8 +157,7 @@ test('opleidingsbronnen hebben een eigen kop en behouden bronlinks, attributie e
     );
     assert.match(markup, /Studiekeuzedatabase, versie 26.6/);
     assert.match(markup, /door DataFryslân samengesteld/);
-    if (markup === html) assert.match(markup, /niet als CSV beschikbaar gesteld/);
-    else assert.doesNotMatch(markup, /niet als CSV beschikbaar gesteld/);
+    assert.doesNotMatch(markup, /niet als CSV beschikbaar gesteld/);
     assert.doesNotMatch(markup, /ho_alle_isco.csv|mbo_beroep_matches.csv/);
   }
   assert.match(sourceHtml, /href="#methodologie\/opleiding-beroep-verantwoording"/);
@@ -366,12 +366,15 @@ test('Toekomst 2035 behoudt de uitklapstijl en verwijst naar de overige bronnen 
   assert.equal((sources.match(/<li>/g) ?? []).length, 1);
   assert.match(sources, /NHL Stenden/);
   assert.match(sources, /Concept voor discussie/);
+  const scenarioFold = future.split('</details>')[0];
+  assert.ok(scenarioFold.includes('references-future'));
+  assert.equal((future.match(/references-future/g) ?? []).length, 2);
   for (const id of [
     'methodologie-onderwijs-instroom',
     'methodologie-werkgelegenheid',
     'methodologie-ai',
   ])
-    assert.ok(sources.includes(`href="#methodologie/${id}"`));
+    assert.ok(future.includes(`href="#methodologie/${id}"`));
   assert.doesNotMatch(
     sources,
     /SPOLISBUS|BETAB|WoonbasePopulatiePersonen|Felten|Pizzinelli|BGE-M3/,

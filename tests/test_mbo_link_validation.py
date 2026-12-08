@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 from research.pipeline.imports.mbo_link_validation import (
-    build_validated_mbo_matches, candidate_reasons, validation_index,
+    build_validated_mbo_matches, candidate_reasons, validation_index, load_mbo_snapshot, MBO_SNAPSHOT,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +27,7 @@ class MboContentValidationTests(unittest.TestCase):
         candidate['isco']='7126'
         self.assertIn('beroepsidentificatie of ISCO wijkt af van bron', candidate_reasons(candidate, course, job, config, policy))
 
+    @unittest.skipUnless((ROOT/'data/raw/competentnl/mbo.csv').is_file(), 'Volledige lokale bronset vereist')
     def test_only_checked_relations_are_published_and_wrong_roles_are_excluded(self):
         index = validation_index(str(ROOT))
         self.assertEqual(index['candidate_count'], 26280)
@@ -79,6 +80,7 @@ class MboContentValidationTests(unittest.TestCase):
         self.assertTrue(all(r['qualification_route']['qualification']=='b0896' for r in old))
         self.assertTrue(all(r['years']==['2021','2022','2023','2024','2025'] for r in old))
 
+    @unittest.skipUnless((ROOT/'data/raw/competentnl/mbo.csv').is_file(), 'Volledige lokale bronset vereist')
     def test_full_search_and_every_source_course_are_accounted_for(self):
         index=validation_index(str(ROOT))
         self.assertEqual(index['search']['occupations'],len(index['cnl']))
@@ -108,4 +110,38 @@ class MboContentValidationTests(unittest.TestCase):
         keys=[(r['code'],r['occupation_uri'],r['isco']) for r in rows]
         self.assertEqual(len(keys),len(set(keys)))
         unknown=dict(courses=[dict(code='00000',education_type='mbo',years={'2025':dict(names=['Software developer'])})])
-        self.assertEqual(build_validated_mbo_matches(ROOT,unknown)['relations'],[])
+        if (ROOT/'data/raw/competentnl/mbo.csv').is_file():
+            self.assertEqual(build_validated_mbo_matches(ROOT,unknown)['relations'],[])
+        else:
+            with self.assertRaisesRegex(ValueError, 'opleidingscode/jaar'):
+                build_validated_mbo_matches(ROOT,unknown)
+
+
+class MboPublicationSnapshotTests(unittest.TestCase):
+    def test_snapshot_preserves_checked_relations_for_publication(self):
+        courses = json.loads((ROOT/'website/public/data/atlas/opleidingen.json').read_text())
+        cached = load_mbo_snapshot(ROOT, courses)
+        actual = build_validated_mbo_matches(ROOT, courses)
+        key = lambda r: (r['code'], r['occupation_uri'], r['isco'], tuple(r['years']))
+        self.assertEqual(sorted(map(key, cached['relations'])), sorted(map(key, actual['relations'])))
+        self.assertTrue(all(r['validation']['evidence'] for r in cached['relations']))
+        self.assertTrue(any(r['code']=='25132' and r['isco']=='3322' for r in cached['relations']))
+
+    def test_snapshot_rejects_changed_input_and_unknown_year(self):
+        import tempfile
+        import gzip
+        import shutil
+        payload = json.loads(gzip.decompress((ROOT/MBO_SNAPSHOT).read_bytes()))
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in [MBO_SNAPSHOT, *payload['input_hashes']]:
+                target = root/name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT/name, target)
+            course = dict(courses=[dict(code='25132',education_type='mbo',years={'2099':dict(names=['Test'])})])
+            with self.assertRaisesRegex(ValueError, 'opleidingscode/jaar'):
+                load_mbo_snapshot(root, course)
+            target = root/next(iter(payload['input_hashes']))
+            target.write_bytes(target.read_bytes()+b' ')
+            with self.assertRaisesRegex(ValueError, 'invoer gewijzigd'):
+                load_mbo_snapshot(root, dict(courses=[]))

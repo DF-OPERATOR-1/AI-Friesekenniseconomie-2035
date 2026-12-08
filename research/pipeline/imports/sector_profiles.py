@@ -2,7 +2,7 @@
 import csv
 import json
 from collections import defaultdict
-from .sbi_content import parse_sbi, SECTIONS, tokens, GENERIC
+from .sbi_content import load_sbi_records, SECTIONS, tokens, GENERIC
 from .sbi_paths import SBI_SOURCE, SBI_MAPPINGS
 
 
@@ -38,7 +38,7 @@ def candidate_explanation(row, explicit=None):
 
 
 def hierarchy_index(root):
-    records = parse_sbi((root / SBI_SOURCE).read_text())
+    records = load_sbi_records(root)
     names = {r['sbi_code']: r['title'] for r in records}
     sections = json.loads(
         (root / SBI_MAPPINGS / 'sbi2008_secties.json').read_text())['sections']

@@ -8,14 +8,12 @@ export function ScenarioResults({
   scenarios,
   reason,
   ownOutflow = false,
-  missingInflowCount = 0,
 }: {
   market: MarketResult | null;
   ai: ReturnType<typeof scenarioAI> | null;
   scenarios: ReturnType<typeof selectScenarios> | null;
   reason: string;
   ownOutflow?: boolean;
-  missingInflowCount?: number;
 }) {
   const main = scenarios?.main;
   const balance = market ? scenarioBalanceDisplay(market) : null;
@@ -91,28 +89,9 @@ export function ScenarioResults({
           ) : null;
         })}
       <footer className="scenario-result-notes">
-        {market && (
+        {market && ownOutflow && (
           <p className="scenario-assumption">
-            Rekenvoorbeeld op basis van de gekozen SBI-selectie, het beroepsaandeel en
-            de ingestelde jaarlijkse groei. De AI-score is geen voorspelling van
-            banenverlies.
-            {ownOutflow &&
-              ' De uitstroom is je eigen raming voor de gekozen SBI-selectie.'}
-          </p>
-        )}
-        {missingInflowCount > 0 && (
-          <p role="status" className="scenario-result-notice">
-            <span className="scenario-notice-icon" aria-hidden="true">
-              i
-            </span>
-            <span>
-              Bij {missingInflowCount}{' '}
-              {missingInflowCount === 1
-                ? 'opleiding ontbreken'
-                : 'opleidingen ontbreken'}{' '}
-              nog instroomgegevens. Dit scenario gebruikt de beschikbare bijdragen uit
-              de instroomgrafiek; ontbrekende bijdragen zijn niet berekend.
-            </span>
+            De uitstroom is je eigen raming voor de gekozen SBI-selectie.
           </p>
         )}
         <details className="framework-details scenario-overview">
@@ -152,5 +131,20 @@ export function ScenarioResults({
         </a>
       </footer>
     </section>
+  );
+}
+
+export function MissingInflowNotice({ count }: { count: number }) {
+  if (count === 0) return null;
+  return (
+    <p role="status" className="scenario-result-notice">
+      <span className="scenario-notice-icon" aria-hidden="true">
+        i
+      </span>
+      <span>
+        Bij {count} {count === 1 ? 'opleiding ontbreken' : 'opleidingen ontbreken'} nog
+        instroomgegevens.
+      </span>
+    </p>
   );
 }

@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from research.pipeline.imports.sbi_content import parse_sbi
+from research.pipeline.imports.sbi_content import load_sbi_records
 from research.pipeline.imports.sbi_reasoning import generate, load_rules
 from research.pipeline.imports.sbi_paths import SBI_SOURCE, SBI_MAPPINGS
 
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class SBIReasoningTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sectors = parse_sbi((ROOT / SBI_SOURCE).read_text())
+        cls.sectors = load_sbi_records(ROOT)
         groups = json.loads(gzip.decompress(
             (ROOT / 'data/processed/competentnl_members.json.gz').read_bytes()))
         esco = json.loads(gzip.decompress(

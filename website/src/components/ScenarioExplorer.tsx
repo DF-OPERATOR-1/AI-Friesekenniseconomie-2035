@@ -1,6 +1,11 @@
-import { RangeInfo } from './EducationInfo';
-import { HoSource } from './HoOccupations';
-import { ScenarioResults } from './ScenarioResults';
+import type { ReactNode } from 'react';
+import {
+  STUDENT_RETENTION_INFO,
+  STUDENT_ARRIVAL_INFO,
+  StudentRetentionCitation,
+} from './FutureSources';
+import { EducationInfo, RangeInfo } from './EducationInfo';
+import { MissingInflowNotice, ScenarioResults } from './ScenarioResults';
 import { allocateSectorTotals } from './sectorTotals';
 import type { SectorTotalsState } from './sectorTotals';
 import { relevantActivityRows } from './OccupationSectors';
@@ -146,6 +151,8 @@ function NumberField({
   suffix,
   help,
   placeholder,
+  info,
+  infoContent,
 }: {
   label: string;
   value: string;
@@ -154,6 +161,8 @@ function NumberField({
   max?: number;
   suffix?: string;
   help?: string;
+  info?: string;
+  infoContent?: ReactNode;
   placeholder?: string;
 }) {
   return (
@@ -161,6 +170,12 @@ function NumberField({
       <span>
         {label}
         {suffix ? ` (${suffix})` : ''}
+        {info && (
+          <>
+            {' '}
+            <EducationInfo text={info} symbol="?" content={infoContent} />
+          </>
+        )}
       </span>
       {suffix?.includes('%') ? (
         <PercentageInput
@@ -574,6 +589,15 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
     }, 0);
     return weight
       ? {
+          periods: [
+            ...new Set(
+              rows.map((row) => {
+                const first = isLocal ? row.localFirst! : row.first!;
+                const last = isLocal ? row.localStudents! : row.baseline!;
+                return `${first.year}–${last.year}`;
+              }),
+            ),
+          ].sort(),
           value:
             rows.reduce((sum, row) => {
               const first = isLocal ? row.localFirst : row.first;
@@ -861,11 +885,17 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
                     <h4>Afgestudeerden in Fryslân</h4>
                     <div className="scenario-input-grid">
                       <label className="scenario-field">
-                        <span>Historische jaarlijkse groei afgestudeerden (%)</span>
+                        <span>
+                          Jaarlijkse groei of afname (%){' '}
+                          <EducationInfo
+                            symbol="?"
+                            text={`Dit is de gemiddelde jaarlijkse groei of afname van het aantal afgestudeerden in Fryslân, in procenten. ${localHistoricalGrowth ? `We gebruiken per opleiding het eerste en laatste jaar: ${localHistoricalGrowth.periods.join(' en ')}.` : 'Er zijn onvoldoende gegevens om het eerste en laatste jaar te vergelijken.'} Bij 2% groei worden 100 afgestudeerden na één jaar 102; een negatief percentage betekent afname.`}
+                          />
+                        </span>
                         <input
                           type="text"
                           readOnly
-                          aria-label="Historische jaarlijkse groei afgestudeerden in Fryslân"
+                          aria-label="Jaarlijkse groei of afname afgestudeerden in Fryslân"
                           value={
                             localHistoricalGrowth
                               ? localHistoricalGrowth.value.toLocaleString('nl-NL', {
@@ -877,6 +907,15 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
                       </label>
                       <NumberField
                         label="Aandeel dat in Fryslân blijft"
+                        info={STUDENT_RETENTION_INFO}
+                        infoContent={
+                          <>
+                            {STUDENT_RETENTION_INFO}
+                            <br />
+                            <br />
+                            <StudentRetentionCitation />
+                          </>
+                        }
                         suffix="%"
                         value={localStudentShare}
                         max={100}
@@ -898,11 +937,17 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
                     <h4>Afgestudeerden buiten Fryslân</h4>
                     <div className="scenario-input-grid">
                       <label className="scenario-field">
-                        <span>Historische jaarlijkse groei afgestudeerden (%)</span>
+                        <span>
+                          Jaarlijkse groei of afname (%){' '}
+                          <EducationInfo
+                            symbol="?"
+                            text={`Dit is de gemiddelde jaarlijkse groei of afname van het aantal afgestudeerden in de rest van Nederland, zonder Fryslân, in procenten. ${historicalGrowth ? `We gebruiken per opleiding het eerste en laatste jaar: ${historicalGrowth.periods.join(' en ')}.` : 'Er zijn onvoldoende gegevens om het eerste en laatste jaar te vergelijken.'} Bij 2% groei worden 100 afgestudeerden na één jaar 102; een negatief percentage betekent afname.`}
+                          />
+                        </span>
                         <input
                           type="text"
                           readOnly
-                          aria-label="Historische jaarlijkse groei afgestudeerden buiten Fryslân"
+                          aria-label="Jaarlijkse groei of afname afgestudeerden buiten Fryslân"
                           value={
                             historicalGrowth
                               ? historicalGrowth.value.toLocaleString('nl-NL', {
@@ -914,6 +959,7 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
                       </label>
                       <NumberField
                         label="Aandeel dat naar Fryslân komt"
+                        info={STUDENT_ARRIVAL_INFO}
                         suffix="%"
                         value={arrivalShare}
                         max={100}
@@ -949,10 +995,11 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
                 <details className="scenario-inflow-settings">
                   <summary>Hoe is dit berekend?</summary>
                   <p>
-                    Startscenario: 70% blijft in Fryslân werken en 0% komt van buiten
-                    Fryslân. Het beroepsaandeel wordt gelijk verdeeld over de directe
-                    bronkoppelingen. Alle percentages zijn aanpasbare scenario-aannames,
-                    geen gemeten uitstroompercentages.
+                    Startscenario: 66% voor blijven werken in Fryslân en 0% voor komen
+                    van buiten Fryslân. Het beroepsaandeel wordt gelijk verdeeld over de
+                    directe bronkoppelingen. De 66% is gebaseerd op de werkintentie van
+                    Friese studenten in de ImagoMonitor 2025. De percentages zijn
+                    aanpasbare scenario-aannames, geen gemeten aandelen.
                   </p>
                   <p>
                     Jaarlijkse instroom = afgestudeerden in het bronjaar × (1 +
@@ -988,9 +1035,6 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
                   </p>
                 </details>
               </div>
-              {included.some(
-                (row) => row.course.type === 'hbo' || row.course.type === 'wo',
-              ) && <HoSource />}
               {included.some((row) => row.course.type === 'mbo') && <MboSource />}
               {editingEducation && (
                 <div
@@ -1027,17 +1071,7 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
                       </select>
                     </label>
                   </div>
-                  {displayCourses.some((row) =>
-                    [
-                      row.localStudents,
-                      row.baseline,
-                      row.projection?.at(-1)?.inflow,
-                    ].some((value) => value && value.lower !== value.upper),
-                  ) && (
-                    <p className="source-caption">
-                      <RangeInfo />
-                    </p>
-                  )}
+                  <MissingInflowNotice count={missingInflowCount} />
                   <div
                     className="education-count-scroll scenario-distribution-scroll"
                     role="region"
@@ -1327,18 +1361,24 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
                   )}
                 >
                   <label className="scenario-field">
-                    <span>Beroepsaandeel (%)</span>
+                    <span>
+                      Beroepsaandeel (%){' '}
+                      <EducationInfo
+                        symbol="?"
+                        text="100% toont de hele SBI-selectie. Pas dit aan voor het aandeel van dit beroep."
+                      />
+                    </span>
                     <PercentageInput
                       value={settings.share}
                       onChange={(value) => setSetting('share', value)}
                       label="Beroepsaandeel in geselecteerde SBI-activiteiten (%)"
                       placeholder="0–100%"
                     />
-                    <small>
-                      {parseAssumption(settings.share, 0, 100) === null
-                        ? 'Vul het beroepsaandeel in om de berekening te bekijken.'
-                        : '100% toont de hele SBI-selectie. Pas dit aan voor het aandeel van dit beroep.'}
-                    </small>
+                    {parseAssumption(settings.share, 0, 100) === null && (
+                      <small>
+                        Vul het beroepsaandeel in om de berekening te bekijken.
+                      </small>
+                    )}
                   </label>
                 </ScenarioSectorTotals>
               )}
@@ -1354,7 +1394,6 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
                 : reason
             }
             ownOutflow={Boolean(totals?.estimatedOutflow)}
-            missingInflowCount={missingInflowCount}
           />
         </>
       )}

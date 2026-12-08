@@ -1069,7 +1069,7 @@ test('a compatibility relation supplies no measured occupation share, even with 
   );
 });
 
-test('agreed default scenario combines direct route allocation, 70% retention and 0% attraction', async () => {
+test('agreed default scenario combines direct route allocation, 66% retention and 0% attraction', async () => {
   const { projectGraduateScope } = await import(new URL('graduateScenario.mjs', cache));
   const course = { key: 'hbo:test', occupations: ['2165', '2149'] };
   const allocation = m.courseAllocation(course, '2165', {}).value;
@@ -1085,7 +1085,7 @@ test('agreed default scenario combines direct route allocation, 70% retention an
     allocation,
     m.SCENARIO_DEFAULTS.arrivalShare,
   );
-  assert.equal(m.aggregateProjections([local, external]).at(-1).inflow.lower, 35);
+  assert.equal(m.aggregateProjections([local, external]).at(-1).inflow.lower, 33);
   assert.equal(m.SCENARIO_DEFAULTS.arrivalShare, 0);
   assert.equal(external.at(-1).inflow.upper, 0);
   const custom = m.courseAllocation(course, '2165', {
@@ -1654,7 +1654,7 @@ test('de eerder blokkerende selectie uit de werkelijke CSV-bron blijft berekenba
   assert.equal(source.outflow, null);
 });
 
-test('een ontbrekende opleidingsbijdrage blokkeert de zichtbare instroom niet voor de scenariobalans', () => {
+test('een ontbrekende opleidingsbijdrage blokkeert de zichtbare instroom niet voor de scenariobalans', async () => {
   const projection = Array.from({ length: m.END_YEAR - m.START_YEAR + 1 }, (_, i) => ({
     year: m.START_YEAR + i,
     graduates: { lower: 10, upper: 19 },
@@ -1686,10 +1686,12 @@ test('een ontbrekende opleidingsbijdrage blokkeert de zichtbare instroom niet vo
       ai: high,
       scenarios,
       reason: '',
-      missingInflowCount: input.missingCount,
     }),
   );
-  assert.match(html, /Bij 1 opleiding ontbreken/);
+  assert.doesNotMatch(html, /nog instroomgegevens/);
+  const { MissingInflowNotice } = await import(new URL('ScenarioResults.mjs', cache));
+  const notice = renderToStaticMarkup(React.createElement(MissingInflowNotice, { count: input.missingCount }));
+  assert.match(notice, /Bij 1 opleiding ontbreken/);
   assert.doesNotMatch(html, /Nog niet berekend/);
   assert.equal(
     m.scenarioInflowTotals([

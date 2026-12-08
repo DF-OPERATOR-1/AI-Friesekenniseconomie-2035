@@ -4,7 +4,7 @@ import { educationChartTrend, includesCourse } from './educationTrendData';
 import type { EducationType, CourseSelection, CodePeriod } from './educationTrendData';
 import { interpretMapPoint } from './perceptualSelection';
 
-export const SCENARIO_DEFAULTS = { stayShare: 70, arrivalShare: 0 } as const;
+export const SCENARIO_DEFAULTS = { stayShare: 66, arrivalShare: 0 } as const;
 export const START_YEAR = 2025;
 export const END_YEAR = 2035;
 export type Interval = { lower: number; upper: number };

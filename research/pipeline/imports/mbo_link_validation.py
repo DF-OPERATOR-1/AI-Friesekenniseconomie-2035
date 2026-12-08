@@ -181,10 +181,80 @@ def qualification_years(root_string):
     return by_year, hashes
 
 
+MBO_SNAPSHOT = 'data/processed/mbo_isco_gecontroleerd.json.gz'
+MBO_SNAPSHOT_INPUTS = (
+    'data/mappings/mbo_inhoudelijke_beoordelingen.json',
+    'data/mappings/opleiding_beroep_proef_beoordelingen.json',
+    'data/mappings/mbo_codefamilies.json',
+    'data/mappings/crebo_codefamilies_bronselectie.csv',
+    'data/processed/mbo_opleidingen.json.gz',
+    'data/processed/mbo_beroep_matches.csv',
+    'data/processed/mbo_esco_quality.json.gz',
+    POLICY_FILE, 'research/pipeline/config/mbo_esco_quality.json',
+    'research/pipeline/imports/mbo_link_validation.py',
+    'research/pipeline/imports/mbo_website_matches.py',
+)
+
+
+def load_mbo_snapshot(root, courses):
+    """Publiceer gecontroleerde relaties in CI, zonder lokale brondata te vereisen."""
+    root = Path(root)
+    payload = json.loads(gzip.decompress((root / MBO_SNAPSHOT).read_bytes()))
+    if payload['schema_version'] != 1 or payload['policy'] != POLICY:
+        raise ValueError('Onbekende MBO-publicatiesnapshot')
+    for relative, expected in payload['input_hashes'].items():
+        if digest(root / relative) != expected:
+            raise ValueError(f'MBO-publicatiesnapshot vernieuwen; invoer gewijzigd: {relative}')
+    encoded = json.dumps(payload['relations'], ensure_ascii=False, sort_keys=True).encode()
+    if hashlib.sha256(encoded).hexdigest() != payload['relations_sha256']:
+        raise ValueError('MBO-publicatiesnapshot bevat gewijzigde relaties')
+    requested = {c['code']: c for c in courses['courses'] if c['education_type']=='mbo'}
+    for code, course in requested.items():
+        if code not in payload['catalogue'] or set(course['years']) - set(payload['catalogue'][code]):
+            raise ValueError(f'MBO-publicatiesnapshot vernieuwen voor opleidingscode/jaar: {code}')
+    relations = []
+    for row in payload['relations']:
+        course = requested.get(row['code'])
+        if not course:
+            continue
+        years = sorted(set(row['years']) & set(course['years']))
+        if years:
+            relations.append(dict(row, years=years, course_name=' / '.join(course['years'][years[-1]]['names'])))
+    metadata = dict(payload['metadata'])
+    metadata['coverage'] = dict(metadata['coverage'], website_mbo_courses=len(requested),
+        matched_website_courses=len({r['code'] for r in relations}), published_relations=len(relations))
+    metadata['validation'] = dict(metadata['validation'], accepted_relations=len(relations),
+        publication_snapshot=MBO_SNAPSHOT)
+    return dict(relations=relations, pending={c:n for c,n in payload['pending'].items() if c in requested}, metadata=metadata)
+
+
+def refresh_mbo_snapshot(root):
+    """Eenmalig vanuit de volledige lokale bronset; geen model opnieuw trainen."""
+    root = Path(root)
+    from .opleidingen import build_courses
+    from research.onderwijs.restgroep_scenario import load
+    courses = {c['code']: c for c in build_courses(root)['courses'] if c['education_type']=='mbo'}
+    for population in ('studenten', 'afgestudeerden'):
+        rest = load(root, population=population)
+        for c in rest['levels']['mbo']['courses']:
+            item = courses.setdefault(c['code'], dict(code=c['code'], education_type='mbo', years={}))
+            for year in c['years']:
+                item['years'].setdefault(year, dict(names=[c['name']]))
+    result = build_validated_mbo_matches(root, dict(courses=list(courses.values())))
+    payload = dict(schema_version=1, policy=POLICY,
+        catalogue={code:sorted(c['years']) for code,c in courses.items()},
+        input_hashes={p:digest(root/p) for p in MBO_SNAPSHOT_INPUTS}, **result)
+    payload['relations_sha256'] = hashlib.sha256(json.dumps(result['relations'], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    (root/MBO_SNAPSHOT).write_bytes(gzip.compress((json.dumps(payload,ensure_ascii=False)+'\n').encode(),mtime=0))
+    return len(result['relations'])
+
+
 def build_validated_mbo_matches(root, courses):
     from .mbo_website_matches import build_mbo_matches
     from .opleiding_families import load_code_families
     root = Path(root)
+    if not (root/'data/raw/competentnl/mbo.csv').is_file():
+        return load_mbo_snapshot(root, courses)
     index = validation_index(str(root.resolve()))
     requested = {c['code']: c for c in courses['courses'] if c['education_type'] == 'mbo'}
     # Neem ook de inhoudelijk beschreven broncodes mee als startpunt. Oudere codes

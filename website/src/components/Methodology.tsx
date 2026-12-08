@@ -1,4 +1,8 @@
-import { FutureSources, FutureSourceLinks } from './FutureSources';
+import {
+  FutureSources,
+  FutureSourceLinks,
+  StudentRetentionSources,
+} from './FutureSources';
 import { EducationAccountability } from './EducationAccountability';
 import { References } from './References';
 import { TopicIcon } from './TopicIcon';
@@ -794,9 +798,12 @@ export function Methodology() {
               </li>
             </ul>
             <p>
-              De standaardaanname is dat 70% in Fryslân blijft en 0% van buiten Fryslân
-              instroomt. Deze percentages zijn aanpasbare aannames en geen gemeten
-              aandelen.
+              Voor blijven werken in Fryslân gebruiken we standaard 66%, gebaseerd op de
+              Friese ImagoMonitor 2025. Dit percentage gaat over Friese studenten die
+              overwegen hier te werken, niet over daadwerkelijk behouden afgestudeerden.
+              De onderzochte groep komt niet precies overeen met onze onderwijsselectie.
+              Voor instroom van buiten Fryslân blijft de aanname 0%. Beide percentages
+              zijn aanpasbaar voor het verkennen van scenario’s.
             </p>
             <h4>Hoe rekenen we de instroom door?</h4>
             <p>
@@ -876,6 +883,7 @@ export function Methodology() {
               bandbreedtes weergegeven. Ontbrekende gegevens en bijdragen worden bij de
               uitkomsten vermeld.
             </p>
+            <StudentRetentionSources />
             <FutureSourceLinks />
           </div>
         </details>

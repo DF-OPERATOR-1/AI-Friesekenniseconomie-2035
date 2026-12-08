@@ -1,4 +1,4 @@
-import { RangeInfo } from './EducationInfo';
+import { EducationInfo, RangeInfo } from './EducationInfo';
 import { selectedSectorTrend, sectorAnnualGrowth } from './sectorTrend';
 import { lazy, Suspense, type ReactNode } from 'react';
 const EmploymentChart = lazy(() =>
@@ -134,7 +134,19 @@ export function ScenarioSectorTotals({
             {children}
             <div className="scenario-growth-control">
               <label className="scenario-field">
-                <span>Jaarlijkse groei of afname (%)</span>
+                <span>
+                  Jaarlijkse groei of afname (%){' '}
+                  <EducationInfo
+                    symbol="?"
+                    text={
+                      historicalGrowth
+                        ? `Dit is de gemiddelde jaarlijkse groei of afname van het aantal werkenden in procenten. Voor de berekening gebruiken we ${historicalGrowth.firstYear} als eerste jaar en ${historicalGrowth.lastYear} als laatste jaar. Bij 2% groei worden 100 werkenden na één jaar 102; een negatief percentage betekent afname. Je kunt dit percentage aanpassen voor het scenario richting 2035.`
+                        : history
+                          ? 'Onvoldoende historie; startwaarde 0%'
+                          : 'Historie laden…'
+                    }
+                  />
+                </span>
                 <input
                   type="number"
                   step="0.1"
@@ -147,13 +159,6 @@ export function ScenarioSectorTotals({
                   }
                   onChange={(event) => onGrowthChange?.(event.target.value)}
                 />
-                <small>
-                  {historicalGrowth
-                    ? `Historische trend ${historicalGrowth.firstYear}–${historicalGrowth.lastYear}`
-                    : history
-                      ? 'Onvoldoende historie; startwaarde 0%'
-                      : 'Historie laden…'}
-                </small>
               </label>
               {annualGrowth !== '' && (
                 <button

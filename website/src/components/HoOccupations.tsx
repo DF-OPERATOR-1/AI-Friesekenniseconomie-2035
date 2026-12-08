@@ -1,3 +1,5 @@
+import { EducationInfo } from './EducationInfo';
+
 export function HoSourceText() {
   return (
     <>
@@ -15,7 +17,12 @@ export function HoSourceText() {
 export function HoSource() {
   return (
     <p className="source-caption">
-      <HoSourceText />
+      Bron opleidingskoppelingen{' '}
+      <EducationInfo
+        symbol="?"
+        text="Bron en verantwoording van de opleidingskoppelingen"
+        content={<HoSourceText />}
+      />
     </p>
   );
 }

@@ -5,3 +5,9 @@ openpyxl==3.1.5
 
 # Excel- en Stata-downloads worden tijdens de atlasbuild aangemaakt.
 pandas==3.0.5
+
+# CBS-bronlezer en de tests van de API-paginering.
+requests==2.34.2
+
+# De tests bevatten zowel unittest-klassen als pytest-functies.
+pytest==9.1.1

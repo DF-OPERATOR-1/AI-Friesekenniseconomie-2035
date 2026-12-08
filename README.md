@@ -87,7 +87,7 @@ Bouw eerst de website, zodat de gegenereerde gegevens beschikbaar zijn. Voer daa
 
 ```bash
 python3 website/scripts/check_repository.py
-python3 -m unittest discover -s tests
+python3 -m pytest tests -q
 npm --prefix website test
 npm --prefix website run format:check
 ```

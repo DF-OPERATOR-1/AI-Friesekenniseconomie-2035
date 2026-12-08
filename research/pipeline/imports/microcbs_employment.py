@@ -5,7 +5,7 @@ import json
 import math
 from collections import defaultdict
 from pathlib import Path
-from .sbi_content import parse_sbi, SECTIONS
+from .sbi_content import load_sbi_records, SECTIONS
 from .sbi_paths import SBI_SOURCE
 
 FILES = ('leeftijdsopbouw_per_sbi_aantal.csv', 'leeftijdsopbouw_per_sbi_uren.csv', 'uitstroom_tot_2035_frl.csv')
@@ -24,7 +24,7 @@ def cell(value, status="observed"):
 def build(root):
     root = Path(root)
     catalog = defaultdict(list)
-    official = parse_sbi((root / SBI_SOURCE).read_text())
+    official = load_sbi_records(root)
     names = {row['sbi_code']: row['title'] for row in official}
     section_names = json.loads((root / 'data/mappings/sbi/sbi2008_secties.json').read_text())['sections']
     hierarchy = [{'code': row['sbi_code'], 'label': row['title'],

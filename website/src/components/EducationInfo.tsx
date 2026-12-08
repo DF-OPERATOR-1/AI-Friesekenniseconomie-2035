@@ -1,6 +1,15 @@
 import { useId } from 'react';
+import type { ReactNode } from 'react';
 
-export function EducationInfo({ text }: { text: string }) {
+export function EducationInfo({
+  text,
+  symbol,
+  content,
+}: {
+  text: string;
+  symbol?: '?';
+  content?: ReactNode;
+}) {
   const id = useId();
   return (
     <span className="education-help">
@@ -10,25 +19,27 @@ export function EducationInfo({ text }: { text: string }) {
         aria-label={text}
         aria-describedby={id}
       >
-        <svg
-          width="10"
-          height="12"
-          viewBox="0 0 10 12"
-          fill="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path
-            d="M5 2.5v4"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <circle cx="5" cy="9" r=".85" fill="currentColor" />
-        </svg>
+        {symbol ?? (
+          <svg
+            width="10"
+            height="12"
+            viewBox="0 0 10 12"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M5 2.5v4"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+            <circle cx="5" cy="9" r=".85" fill="currentColor" />
+          </svg>
+        )}
       </button>
       <span id={id} role="tooltip" className="education-help-tooltip">
-        {text}
+        {content ?? text}
       </span>
     </span>
   );
@@ -50,7 +61,7 @@ export function RangeInfo({
       <EducationInfo
         text={
           text ??
-          'Een bandbreedte toont de onder- en bovengrens. Het precieze getal is niet bekend. Bij berekende cijfers werken de bandbreedtes uit de bron door.'
+          'Een bandbreedte toont de onder- en bovengrens. Het precieze getal is niet bekend.'
         }
       />
     </span>

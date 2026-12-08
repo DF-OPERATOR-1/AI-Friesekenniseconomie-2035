@@ -51,6 +51,20 @@ def parse_sbi(text):
     return records
 
 
+def load_sbi_records(root):
+    """Offline publicatie gebruikt de vastgelegde SBI-catalogus, geen download."""
+    root = Path(root)
+    source = root / SBI_SOURCE
+    if source.is_file():
+        return parse_sbi(source.read_text())
+    snapshot = root / 'data/processed/sbi2008_catalogus.json.gz'
+    data = json.loads(gzip.decompress(snapshot.read_bytes()))
+    encoded = json.dumps(data['records'], ensure_ascii=False, sort_keys=True).encode()
+    if data['schema_version'] != 1 or data['source'] != str(SBI_SOURCE) or hashlib.sha256(encoded).hexdigest() != data['records_sha256']:
+        raise ValueError('Ongeldige opgeslagen SBI 2008-catalogus')
+    return data['records']
+
+
 def tokens(text):
     return Counter(t for t in re.findall(r'[^\W\d_]{3,}', text.lower()) if t not in STOP)
 
