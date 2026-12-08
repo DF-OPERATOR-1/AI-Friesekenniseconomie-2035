@@ -2,16 +2,20 @@ import { Employment } from './components/Employment';
 import { FooterBrand, BrandArtwork } from './components/BrandLogo';
 import { AIInfluence } from './components/AIInfluence';
 import { ResearchDownloads } from './components/ResearchDownloads';
-import { ScenarioExplorer } from './components/ScenarioExplorer';
 import { Education } from './components/Education';
 import { Navigation } from './components/Navigation';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Home, Occupations, Profile, useProfiles } from './atlas/Atlas';
 import { profileCode, profileOccupation } from './atlas/search';
 import { navigation } from './content/nl';
 import { SectionHeading } from './components/ui';
 import { Methodology } from './components/Methodology';
 import { repositoryUrl } from './content/nl';
+const ScenarioExplorer = lazy(() =>
+  import('./components/ScenarioExplorer').then((module) => ({
+    default: module.ScenarioExplorer,
+  })),
+);
 function currentTab(route: string) {
   const hash = route.slice(1).split('?')[0];
   if (
@@ -109,7 +113,17 @@ export function App() {
             profilesError={Boolean(error)}
           />
         )}
-        {activeTab === 'toekomst' && <ScenarioExplorer profiles={profiles} />}
+        {activeTab === 'toekomst' && (
+          <Suspense
+            fallback={
+              <p className="container" role="status">
+                Toekomst 2035 laden…
+              </p>
+            }
+          >
+            <ScenarioExplorer profiles={profiles} />
+          </Suspense>
+        )}
         {activeTab === 'onbekend' && (
           <section className="container section">
             <h1>Pagina niet gevonden</h1>
