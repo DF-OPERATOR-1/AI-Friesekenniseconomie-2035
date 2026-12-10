@@ -1,6 +1,16 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
 
+export const EDUCATION_RANGE_INFO =
+  'Een bandbreedte toont het minimum en maximum. Elk afgeschermd aantal ‘minder dan 5’ telt mee als 0 tot en met 4.';
+export const EMPLOYMENT_RANGE_INFO =
+  'Een bandbreedte toont het minimum en maximum. Elk afgeschermd aantal ‘minder dan 10’ telt mee als 0 tot en met 9.';
+export const GRAPH_RANGE_INFO =
+  'Afgeschermde aantallen worden weergegeven als bandbreedte.';
+export const BALANCE_RANGE_INFO =
+  EDUCATION_RANGE_INFO +
+  ' Afgeschermde werkendenaantallen ‘minder dan 10’ tellen mee als 0 tot en met 9.';
+
 export function EducationInfo({
   text,
   symbol,
@@ -57,13 +67,7 @@ export function RangeInfo({
   if (range !== undefined && (!range || range.lower === range.upper)) return null;
   return (
     <span className="range-info">
-      {label}{' '}
-      <EducationInfo
-        text={
-          text ??
-          'Een bandbreedte toont de onder- en bovengrens. Het precieze getal is niet bekend.'
-        }
-      />
+      {label} <EducationInfo text={text ?? EDUCATION_RANGE_INFO} />
     </span>
   );
 }

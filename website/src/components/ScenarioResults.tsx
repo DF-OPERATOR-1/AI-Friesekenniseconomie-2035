@@ -1,4 +1,4 @@
-import { RangeInfo } from './EducationInfo';
+import { RangeInfo, EMPLOYMENT_RANGE_INFO, BALANCE_RANGE_INFO } from './EducationInfo';
 import { SCENARIOS, formatInterval } from './scenario2035';
 import type {
   Interval,
@@ -15,6 +15,7 @@ export function ScenarioResults({
   market,
   inflow,
   outflow,
+  annualGrowth = null,
   ai,
   scenarios,
   reason,
@@ -23,6 +24,7 @@ export function ScenarioResults({
   market: MarketResult | null;
   inflow: Interval | null;
   outflow: Interval | null;
+  annualGrowth?: number | null;
   ai: ReturnType<typeof scenarioAI> | null;
   scenarios: ReturnType<typeof selectScenarios> | null;
   reason: string;
@@ -69,26 +71,28 @@ export function ScenarioResults({
               <dd>
                 {formatInterval(outflow)}
                 <span className="scenario-kpi-range">
-                  <RangeInfo range={outflow} />
+                  <RangeInfo range={outflow} text={EMPLOYMENT_RANGE_INFO} />
                 </span>
               </dd>
             </div>
             <div className="education-summary-card">
               <dt>{balance.label}</dt>
               <dd>
-                {formatInterval(balance.value)}
+                {isSmallAnnualInflow(balance.value)
+                  ? 'minder dan 1'
+                  : formatInterval(balance.value)}
                 <span className="scenario-kpi-range">
-                  <RangeInfo range={balance.value} />
+                  <RangeInfo range={balance.value} text={BALANCE_RANGE_INFO} />
                 </span>
               </dd>
             </div>
           </dl>
-          {!main && (
-            <p>
-              De balans is berekend, maar de voorwaarden van de vijf scenario’s leveren
-              geen eenduidige indeling op.
-            </p>
-          )}
+          <ScenarioCalculation
+            market={market}
+            inflow={inflow}
+            outflow={outflow}
+            annualGrowth={annualGrowth}
+          />
         </>
       )}
       {ai &&
@@ -140,14 +144,125 @@ export function ScenarioResults({
             </table>
           </div>
         </details>
-        <a
-          className="scenario-methodology-link"
-          href="#methodologie/methodologie-scenario"
-        >
-          Bronnen en methodologische toelichting
-        </a>
       </footer>
     </section>
+  );
+}
+
+export function ScenarioCalculation({
+  market,
+  inflow,
+  outflow,
+  annualGrowth = null,
+}: {
+  market: MarketResult;
+  inflow: Interval | null;
+  outflow: Interval | null;
+  annualGrowth?: number | null;
+}) {
+  const change = market.demandChangeRange;
+  const stock = market.stockRange;
+  if (!change || !stock || !inflow || !outflow) return null;
+  const balance = scenarioBalanceDisplay(market);
+  const shortage = balance.label === 'Mogelijk tekort';
+  const surplus = balance.label === 'Mogelijk overschot';
+  const shrinking = change.lower < 0;
+  const magnitude = shrinking ? { lower: -change.upper, upper: -change.lower } : change;
+  const changeLabel = shrinking
+    ? 'Minder benodigde werkenden'
+    : 'Extra benodigde werkenden';
+  const terms = shortage
+    ? [
+        { label: 'Uitstroom tot 2035', value: outflow, sign: '+' },
+        { label: changeLabel, value: magnitude, sign: shrinking ? '−' : '+' },
+        { label: 'Instroom tot 2035', value: inflow, sign: '−' },
+      ]
+    : [
+        { label: 'Instroom tot 2035', value: inflow, sign: '+' },
+        { label: 'Uitstroom tot 2035', value: outflow, sign: '−' },
+        { label: changeLabel, value: magnitude, sign: shrinking ? '+' : '−' },
+      ];
+  return (
+    <div className="scenario-calculation">
+      <h3>
+        {shortage
+          ? 'Hoe ontstaat dit tekort?'
+          : surplus
+            ? 'Hoe ontstaat dit overschot?'
+            : 'Hoe ontstaat deze balans?'}
+      </h3>
+      <p>
+        {magnitude.upper === 0
+          ? 'Bij gelijkblijvende werkgelegenheid zijn richting 2035 geen extra werkenden nodig.'
+          : `Door de verwachte ${shrinking ? 'afname' : 'groei'} zijn richting 2035 naar schatting ${formatInterval(magnitude)} ${shrinking ? 'minder' : 'extra'} werkenden nodig.`}
+      </p>
+      <div className="scenario-calculation-scroll">
+        <table aria-label="Opbouw van de arbeidsmarktbalans in personen">
+          <tbody>
+            {terms.map((term) => (
+              <tr key={term.label}>
+                <th scope="row">{term.label}</th>
+                <td>
+                  <span className="scenario-calculation-sign">
+                    {term.value.upper === 0 ? '' : term.sign}
+                  </span>
+                  {formatInterval(term.value)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">{balance.label}</th>
+              <td>
+                {isSmallAnnualInflow(balance.value)
+                  ? 'minder dan 1'
+                  : formatInterval(balance.value)}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p className="scenario-calculation-note">De getoonde aantallen zijn afgerond.</p>
+      <details className="scenario-calculation-details">
+        <summary>Meer over de berekening</summary>
+        <div className="scenario-calculation-detail-body">
+          <dl className="scenario-calculation-facts">
+            <div>
+              <dt>Werkenden in 2025</dt>
+              <dd>{formatInterval(stock)}</dd>
+            </div>
+            <div>
+              <dt>Benodigde werkenden in 2035</dt>
+              <dd>
+                {formatInterval(
+                  market.demandRange ?? { lower: market.demand, upper: market.demand },
+                )}
+              </dd>
+            </div>
+            {annualGrowth !== null && (
+              <div>
+                <dt>{annualGrowth < 0 ? 'Jaarlijkse afname' : 'Jaarlijkse groei'}</dt>
+                <dd>
+                  {Math.abs(annualGrowth).toLocaleString('nl-NL', {
+                    maximumFractionDigits: 3,
+                  })}
+                  %
+                </dd>
+              </div>
+            )}
+          </dl>
+          <p>
+            De jaarlijkse groei of afname wordt samengesteld over tien jaar. Instroom en
+            uitstroom zijn cumulatieve aantallen. De berekening gebruikt ongeronde
+            waarden.
+            {!shortage &&
+              !surplus &&
+              ' Een negatief saldo betekent minder aanbod dan vraag; een positief saldo meer aanbod dan vraag.'}
+          </p>
+        </div>
+      </details>
+    </div>
   );
 }
 

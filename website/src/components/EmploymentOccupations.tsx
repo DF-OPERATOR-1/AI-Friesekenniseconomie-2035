@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { OccupationProfile } from '../atlas/model';
 import { occupationHref } from '../atlas/search';
 import { relevantActivityRows } from './OccupationSectors';
@@ -63,6 +62,34 @@ export function filterEmploymentOccupations(
     ),
   );
 }
+export function EmploymentDisclaimer({
+  id = 'employment-occupation-scope',
+}: { id?: string } = {}) {
+  return (
+    <aside className="employment-occupation-disclaimer" aria-labelledby={id}>
+      <h3 id={id}>Let op: sectorcijfers zijn geen beroepsaantallen</h3>
+      <p>
+        De getoonde cijfers geven aan hoeveel mensen werkzaam zijn binnen een bepaalde
+        bedrijfsactiviteit (SBI-code), niet hoeveel mensen een specifiek beroep
+        uitoefenen. Binnen een sector komen vaak verschillende beroepen voor. Zo werken
+        in een ziekenhuis niet alleen artsen en verpleegkundigen, maar ook accountants,
+        HR-managers en administratief medewerkers. Zij worden allemaal meegeteld bij de
+        bedrijfsactiviteit van het ziekenhuis.
+      </p>
+      <p>
+        Bij gespecialiseerde bedrijven kan de bedrijfsactiviteit nauwer aansluiten bij
+        een bepaald beroep. Ook dan is niet bekend hoeveel medewerkers dat beroep
+        daadwerkelijk uitoefenen.
+      </p>
+      <p>
+        De koppelingen geven daarom alleen inzicht in de inhoudelijke relatie tussen
+        beroepen en bedrijfsactiviteiten. Het ontbreken van een koppeling betekent niet
+        dat een beroep binnen die sector niet voorkomt.
+      </p>
+    </aside>
+  );
+}
+
 export function EmploymentOccupations({
   matches,
   loading = false,
@@ -72,8 +99,6 @@ export function EmploymentOccupations({
   loading?: boolean;
   error?: boolean;
 }) {
-  const [query, setQuery] = useState('');
-  const found = filterEmploymentOccupations(matches, query);
   const sources = [
     ...new Map(
       matches
@@ -106,38 +131,23 @@ export function EmploymentOccupations({
       <p className="eyebrow">Beroepsgroepen</p>
       <h2>Aansluitende beroepsgroepen</h2>
       <p className="profile-section-intro">
-        Deze beroepsgroepen sluiten inhoudelijk aan bij de bedrijfsactiviteiten. De
-        koppelingen laten niet zien hoeveel mensen in deze beroepsgroepen werken.
+        Deze beroepsgroepen sluiten inhoudelijk aan bij de bedrijfsactiviteiten.
       </p>
+      <EmploymentDisclaimer />
       {loading ? (
         <p role="status">Beroepsgroepen laden…</p>
       ) : error ? (
         <p role="alert">De beroepskoppelingen konden niet worden geladen.</p>
       ) : (
         <>
-          {!!matches.length && (
-            <label className="education-profession-search">
-              Zoek een beroepsgroep
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Zoek op beroepsnaam of ISCO-code"
-              />
-            </label>
-          )}
           <p className="education-result-count" role="status">
-            {query
-              ? `${found.length} van ${matches.length} beroepsgroepen gevonden`
-              : `${matches.length} aansluitende beroepsgroepen`}
+            {matches.length} aansluitende beroepsgroepen
           </p>
           {!matches.length ? (
             <p>
               Er zijn nog geen inhoudelijke beroepskoppelingen beschikbaar voor deze
               bedrijfsactiviteiten.
             </p>
-          ) : !found.length ? (
-            <p>Geen beroepsgroepen gevonden voor deze zoekopdracht.</p>
           ) : (
             <div
               className="employment-occupation-table-scroll"
@@ -155,7 +165,7 @@ export function EmploymentOccupations({
                   </tr>
                 </thead>
                 <tbody>
-                  {found.map((row) => (
+                  {matches.map((row) => (
                     <tr key={row.code}>
                       <td>
                         <a href={occupationHref(row.code)}>{row.code}</a>

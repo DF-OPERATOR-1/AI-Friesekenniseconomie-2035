@@ -1,4 +1,4 @@
-import { EducationInfo } from './EducationInfo';
+import { EducationInfo, EMPLOYMENT_RANGE_INFO } from './EducationInfo';
 import { RelatedSearch, normalizeSearch } from './RelatedSearch';
 import {
   buildEmploymentSearchIndex,
@@ -337,14 +337,19 @@ export function Employment({
   );
   const matches = useMemo(() => {
     const search = normalizeSearch(searchQuery.trim());
+    // Een bekende ISCO-code verwijst naar het beroep, ook als dezelfde cijfers
+    // toevallig een andere bedrijfsactiviteit in de SBI-indeling aanduiden.
+    const isOccupationCode =
+      /^\d{4}$/.test(search) &&
+      profiles.some((profile) => profile.isco_code === search);
     return search
       ? eligible.filter(
           (row) =>
             Boolean(occupationLabels.get(row.code)?.length) ||
-            searchText.get(row.code)!.includes(search),
+            (!isOccupationCode && searchText.get(row.code)!.includes(search)),
         )
       : eligible;
-  }, [eligible, searchQuery, occupationLabels, searchText]);
+  }, [eligible, searchQuery, occupationLabels, searchText, profiles]);
   const rows = useMemo(() => {
     if (matches === eligible) return eligible;
     const visible = employmentVisibleCodes(
@@ -573,14 +578,14 @@ export function Employment({
             {selected.grouped && (
               <div className="employment-members">
                 <h2>Deze SBI-codes vallen onder deze groep</h2>
+                <p className="source-caption">
+                  De cijfers gelden voor deze codes samen.
+                </p>
                 <ul>
                   {selected.members?.map((member) => (
                     <li key={member.source_code}>{membershipLabel(member)}</li>
                   ))}
                 </ul>
-                <p className="source-caption">
-                  De cijfers gelden voor deze codes samen.
-                </p>
               </div>
             )}
           </section>
@@ -599,8 +604,8 @@ export function Employment({
       <p className="eyebrow">Bedrijfsactiviteiten en beroepen</p>
       <h1 className="overview-page-title">Werkenden in Fryslân</h1>
       <p className="education-intro">
-        Kies een bedrijfsactiviteit om te zien hoe de werkenden over de leeftijdsgroepen
-        zijn verdeeld.
+        Ontdek hoeveel mensen in Fryslân wonen en werken, hoe hun leeftijdsopbouw en
+        contracturen zich ontwikkelen en wat de verwachte uitstroom is.
       </p>
       {!data && (
         <p role={failed ? 'alert' : 'status'}>
@@ -645,7 +650,7 @@ export function Employment({
             </label>
             <div className="related-search-field">
               <label className="employment-filter">
-                <span>Zoek op SBI-code, naam of beroep</span>
+                <span>Zoek op beroep of ISCO-08-code</span>
                 <input
                   type="search"
                   autoComplete="off"
@@ -657,7 +662,7 @@ export function Employment({
                   }}
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Bijvoorbeeld 62, software of verpleegkundige"
+                  placeholder="Bijvoorbeeld accountant of 2411"
                 />
               </label>
               <RelatedSearch
@@ -672,7 +677,7 @@ export function Employment({
             <h2>Bedrijfsactiviteiten in de SBI-indeling</h2>
             <p>
               {suppliedCount.toLocaleString('nl-NL')} beschikbare SBI-codes. Kies een
-              code of naam voor de cijfers.
+              code of bedrijfsactiviteit voor de cijfers.
             </p>
             <div className="employment-table-actions">
               <button
@@ -762,8 +767,7 @@ export function EmploymentSummaryCards({
           </p>
           {typeof value === 'string' && value.includes('–') && (
             <p className="education-summary-scope education-range-label">
-              Bandbreedte{' '}
-              <EducationInfo text="Een bandbreedte toont het minimum en maximum. Elk afgeschermd aantal ‘<10’ telt mee als 0 tot en met 9." />
+              Bandbreedte <EducationInfo text={EMPLOYMENT_RANGE_INFO} />
             </p>
           )}
         </article>

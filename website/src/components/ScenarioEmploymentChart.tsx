@@ -1,4 +1,4 @@
-import { RangeInfo } from './EducationInfo';
+import { RangeInfo, EMPLOYMENT_RANGE_INFO } from './EducationInfo';
 import type { EmploymentRecord } from './SectorEmployment';
 import type { Interval } from './scenario2035';
 import { formatInterval } from './scenario2035';
@@ -64,7 +64,7 @@ export function ScenarioEmploymentChart({
         ) && (
           <span>
             <i className="scenario-outflow-key uncertain" />
-            <RangeInfo />
+            <RangeInfo text={EMPLOYMENT_RANGE_INFO} />
           </span>
         )}
       </div>

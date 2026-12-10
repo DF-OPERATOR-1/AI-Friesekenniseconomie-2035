@@ -10,7 +10,9 @@ class RestgroepScenarioTests(unittest.TestCase):
     def test_suppressed_counts_are_bounds_and_unknown_is_not_zero(self):
         part = [('opleiding-a', '10'), ('opleiding-b', '<5'), ('opleiding-c', '0')]
         self.assertEqual(summarize(part), dict(
-            lower=11, upper=14, status='afgeschermd', source_cells=3))
+            lower=10, upper=14, status='afgeschermd', source_cells=3))
+        self.assertEqual(summarize([('afgeschermd', '<5')]), dict(
+            lower=0, upper=4, status='afgeschermd', source_cells=1))
         self.assertIsNone(summarize(part + [('opleiding-d', '')])['lower'])
         self.assertIsNone(summarize([('same', '10'), ('same', '10')])['lower'])
 

@@ -1,4 +1,4 @@
-import { RelatedSearch, matchesSearch, occupationQueryProfiles } from './RelatedSearch';
+import { RelatedSearch } from './RelatedSearch';
 import type { OccupationProfile } from '../atlas/model';
 import { loadMatches, MboSource, type MboRelation } from './MboMatches';
 import { EducationPagination } from './EducationSourceTable';
@@ -97,6 +97,26 @@ export function availableLevels(courses: Course[], year: string, type = '') {
   });
 }
 
+function courseSearchText(
+  course: Pick<Course, 'code' | 'education_type'>,
+  current: CourseYear,
+  occupationNames: string[] = [],
+) {
+  return normalize(
+    [
+      course.code,
+      ...(current.names ?? []),
+      ...(current.institutions ?? []),
+      ...(current.places ?? []),
+      ...(current.qualifications ?? []).flatMap((q) => [q.code, q.name]),
+      ...(current.pathways ?? []),
+      pathwaySummary(current.pathways ?? [], course.education_type),
+      ...(current.offer_names ?? []),
+      ...occupationNames,
+    ].join(' '),
+  );
+}
+
 export function filterCourses(
   courses: Course[],
   year: string,
@@ -111,18 +131,10 @@ export function filterCourses(
       course.years[year] ? [{ ...course, current: course.years[year] }] : [],
     )
     .filter(({ code, current, education_type }) => {
-      const haystack = normalize(
-        [
-          code,
-          ...current.names,
-          ...current.institutions,
-          ...(current.places ?? []),
-          ...current.qualifications.flatMap((q) => [q.code, q.name]),
-          ...current.pathways,
-          pathwaySummary(current.pathways, education_type),
-          ...(current.offer_names ?? []),
-          ...(occupationLabels[`${education_type}:${code}`] ?? []),
-        ].join(' '),
+      const haystack = courseSearchText(
+        { code, education_type },
+        current,
+        occupationLabels[`${education_type}:${code}`] ?? [],
       );
       return (
         (!educationType || education_type === educationType) &&
@@ -185,16 +197,22 @@ export function courseOccupationSearchLabels(
   query: string,
 ) {
   if (!query.trim()) return {};
-  const matched = new Map(
-    occupationQueryProfiles(profiles, query).map((profile) => [
-      profile.isco_code,
-      profile,
-    ]),
+  const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+  const profilesByCode = new Map(
+    profiles.map((profile) => [profile.isco_code, profile]),
   );
   const labels: Record<string, string[]> = {};
   for (const course of courses) {
     const current = course.years[year];
     if (!current) continue;
+    const courseText = courseSearchText(course, current);
+    const matchesCombinedQuery = (occupationText: string) => {
+      const text = normalize(occupationText);
+      return (
+        terms.some((term) => text.includes(term)) &&
+        terms.every((term) => courseText.includes(term) || text.includes(term))
+      );
+    };
     const names =
       course.education_type === 'mbo'
         ? relations
@@ -202,21 +220,26 @@ export function courseOccupationSearchLabels(
               (row) =>
                 row.code === course.code &&
                 row.years.includes(year) &&
-                (matchesSearch(`${row.occupation} ${row.isco}`, query) ||
-                  (matched.has(row.isco) &&
-                    matchesSearch(
-                      `${row.isco} ${matched.get(row.isco)!.title}`,
-                      query,
-                    ))),
+                matchesCombinedQuery(
+                  `${row.occupation} ${row.isco} ${profilesByCode.get(row.isco)?.title ?? ''}`,
+                ),
             )
             .map((row) => row.occupation)
         : (course.occupations ?? [])
-            .filter(
-              (row) =>
+            .filter((row) => {
+              const profile = profilesByCode.get(row.code);
+              return (
                 current.levels.includes(row.degree) &&
-                (matchesSearch(`${row.name} ${row.code}`, query) ||
-                  matched.has(row.code)),
-            )
+                matchesCombinedQuery(
+                  [
+                    row.name,
+                    row.code,
+                    profile?.title ?? '',
+                    ...(profile?.occupation_names ?? []),
+                  ].join(' '),
+                )
+              );
+            })
             .map((row) => row.name);
     if (names.length)
       labels[`${course.education_type}:${course.code}`] = [...new Set(names)];
@@ -238,12 +261,36 @@ export function filteredCourseGroups(
       (course) => `${course.education_type}:${course.code}`,
     ),
   );
-  return groupCourseResults(filterCourses(courses, year, '', '', educationType)).filter(
-    (group) =>
+  const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+  const relevance = (group: ReturnType<typeof groupCourseResults>[number]) => {
+    if (!terms.length) return 0;
+    const names = normalize(group.current.names.join(' '));
+    if (terms.every((term) => names.includes(term))) return 0;
+    if (terms.some((term) => names.includes(term))) return 1;
+    const direct = group.registrations.some((registration) => {
+      const labels =
+        occupationLabels[`${registration.education_type}:${registration.code}`] ?? [];
+      return (
+        labels.length > 0 &&
+        (registration.education_type === 'mbo' ||
+          registration.occupations?.some(
+            (relation) => relation.kind === 'DIRECT' && labels.includes(relation.name),
+          ))
+      );
+    });
+    return direct ? 2 : 3;
+  };
+  return groupCourseResults(filterCourses(courses, year, '', '', educationType))
+    .filter((group) =>
       group.registrations.some((registration) =>
         matches.has(`${registration.education_type}:${registration.code}`),
       ),
-  );
+    )
+    .sort(
+      (a, b) =>
+        relevance(a) - relevance(b) ||
+        a.current.names[0].localeCompare(b.current.names[0], 'nl'),
+    );
 }
 
 // Combine codes only when their equivalence has been checked against an official source.
@@ -697,9 +744,12 @@ export function Education({
   return (
     <section className="container section education-page">
       <p className="eyebrow">OPLEIDINGEN & BEROEPEN</p>
-      <h1 className="overview-page-title">Opleidingen en bijbehorende beroepen</h1>
+      <h1 className="overview-page-title">Opleidingen in Fryslân</h1>
       <p className="education-intro">
-        Ontdek welke opleidingen in Fryslân worden aangeboden en welke beroepen daarbij
+        Ontdek welke opleidingen in Fryslân worden aangeboden door te zoeken op een
+        opleiding of beroep en te filteren op jaar, onderwijssoort en niveau. Klik op
+        een opleiding om te zien hoeveel studenten en afgestudeerden er zijn, hoe deze
+        aantallen zich door de jaren heen ontwikkelen en welke beroepsgroepen daarbij
         aansluiten.
       </p>
       <div
@@ -721,7 +771,7 @@ export function Education({
                 }
               }}
               value={query}
-              placeholder="Bijvoorbeeld verpleegkunde of verpleegkundige"
+              placeholder="Bijvoorbeeld bedrijfskunde of verpleegkundige"
               onChange={(event) => setQuery(event.target.value)}
             />
           </label>
@@ -814,7 +864,8 @@ export function Education({
         {data && (
           <>
             <p className="occupation-result-count" role="status">
-              {found.length} opleidingen in {year}
+              {found.length} opleidingen{query.trim() ? ` voor ‘${query.trim()}’` : ''}{' '}
+              in {year}
             </p>
             {!found.length && (
               <p>

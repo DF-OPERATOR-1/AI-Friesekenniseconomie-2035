@@ -1,4 +1,4 @@
-import { RangeInfo } from './EducationInfo';
+import { RangeInfo, EMPLOYMENT_RANGE_INFO } from './EducationInfo';
 import {
   UncertaintyPattern as EmploymentUncertaintyPattern,
   UncertaintyLegendKey as EmploymentRangeKey,
@@ -120,7 +120,7 @@ export function EmploymentTrend({
                   text={
                     measure === 'hours'
                       ? 'De bandbreedte toont de laagste en hoogste berekenbare contracturen. Afgeschermde aantallen en uren werken in de berekening door.'
-                      : 'Een bandbreedte toont het minimum en maximum. Elk afgeschermd aantal ‘<10’ telt mee als 0 tot en met 9.'
+                      : EMPLOYMENT_RANGE_INFO
                   }
                 />
               </li>
@@ -224,7 +224,9 @@ export function EmploymentTrend({
           </p>
         </>
       ) : (
-        <p>Voor deze selectie zijn geen vergelijkbare jaarcijfers beschikbaar.</p>
+        <p className="employment-trend-empty" role="status">
+          Voor deze selectie is er geen data beschikbaar.
+        </p>
       )}
     </figure>
   );

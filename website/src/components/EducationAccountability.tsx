@@ -45,8 +45,8 @@ export function EducationAccountability() {
         <h4>Wat betekenen deze koppelingen?</h4>
         <p>
           De koppelingen geven een indicatie van de relatie tussen opleidingen en
-          beroepsgroepen. Ze betekenen niet dat afgestudeerden automatisch voor ieder
-          gekoppeld beroep gekwalificeerd zijn of daarin terechtkomen.
+          beroepsgroepen. Een koppeling betekent niet automatisch dat een afgestudeerde
+          dit beroep gaat uitoefenen.
         </p>
         <p>
           Sommige koppelingen zijn breed of onzeker. Ook kan het voorkomen dat voor een
@@ -75,6 +75,12 @@ export function EducationAccountability() {
           beroepsbeschrijving vergeleken. Oudere opleidingscodes worden alleen verbonden
           via dezelfde gecontroleerde SBB-kwalificatie en hetzelfde niveau, voor de
           bijbehorende schooljaren.
+        </p>
+        <p>
+          Deze inhoudelijk gecontroleerde koppelingen worden gebruikt voor zowel de
+          Friese selectie als de beschikbare landelijke mbo-suggesties. Een overeenkomst
+          in werkzaamheden is geen meting van de feitelijke arbeidsmarktinstroom of van
+          het aantal afgestudeerden dat een beroep gaat uitoefenen.
         </p>
         <aside
           className="methodology-references"

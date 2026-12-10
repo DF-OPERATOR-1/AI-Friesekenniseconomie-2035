@@ -269,6 +269,22 @@ const references: Record<ReferenceTopic, ReactNode> = {
         </a>
         .
       </li>
+      <li>
+        Nationale Nederlanden. (2026, 12 oktober).{' '}
+        <em>Wat is het verschil tussen je AOW-leeftijd en je pensioenleeftijd?</em>{' '}
+        <a href="https://www.nn.nl/Inspiratie/AOW-en-pensioenleeftijd.htm">
+          https://www.nn.nl/Inspiratie/AOW-en-pensioenleeftijd.htm
+        </a>
+        .
+      </li>
+      <li>
+        Sociale Verzekeringsbank. (z.d.). <em>Uw AOW-leeftijd</em>. Geraadpleegd op 10
+        december 2026, van{' '}
+        <a href="https://www.svb.nl/nl/aow/aow-leeftijd/uw-aow-leeftijd">
+          https://www.svb.nl/nl/aow/aow-leeftijd/uw-aow-leeftijd
+        </a>
+        .
+      </li>
     </>
   ),
   validation: (

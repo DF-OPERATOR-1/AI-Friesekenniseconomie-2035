@@ -253,10 +253,12 @@ export function Methodology() {
             <p>
               We nemen de gepubliceerde beroepsscores over en koppelen ze aan ISCO-08.
               We hebben de oorspronkelijke enquête niet opnieuw uitgevoerd. Voor de
-              algemene AI-variant in de perceptuele kaart reconstrueren we daarnaast de
-              ongestandaardiseerde AIOE uit de oorspronkelijke invoer en
-              constructiecode. Die reconstructie sluit vrijwel volledig aan op de
-              gepubliceerde scores.
+              algemene AI-variant reconstrueren we daarnaast de ongestandaardiseerde
+              AIOE uit de oorspronkelijke invoer en constructiecode. Die reconstructie
+              sluit vrijwel volledig aan op de gepubliceerde scores. De perceptuele
+              kaart, de grafiek AI-blootstelling per beroep en de beroepsprofielen
+              gebruiken dezelfde oorspronkelijke schaal voor algemene AI. De taalmodel-
+              en beeldgeneratie-indices hebben hun eigen schaal.
             </p>
             <References topic="exposure" />
           </div>
@@ -379,6 +381,13 @@ export function Methodology() {
               kijken daarbij naar de werkzaamheden en vaardigheden die bij een beroep
               horen, niet naar hoeveel AI er al wordt gebruikt.
             </p>
+            <p>
+              In de perceptuele kaart vergelijken we AI-blootstelling en
+              complementariteit met de medianen van de beroepsgroepen waarvoor beide
+              scores beschikbaar zijn. Deze referentie blijft gelijk bij zoeken en
+              filteren. De vlakken geven relatieve posities aan en zijn geen gemeten
+              kansen op baanverlies.
+            </p>
             <References topic="classification" />
           </div>
         </details>
@@ -429,8 +438,8 @@ export function Methodology() {
         <p>
           We gebruiken CBS-microdata om te laten zien hoeveel mensen in Fryslân wonen en
           werken, wat de leeftijdsopbouw is en hoeveel contracturen zij hebben. Ook
-          schatten we hoeveel werknemers in 2035 naar verwachting uitstromen door
-          pensionering. De cijfers zijn ingedeeld naar bedrijfsactiviteit.
+          schatten we hoeveel werkenden tussen 2026 en 2035 naar verwachting de
+          AOW-leeftijd bereiken. De cijfers zijn ingedeeld naar bedrijfsactiviteit.
         </p>
         <details className="methodology-disclosure" id="methodologie-arbeidsmarkt">
           <summary>
@@ -452,23 +461,66 @@ export function Methodology() {
             </p>
             <h3>Wat betekenen de aantallen en uren?</h3>
             <p>
-              De bestanden met leeftijdsopbouw laten per leeftijdsgroep zien hoeveel
-              mensen werken en hoeveel contracturen zij samen hebben. In de grafieken
-              kun je de totale contracturen of het gemiddelde per persoon bekijken.
+              Binnen de CBS-microdataomgeving zijn twee datasets samengesteld: één met
+              het aantal werkenden per leeftijdscategorie en SBI-code en één met het
+              totale aantal contracturen voor dezelfde indeling. Alle beschikbare jaren
+              van 2018 tot en met 2025 zijn behouden om de ontwikkeling van de
+              leeftijdsopbouw te kunnen volgen. In de grafieken kun je de totale
+              contracturen of het gemiddelde per persoon bekijken.
             </p>
             <p>
-              Bedrijfsactiviteiten zijn ingedeeld volgens SBI 2008. Met een SBI-code
-              kies je bijvoorbeeld een activiteit binnen de landbouw, zorg of ICT. De
-              drie resultaatbestanden zijn in 2026 gepubliceerd en staan als CSV, Excel
-              en Stata bij{' '}
+              We sluiten aan bij de CBS-leeftijdscategorieën: jonger dan 20 jaar, 20 tot
+              40 jaar, 40 tot 65 jaar en 65 jaar en ouder. De oorspronkelijke
+              categorieën 65 tot 80 jaar en 80 jaar en ouder zijn samengevoegd. Het
+              aantal werkenden in de leeftijdscategorie van 80 jaar en ouder is zo klein
+              dat afzonderlijke cijfers vrijwel altijd zouden moeten worden afgeschermd.
+              Door samenvoeging kunnen waar mogelijk wel cijfers worden gepubliceerd.
+            </p>
+            <h3>Welke SBI-indeling gebruiken we?</h3>
+            <p>
+              De werkenden- en uitstroomcijfers en de getoonde Nederlandse
+              bedrijfsactiviteiten zijn ingedeeld volgens <strong>SBI 2008</strong>,
+              niet volgens SBI 2025. Met een SBI-code kies je bijvoorbeeld een
+              activiteit binnen de landbouw, zorg of ICT. De drie resultaatbestanden
+              zijn in 2026 gepubliceerd en staan als CSV, Excel en Stata bij{' '}
               <a href="#open-data/werkgelegenheid-microcbs">Bronnen en open data</a>.
             </p>
             <h3 id="methodologie-uitstroom">Hoe is de uitstroom in 2035 geschat?</h3>
             <p>
-              Met de vastgestelde en verwachte AOW-leeftijden schatten we hoeveel
-              werknemers in 2035 naar verwachting met pensioen gaan. Met hun
-              contracturen uit SPOLISBUS schatten we hoeveel arbeidsuren daardoor
-              vrijkomen. Dit is een verwachting, geen vaststaand aantal.
+              De verwachte demografische uitstroom is het aantal werkenden dat tussen
+              2026 en 2035 naar verwachting de AOW-leeftijd bereikt. Dit is een
+              cumulatief aantal over die hele periode, geen uitstroom in alleen het
+              kalenderjaar 2035. Het bereiken van de AOW-leeftijd is een benadering voor
+              demografische uitstroom en betekent niet dat iedereen op dat moment
+              daadwerkelijk stopt met werken.
+            </p>
+            <h4>Waarom gebruiken we de AOW-leeftijd?</h4>
+            <p>
+              We gebruiken de vastgestelde en verwachte AOW-leeftijden van de Sociale
+              Verzekeringsbank (SVB). De AOW-leeftijd is gebaseerd op de geboortedatum
+              en biedt een eenduidige basis. De ingangsdatum van het werkgeverspensioen
+              kan per sector en pensioenregeling verschillen en kan doorgaans worden
+              vervroegd of uitgesteld. Nationale Nederlanden licht dit onderscheid
+              tussen AOW en werkgeverspensioen toe.
+            </p>
+            <p>
+              Voor de aangeleverde berekening zijn voor jaren na 2031 de toen
+              gepubliceerde verwachte AOW-leeftijden van de SVB gebruikt, omdat die nog
+              niet definitief waren vastgesteld. Het verwachte AOW-jaar is berekend door
+              het geboortejaar en de bijbehorende vastgestelde of verwachte AOW-leeftijd
+              op te tellen en de uitkomst af te ronden op een heel jaar. Latere
+              wijzigingen in de SVB-verwachtingen zijn niet automatisch in deze
+              aangeleverde berekening verwerkt.
+            </p>
+            <h4>Hoe voorkomen we dubbeltellingen?</h4>
+            <p>
+              De brongegevens bevatten de jaren 2018–2025. Een persoon kan daardoor in
+              acht verschillende jaren voorkomen. Voor de uitstroom is per persoon
+              uitsluitend de meest recente waarneming behouden. Vervolgens is
+              geselecteerd wie naar verwachting tussen 2026 en 2035 de AOW-leeftijd
+              bereikt. Deze personen zijn per SBI-code opgeteld, zodat iedere persoon
+              één keer meetelt in de verwachte uitstroom. De meerjarige bestanden voor
+              de leeftijdsopbouw blijven wel alle beschikbare jaren bevatten.
             </p>
             <p>
               De uitstroomdata zijn gebaseerd op de cumulatieve groei van het aantal
@@ -485,7 +537,11 @@ export function Methodology() {
               vijfcijferige SBI-code. Zijn er binnen een code minder dan tien werkenden
               in totaal? Dan voegen we activiteiten samen binnen een hoger SBI-niveau.
               Dat gebeurt totdat er minimaal tien werkenden zijn, waar nodig tot het
-              SBI-bedrijfstakniveau (tweecijferige SBI-code).
+              SBI-bedrijfstakniveau (tweecijferige SBI-code). Bij de leeftijdsopbouw
+              wordt voor deze grens eerst het aantal werkenden over alle
+              leeftijdscategorieën opgeteld. Dezelfde stapsgewijze aggregatiemethode is
+              afzonderlijk op de uitstroom toegepast. Daardoor kan het beschikbare
+              detailniveau per bedrijfsactiviteit en resultaatbestand verschillen.
             </p>
             <h3>Waarom staat er soms ‘&lt;10’?</h3>
             <p>
@@ -499,6 +555,11 @@ export function Methodology() {
               Bij tien of meer werkenden kunnen nul contracturen wel zichtbaar zijn. Het
               gaat hierbij om werkenden met een nulurencontract. Een nulwaarde is dus
               iets anders dan een afgeschermde waarde.
+            </p>
+            <p>
+              Voor afgeschermde aantallen personen gebruiken we een bandbreedte van 0
+              tot en met 9 per cel met ‘&lt;10’. Ontbrekende cijfers zonder zo’n
+              afschermingscode blijven onbekend. We verzinnen geen exact aantal.
             </p>
             <References topic="labour" />
           </div>
@@ -675,6 +736,23 @@ export function Methodology() {
               gegevens per onderwijslocatie beschikbaar stelt, konden deze locaties niet
               afzonderlijk uit de cijfers worden verwijderd.
             </p>
+            <h3>Friese cijfers en landelijke opleidingssuggesties</h3>
+            <p>
+              Opleidingen in Fryslân toont de Friese onderwijsselectie. Bij Beroepen
+              tonen we daarnaast landelijke opleidingssuggesties voor mbo, hbo en wo uit
+              de beschikbare bronjaren, voor zover er een onderbouwde beroepskoppeling
+              beschikbaar is. Met het filter kun je de lijst tot de Friese selectie
+              beperken. Alleen opleidingen uit die selectie hebben een link naar lokale
+              opleidingscijfers.
+            </p>
+            <p>
+              Gelijke mbo-opleidingsnamen met hetzelfde niveau worden in de suggesties
+              bij beroepen één keer getoond, met de bijbehorende CREBO-codes. Voor het
+              combineren van historische aantallen gebruiken we alleen codefamilies die
+              via SBB zijn gecontroleerd, met de bijbehorende schooljaren en
+              geldigheidsperioden. Een bundeling voor weergave is dus niet automatisch
+              een reden om aantallen op te tellen.
+            </p>
             <h3>Wat betekenen de aantallen?</h3>
             <p>
               De aantallen studenten en afgestudeerden zijn gebaseerd op de beschikbare
@@ -706,11 +784,13 @@ export function Methodology() {
               exact bekend.
             </p>
             <p>
-              Bij mbo, hbo en wo betekent ‘&lt;5’ dat het aantal tussen 0 en 4 ligt. We
-              berekenen daarom een minimum en een maximum. Voor het minimum tellen we
+              Voor de Friese onderwijsselectie gebruiken we bij mbo, hbo en wo een
+              bandbreedte tussen 0 en 4 per cel met ‘&lt;5’. Voor het minimum tellen we
               alleen de bekende aantallen op. Voor het maximum tellen we daar 4 bij op
-              voor elke keer dat ‘&lt;5’ voorkomt. Grafieken en totalen tonen deze
-              bandbreedte. Als alle aantallen bekend zijn, tonen we het exacte totaal.
+              voor elke afgeschermde cel. Grafieken en totalen tonen deze bandbreedte.
+              Als alle aantallen bekend zijn, tonen we het exacte totaal. De landelijke
+              restgroep heeft een afzonderlijke verwerking; die lichten we hieronder toe
+              bij Toekomst 2035.
             </p>
             <h3>Wat zeggen de cijfers over werk in Fryslân?</h3>
             <p>
@@ -762,9 +842,10 @@ export function Methodology() {
             </p>
             <h4>Transformatie zonder groot banenverlies</h4>
             <p>
-              Het aantal werkenden blijft ongeveer gelijk, maar taken veranderen door
-              AI. Bijscholing en aanpassing van opleidingen en functies kunnen helpen om
-              daarop aan te sluiten.
+              Vraag en aanbod zijn precies in evenwicht en de benodigde personeelsomvang
+              blijft gelijk aan 2025. Bij hoge AI-blootstelling kunnen vooral de taken
+              en benodigde vaardigheden veranderen. Bijscholing en aanpassing van
+              opleidingen en functies kunnen helpen om daarop aan te sluiten.
             </p>
             <h4>De startersparadox</h4>
             <p>
@@ -778,17 +859,43 @@ export function Methodology() {
               tekorten ontstaan. Overstappen en omscholen kunnen helpen om vraag en
               aanbod in Fryslân beter op elkaar aan te laten sluiten.
             </p>
+            <h4>Welke scenario’s worden automatisch gekoppeld?</h4>
+            <p>
+              Verdringing en overschot sluit aan bij een berekend overschot en het
+              AI-profiel hoger substitutierisico. Versterking bij krapte sluit aan bij
+              een berekend tekort. Transformatie zonder groot banenverlies vereist exact
+              evenwicht, een ongewijzigde personeelsvraag en hoge AI-blootstelling.
+            </p>
+            <p>
+              De startersparadox en regionale mobiliteit blijven inhoudelijke
+              verkenningen. Automatische toewijzing vereist aanvullende aannames over
+              het verdwijnen van instaptaken of een tekort in een verwant beroep. Deze
+              aanvullende invoer is in de huidige rekentool niet beschikbaar; deze twee
+              scenario’s worden daarom niet automatisch toegewezen. Niet iedere
+              berekende balans krijgt een scenario.
+            </p>
             <FutureSources />
           </div>
         </details>
         <details className="methodology-disclosure" id="scenario-gegevens">
           <summary>Welke cijfers gebruiken we en hoe rekenen we?</summary>
           <div className="methodology-disclosure-content">
+            <h3>Welke beroepsgroepen kun je verkennen?</h3>
+            <p>
+              De keuzelijst bevat concrete beroepsgroepen met gekoppelde opleidingen en
+              werkendencijfers voor inhoudelijk aansluitende bedrijfsactiviteiten. Een
+              ontbrekende AI-score sluit een beroep niet uit. Een beroep kunnen kiezen
+              betekent nog niet dat alle onderdelen van de berekening compleet zijn. Een
+              arbeidsmarktbalans verschijnt pas als er bruikbare instroom, vergelijkbare
+              werkenden- en uitstroomcijfers en geldige aannames zijn.
+            </p>
             <h3>Instroom vanuit het onderwijs</h3>
             <p>
-              Voor de berekening van de potentiële onderwijsinstroom worden DUO-cijfers
-              over afgestudeerden gebruikt: voor mbo tot en met 2025 en voor hbo en wo
-              tot en met 2024.
+              De potentiële onderwijsinstroom wordt berekend uit DUO-cijfers over
+              afgestudeerden, niet uit studentenaantallen. Het basisjaar is het laatste
+              beschikbare diplomajaar per onderwijssoort: 2025 voor mbo en 2024 voor hbo
+              en wo. Als een opleiding in dat basisjaar geen bruikbare cijfers heeft,
+              vervangen we die niet stilzwijgend door een ander jaar.
             </p>
             <p>
               Op basis van de gekoppelde opleidingen wordt geschat hoeveel
@@ -804,6 +911,13 @@ export function Methodology() {
               </li>
             </ul>
             <p>
+              Standaard verdelen we de afgestudeerden van een opleiding gelijk over de
+              gekoppelde beroepen. Je kunt deze beroepsaandelen aanpassen. De expliciet
+              ingevulde aandelen mogen samen niet boven 100% komen; de resterende ruimte
+              wordt verdeeld over de overige gekoppelde beroepen. Dit is een
+              scenario-aanname, geen gemeten beroepskeuze.
+            </p>
+            <p>
               Voor blijven werken in Fryslân gebruiken we standaard 66%, gebaseerd op de
               Friese ImagoMonitor 2025. Dit percentage gaat over Friese studenten die
               overwegen hier te werken, niet over daadwerkelijk behouden afgestudeerden.
@@ -813,18 +927,22 @@ export function Methodology() {
             </p>
             <h4>Hoe rekenen we de instroom door?</h4>
             <p>
-              Per opleiding starten we met het meest recente aantal afgestudeerden. Uit
-              de ontwikkeling tussen 2021 en dat bronjaar berekenen we een gemiddeld
-              jaarlijks groeipercentage. Dit doen we apart voor de Friese
-              onderwijsselectie en voor de rest van Nederland: de landelijke aantallen
-              afgestudeerden minus de Friese onderwijsselectie.
+              Per opleiding gebruiken we de ontwikkeling tussen 2021 en het basisjaar om
+              een gemiddeld samengesteld jaarlijks groeipercentage te berekenen. Dit
+              doen we apart voor de Friese onderwijsselectie en de rest van Nederland.
+              Die restgroep bestaat uit de landelijke bronregels die niet in de Friese
+              projectselectie zitten. Door de geografische beperkingen van de
+              mbo-selectie is dit geen exacte verdeling naar woonplaats of
+              onderwijslocatie.
             </p>
             <p>
               Daarmee ramen we voor ieder jaar van 2025 tot en met 2035 het aantal
               nieuwe afgestudeerden. De groei of afname werkt ieder jaar verder door. Op
               elk jaaraantal passen we vervolgens het beroepsaandeel en het aandeel dat
               in Fryslân blijft of daarheen komt toe. Zo ontstaat per opleiding en per
-              jaar een potentiële bijdrage aan het beroep.
+              jaar een potentiële bijdrage aan het beroep. We tellen de instroom van
+              2025 tot en met 2035 op: elf jaarlijkse bijdragen. Het is dus een
+              cumulatief totaal, geen instroom van uitsluitend het jaar 2035.
             </p>
             <p>
               De bijdragen van alle geselecteerde opleidingen uit de Friese
@@ -833,6 +951,22 @@ export function Methodology() {
               van de bandbreedte. De onder- en bovengrens van de broncijfers blijven in
               de berekende instroom zichtbaar. De instroomkaart, grafiek en
               scenarioberekening gebruiken dezelfde totalen.
+            </p>
+            <p>
+              Voor de Friese onderwijsselectie en de landelijke restgroep gebruiken we
+              dezelfde bandbreedte: 0 tot en met 4 per cel met ‘&lt;5’. Voor de
+              historische groeiaanname gebruiken we het midden van de toepasselijke
+              bronbandbreedte. De bandbreedtes geven de onzekerheid in de afgeschermde
+              broncijfers weer, niet alle onzekerheid over toekomstige groei,
+              beroepskeuze of behoud.
+            </p>
+            <p>
+              Als een historische groeivoet niet kan worden afgeleid, bijvoorbeeld door
+              een ontbrekend vergelijkingsjaar of een nulbasis, kan een eigen
+              groeiaanname nodig zijn. Beschikbare bijdragen blijven meetellen als een
+              andere bijdrage ontbreekt; dat wordt bij het resultaat vermeld. Zo’n
+              totaal kan dus onvolledig zijn. Een gemeten nul of een geldig ingesteld
+              instroomaandeel van nul blijft onderscheiden van ontbrekende gegevens.
             </p>
             <h3>Werkgelegenheid en verwachte uitstroom</h3>
             <p>
@@ -858,8 +992,20 @@ export function Methodology() {
               cumulatieve groei van het aantal personen vanaf basisjaar 2025. Deze groei
               is al in de uitstroomraming verwerkt. We trekken de raming één keer af en
               vermenigvuldigen deze niet opnieuw met tien of met de ingestelde
-              werkgelegenheidsgroei. Bij ontbrekende uitstroomcijfers kan een eigen
-              raming worden toegevoegd.
+              werkgelegenheidsgroei. Bedrijfsactiviteiten zonder bijpassende
+              uitstroomdata tellen niet mee. De werkenden uit die activiteiten blijven
+              ook buiten de berekening, zodat werkenden en uitstroom dezelfde
+              SBI-selectie betreffen. Groepen tellen alleen mee als alle oorspronkelijke
+              SBI-codes worden gedekt. Activiteiten die één uitstroomgroep delen, worden
+              samen geselecteerd of uitgesloten. Overlappende broncodes worden niet
+              dubbel opgeteld.
+            </p>
+            <p>
+              De standaardgroei van de werkgelegenheid volgt uit het eerste en laatste
+              vergelijkbare jaar van de geselecteerde werkendencijfers. We gebruiken de
+              gemiddelde samengestelde jaarlijkse groei. Je kunt dit percentage
+              aanpassen. Als er geen bruikbare historische groei beschikbaar is, start
+              dit onderdeel met de aanname 0% groei.
             </p>
             <h3>Samenhang tussen de gegevens</h3>
             <p>
@@ -868,6 +1014,37 @@ export function Methodology() {
               onderwijsinstroom hierbij op te tellen. De toekomstige arbeidsvraag wordt
               geschat op basis van de werkgelegenheid in 2025 en de ingestelde
               jaarlijkse groei of afname.
+            </p>
+            <ol>
+              <li>
+                Benodigde werkenden in 2035 = werkenden in 2025 × (1 + jaarlijkse
+                werkgelegenheidsgroei / 100)¹⁰. De groei of afname werkt tien jaar
+                samengesteld door.
+              </li>
+              <li>
+                Verandering in personeelsvraag = benodigde werkenden in 2035 min
+                werkenden in 2025. Bij groei zijn extra werkenden nodig; bij afname zijn
+                minder werkenden nodig.
+              </li>
+              <li>
+                Balans = cumulatieve instroom min cumulatieve uitstroom min de
+                verandering in personeelsvraag. Een tekort ontstaat dus door uitstroom
+                en extra personeelsvraag, verminderd met de instroom.
+              </li>
+            </ol>
+            <p>
+              De KPI’s en de rekentabel gebruiken dezelfde ongeronde waarden. Exacte
+              aantallen worden voor de weergave afgerond; bij een bandbreedte ronden we
+              de ondergrens naar beneden en de bovengrens naar boven af. Het verband
+              tussen dezelfde startaantallen in vraag en aanbod blijft in de berekening
+              behouden. De uitkomst geldt voor de meegerekende bedrijfsactiviteiten en
+              het ingestelde beroepsaandeel.
+            </p>
+            <p>
+              We gebruiken geen procentuele evenwichtsmarge. Een volledig negatieve
+              balans geeft een mogelijk tekort, een volledig positieve balans een
+              mogelijk overschot. Alleen een exact saldo van nul is in evenwicht. Als
+              een bandbreedte nul en andere uitkomsten omvat, blijft de balans onzeker.
             </p>
             <p>
               Door het berekende arbeidsaanbod en de arbeidsvraag te vergelijken,
@@ -885,7 +1062,10 @@ export function Methodology() {
             <p>
               De koppeling tussen beroepen en bedrijfsactiviteiten geeft geen gemeten
               verdeling van werkenden naar beroep. Ook worden AI-scores niet
-              rechtstreeks vertaald naar aantallen banen die verdwijnen of ontstaan.
+              rechtstreeks vertaald naar aantallen banen die verdwijnen of ontstaan. In
+              de huidige berekening wordt geen afzonderlijk kwantitatief AI-effect op de
+              personeelsvraag toegepast; het AI-profiel wordt gebruikt bij de
+              interpretatie en scenarioselectie.
             </p>
             <p>
               Wanneer aantallen niet precies bekend zijn, worden waar mogelijk

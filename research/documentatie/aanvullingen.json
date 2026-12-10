@@ -22,7 +22,7 @@
         [
           "SBI beschrijft de hoofdactiviteit van bedrijven; ISCO beschrijft beroepen. De import gebruikt de officiële SBI 2008-catalogus. Nullen aan het einde van een broncode worden alleen herleid als de overeenkomstige officiële code bestaat. Een broncode wordt niet willekeurig uitgebreid tot een gedetailleerdere branche.",
           "Een samengevoegde bronregel of _overig-groep blijft één groep met de expliciete lijst oorspronkelijke codes. Het is geen volledige bovenliggende sector en de cijfers worden niet over losse groepsleden verdeeld. Voor vergelijking van jaarreeksen moet de volledige groepssamenstelling gelijk zijn. Ontbrekende jaren worden niet geïnterpoleerd.",
-          "Voor een SBI-selectie worden alleen niet-overlappende bronregels opgeteld. De uitstroomselectie moet de volledige geselecteerde populatie dekken. Ontbrekende dekking of dubbel voorkomende oorspronkelijke codes levert geen schijnbaar volledig totaal op. Een eigen uitstroomraming kan ontbrekende broncijfers aanvullen en blijft herkenbaar als gebruikersaanname."
+          "Voor een SBI-selectie worden alleen niet-overlappende bronregels met bruikbare werkenden- en uitstroomcijfers opgeteld. Activiteiten zonder volledige bijpassende uitstroom worden uitgesloten; ook hun werkenden blijven buiten de berekening. Bij gegroepeerde bronnen moeten alle oorspronkelijke codes worden gedekt. Activiteiten die één uitstroomgroep delen, worden samen geselecteerd of uitgesloten. Ontbrekende uitstroom wordt niet met een eigen raming of een nulwaarde aangevuld."
         ]
       ],
       [
@@ -41,7 +41,8 @@
         "5a.1 Koppelingen en selectie",
         [
           "De oorspronkelijke selectie van het Friese opleidingsaanbod uit hoofdstuk 5 blijft gelden. Codes worden als tekst bewaard. Opvolgende opleidingscodes kunnen als codefamilie met geldigheidsperioden worden verwerkt. Dit voorkomt dat historische en actuele opleidingscodes zonder tijdsafbakening worden samengevoegd.",
-          "Voor hbo en wo worden directe relaties en afgeleide kandidaten onderscheiden. In de standaardscenariokeuze worden directe hbo/wo-routes gebruikt. Voor mbo worden inhoudelijke relaties en voorstellen meegenomen waar de huidige scenariocode die toestaat. Deze relaties zijn indicatief; een voorstel is geen officieel gemeten bestemming van afgestudeerden. Opleidingen kunnen worden opgenomen of uitgesloten."
+          "Voor hbo en wo worden directe relaties en afgeleide kandidaten onderscheiden. In de standaardscenariokeuze worden directe hbo/wo-routes gebruikt. Voor mbo worden inhoudelijke relaties en voorstellen meegenomen waar de huidige scenariocode die toestaat. Deze relaties zijn indicatief; een voorstel is geen officieel gemeten bestemming van afgestudeerden. Opleidingen kunnen worden opgenomen of uitgesloten.",
+          "Bij Beroepen worden landelijke mbo-, hbo- en wo-suggesties getoond, voor zover de beschikbare bronnen een onderbouwde beroepskoppeling bevatten. De Friese selectie blijft afzonderlijk filterbaar en alleen die selectie heeft lokale detailroutes. Gelijke mbo-namen en niveaus worden voor weergave gebundeld met behoud van de CREBO-codes; tellingen worden uitsluitend samengevoegd via gecontroleerde codefamilies en geldigheidsperioden."
         ]
       ],
       [
@@ -56,14 +57,14 @@
         [
           "De restgroep wordt samengesteld door de bestaande projectselectie uit de genormaliseerde landelijke bronregels te verwijderen. Het gaat om landelijk minus projectselectie; door de mbo-afbakening is dit geen perfecte scheiding naar fysieke onderwijslocatie of woonplaats.",
           "Voor de Friese selectie is het standaardscenario-aandeel dat in Fryslân gaat werken 66%. Dit is gebaseerd op studenten die in de Friese ImagoMonitor 2025 overwegen in Fryslân te werken, en is geen gemeten blijfkans van afgestudeerden. Voor de restgroep is de standaardinstroom naar Fryslân 0%. Beide aannames zijn aanpasbaar.",
-          "De algemene DUO-weergave gebruikt 0–4 voor <5. De afzonderlijke restgroepsnapshot gebruikt in de huidige code 1–4 voor <5. Dit verschil moet zichtbaar blijven bij vergelijking van uitvoer; er is geen uniforme ondergrens voor alle verwerkingsroutes. Het midden van de toepasselijke bandbreedte wordt gebruikt voor de centrale historische groeiaanname."
+          "De Friese DUO-selectie en de landelijke restgroepsnapshot gebruiken dezelfde bandbreedte 0–4 voor <5. Het midden van de toepasselijke bandbreedte wordt gebruikt voor de centrale historische groeiaanname."
         ]
       ],
       [
         "5a.4 Studenten en afgestudeerden",
         [
           "Studentenaantallen zijn een voorraad en geven context over het onderwijs. De arbeidsmarktinstroom wordt berekend uit afgestudeerden, niet uit de studentenaantallen. De afzonderlijke projectie van restgroepstudenten is daarom geen jaarlijkse diplomastroom en wordt niet als cumulatieve arbeidsmarktinstroom opgeteld.",
-          "Voor afgestudeerden gebruikt het scenario het meest recente beschikbare bronjaar tussen 2021 en 2025: mbo tot en met 2025, hbo en wo tot en met 2024. Een ontbrekend vergelijkingsjaar wordt niet stilzwijgend vervangen door een ander cohort."
+          "Voor afgestudeerden gebruikt het scenario het laatste diplomajaar per onderwijssoort als gezamenlijk basisjaar: 2025 voor mbo en 2024 voor hbo en wo. Als een opleiding voor dit basisjaar geen bruikbare cijfers heeft, wordt de bijdrage als ontbrekend behandeld. Een ander bronjaar wordt niet stilzwijgend als vervangend cohort gebruikt."
         ]
       ]
     ]
@@ -76,14 +77,15 @@
         [
           "ISCO-08 verbindt de AI-indicatoren met de opleidingsrelaties. SBI 2008 verbindt bedrijfsactiviteiten met de aangeleverde werkgelegenheids- en uitstroomcijfers. Een inhoudelijke ISCO–SBI-relatie geeft aan dat werkzaamheden kunnen aansluiten bij een bedrijfsactiviteit; zij meet niet hoeveel mensen dat beroep in die activiteit hebben.",
           "De huidige selectie combineert inhoudelijke tekstvoorstellen, Europese classificatieroutes en vastgelegde inhoudelijke controles. Beroepsbeschrijvingen, taken, vaardigheden en kennis worden vergeleken met SBI-activiteiten. Bronpassages, modelversie, score en uitsluitingscontrole worden waar toepasselijk bewaard. Algemene trefwoorden alleen bewijzen geen match.",
-          "De Europese route gebruikt ESCO 1.2/1.2.1 en NACE Rev. 2.1, vertaald via SBI 2025 en het CBS-schakelschema naar SBI 2008. Een Europese code bewijst geen Nederlandse vijfde digit. Ambigue kandidaten worden niet willekeurig gekozen. BRC-/vacaturecontext is afzonderlijk bewijs en vormt geen Friese beroepsverdeling."
+          "De Europese route gebruikt ESCO 1.2/1.2.1 en NACE Rev. 2.1, vertaald via SBI 2025 en het CBS-schakelschema naar SBI 2008. Een Europese code bewijst geen Nederlandse vijfde digit. Ambigue kandidaten worden niet willekeurig gekozen. BRC-/vacaturecontext is afzonderlijk bewijs en vormt geen Friese beroepsverdeling.",
+          "De beroepskeuze vereist gekoppelde opleidingen en werkendenbronnen voor aansluitende activiteiten, geen volledige AI-score of direct complete standaardberekening. Voor een berekende balans moeten daarnaast bruikbare instroom, vergelijkbare uitstroom en geldige aannames beschikbaar zijn. Een ontbrekend cijfer is geen nul."
         ]
       ],
       [
         "6.2 Van sectorcijfers naar een beroepsscenario",
         [
           "De gebruiker selecteert bedrijfsactiviteiten en stelt een beroepsaandeel p in. Het aandeel staat standaard op 100%. Dat betekent dat in het scenario alle werkenden in de geselecteerde activiteiten worden toegerekend; het is geen bevestiging dat zij werkelijk hetzelfde beroep hebben.",
-          "Met W als geselecteerd aantal werkenden in 2025 en U als aangeleverde cumulatieve uitstroom geldt: W_beroep = p × W en U_beroep = p × U. Hetzelfde aandeel wordt op beide bronintervallen toegepast. Een gebruikersraming van ontbrekende uitstroom blijft een aanname voor de gehele gekozen selectie en wordt niet willekeurig over sectoren verdeeld."
+          "Met W als geselecteerd aantal werkenden in 2025 en U als aangeleverde cumulatieve uitstroom geldt: W_beroep = p × W en U_beroep = p × U. Hetzelfde aandeel wordt op beide bronintervallen toegepast. Alleen vergelijkbare activiteiten met volledige uitstroomdekking tellen mee. Een activiteit zonder bijpassende uitstroom draagt dus ook niet bij aan de werkendenvoorraad of de historische groeiaanname."
         ]
       ],
       [
@@ -100,7 +102,8 @@
         [
           "Het potentiële aanbod is A2035 = W_beroep - U_beroep + I_cum. De cumulatieve uitstroom wordt één keer afgetrokken. De cumulatieve groei vanaf basisjaar 2025 is al verwerkt in de aangeleverde uitstroom voor 2035 en wordt daarop niet opnieuw toegepast.",
           "De arbeidsvraag in de huidige gebruikersinterface is V2035 = W_beroep × (1 + h)^10, waarin h de aangenomen jaarlijkse werkgelegenheidsgroei is. De generieke rekenfunctie kan daarnaast een totale groeifactor en een afzonderlijk AI-effect verwerken; de huidige interface gebruikt jaarlijkse groei en AI-effect 0. De AI-score zelf wordt niet omgezet in een groeipercentage of banenverlies.",
-          "De balans is D = A2035 - V2035. Een negatieve balans wijst op een mogelijk tekort en een positieve op een mogelijk overschot. De huidige interface hanteert een evenwichtsmarge van 5% van de berekende vraag. Een interval dat de categoriegrenzen raakt of overschrijdt kan een onzekere uitkomst geven."
+          "De balans is D = A2035 - V2035 = I_cum - U_beroep - (V2035 - W_beroep). Een negatieve balans wijst op een mogelijk tekort en een positieve op een mogelijk overschot. Er wordt geen procentuele evenwichtsmarge gebruikt. Alleen een exact saldo van nul is in evenwicht. Een bandbreedte die nul en andere uitkomsten omvat, blijft onzeker.",
+          "De werkgelegenheidsgroei start met de gemiddelde samengestelde jaarlijkse groei uit vergelijkbare historische bronjaren van de gekozen activiteiten. Zonder bruikbare historie is 0% de aanpasbare startaanname. De onderwijsinstroom gebruikt afzonderlijke groeiaannames; een niet-afleidbare onderwijsgroei wordt niet automatisch als 0% ingevuld."
         ]
       ],
       [
@@ -108,15 +111,15 @@
         [
           "Voor aanbod geldt: A_laag = max(0, W_laag - U_hoog) + I_laag en A_hoog = W_hoog - U_laag + I_hoog. Voor vraag worden beide grenzen van W met de vraagfactor f vermenigvuldigd.",
           "Omdat dezelfde startvoorraad in aanbod en vraag voorkomt, bewaart de balansberekening die samenhang. Zij berekent de uitersten van (1 - f) × W en trekt vervolgens de uitstroom af en telt de instroom erbij op. Zo wordt de onzekerheid in dezelfde W niet behandeld alsof het twee onafhankelijke variabelen zijn.",
-          "Voor een duidelijk tekort moet de bovengrens van de balans onder de negatieve grootste vraagmarge liggen; voor een duidelijk overschot moet de ondergrens boven de grootste vraagmarge liggen. Evenwicht vereist dat het hele balansinterval binnen de kleinste vraagmarge valt. Overige gevallen blijven onzeker."
+          "Voor een tekort ligt de volledige balansbandbreedte onder nul: D_hoog < 0. Voor een overschot ligt zij volledig boven nul: D_laag > 0. Alleen D_laag = D_hoog = 0 geeft evenwicht. Een bandbreedte die nul raakt of omvat naast andere waarden blijft onzeker. De indeling gebruikt ongeronde waarden; ook kleine verschillen tellen mee."
         ]
       ],
       [
         "6.6 Vijf toekomstscenario’s",
         [
           "De toekomstscenario’s van NHL Stenden vormen het inhoudelijke kader. De selectie in de code koppelt mogelijke arbeidsmarktbalansen aan het bestaande AI-profiel; de scenario’s zijn geen afzonderlijke kansvoorspellingen.",
-          "1. Verdringing en overschot: een berekend overschot samen met het AI-profiel hoger substitutierisico. 2. Versterking bij krapte: een berekend tekort. 3. Transformatie zonder groot banenverlies: evenwicht, een vraagomvang binnen de evenwichtsmarge van 2025 en hoge relatieve AI-blootstelling.",
-          "4. De startersparadox: hoge blootstelling, positieve potentiële onderwijsinstroom en de expliciete aanname dat AI instaptaken raakt. 5. Regionale mobiliteit als kans: een overschot en een expliciet bevestigd tekort in een ander verondersteld verwant beroep. Verwantschap of startersautomatisering volgt niet automatisch uit de data. Meerdere scenario’s kunnen tegelijk aansluiten."
+          "1. Verdringing en overschot: een berekend overschot samen met het AI-profiel hoger substitutierisico. 2. Versterking bij krapte: een berekend tekort. 3. Transformatie zonder groot banenverlies: exact evenwicht, een vraagomvang gelijk aan 2025 en hoge relatieve AI-blootstelling.",
+          "4. De startersparadox vereist hoge blootstelling, positieve onderwijsinstroom en de expliciete aanname dat AI instaptaken raakt. 5. Regionale mobiliteit als kans vereist een overschot en een bevestigd verondersteld tekort in een verwant beroep. De aanvullende invoer voor deze laatste twee scenario’s is in de huidige interface niet beschikbaar. Zij worden daarom niet automatisch toegewezen. Niet iedere balans leidt tot een scenario."
         ]
       ]
     ]
@@ -141,7 +144,7 @@
       [
         "7.3 Toekomst 2035",
         [
-          "De scenarioverkenner combineert beroepskeuze, aansluitende bedrijfsactiviteiten, opleidingen, beroepsaandelen, regionale instroomaandelen en jaarlijkse groei. De kaart met instroom, de grafiek en de balans gebruiken dezelfde beschikbare bijdragen. Ontbrekende bijdragen en eigen ramingen worden vermeld.",
+          "De scenarioverkenner combineert beroepskeuze, aansluitende bedrijfsactiviteiten, opleidingen, beroepsaandelen, regionale instroomaandelen en jaarlijkse groei. De instroomkaart, grafiek en balans gebruiken dezelfde beschikbare bijdragen. Ontbrekende onderwijsbijdragen worden vermeld. Een rekentabel toont instroom, uitstroom, verandering in personeelsvraag en de resulterende balans. De gebruikte werkendenvoorraad, benodigde werkenden in 2035 en jaarlijkse groei staan onder Meer over de berekening.",
           "De werkgelegenheidsfiguur zet de startvoorraad 2025 naast de aangeleverde uitstroom voor 2035. Die uitstroom omvat reeds de cumulatieve groei op basis van 2025. Een veranderde groeiaanname wijzigt de geraamde vraag/werkgelegenheid in 2035; de bronstand van 2025 en de reeds berekende uitstroom worden daardoor niet herschreven.",
           "Getoonde aantallen personen worden pas voor presentatie afgerond. De ondergrens van een niet-exact interval wordt naar beneden en de bovengrens naar boven afgerond. Bronverwijzingen en toepasselijke downloads ondersteunen controle van de uitkomsten. Niet iedere interne koppeltabel wordt afzonderlijk gepubliceerd."
         ]
@@ -171,7 +174,7 @@
         [
           "Bij mbo omvat de selectie Firda volledig, inclusief Emmeloord en Urk. Ook andere opleidingen kunnen op locaties buiten Fryslân worden aangeboden. De handmatige inventarisatie van 9 november 2026 bewijst geen historisch aanbod in elk bronjaar.",
           "Opleidingsrelaties tonen mogelijke beroepsrichtingen, geen feitelijke uitstroom naar een beroep. Afgestudeerden kunnen doorleren, buiten de regio werken of een andere beroepsrichting kiezen. De 66%-aanname beschrijft overwegingen van studenten en is geen gemeten behoud van afgestudeerden.",
-          "De restgroep is het complement van de projectselectie binnen de bron, geen zuivere woonplaatsgroep. De algemene DUO-verwerking en de restgroepsnapshot gebruiken verschillende ondergrenzen voor <5 (0 respectievelijk 1). Dit verschil en bronafscherming beïnvloeden totalen en groeivoeten."
+          "De restgroep is het complement van de projectselectie binnen de bron, geen zuivere woonplaatsgroep. De Friese DUO-verwerking en de landelijke restgroepsnapshot gebruiken dezelfde bandbreedte 0–4 voor <5. Bronafscherming beïnvloedt totalen en groeivoeten."
         ]
       ],
       [
@@ -191,9 +194,10 @@
         "9.1 Leeswijzer bij de huidige implementatie",
         [
           "Werkgelegenheid: research/pipeline/imports/microcbs_employment.py; website/src/components/sectorTotals.ts; sectorTrend.ts; scenarioLabour.ts. Deze modules verwerken bronregels, groepssamenstelling, afscherming, selectie en beroepsaandelen.",
-          "Scenario’s: website/src/components/scenario2035.ts en ScenarioExplorer.tsx. De eerste bevat projectie, cumulatie, intervalbalans en scenarioselectie; de tweede bepaalt de actieve interface-instellingen. De huidige balans gebruikt jaarlijkse groei, een evenwichtsmarge van 5% en een afzonderlijk AI-effect van 0.",
+          "Scenario’s: website/src/components/scenario2035.ts en ScenarioExplorer.tsx. De eerste bevat projectie, cumulatie, intervalbalans en scenarioselectie; de tweede bepaalt de actieve interface-instellingen. De huidige balans gebruikt jaarlijkse groei zonder procentuele evenwichtsmarge en een afzonderlijk kwantitatief AI-effect van 0. ScenarioResults.tsx toont de opbouw van tekort of overschot vanuit dezelfde ongeronde waarden.",
           "Onderwijsrestgroep: research/onderwijs/restgroep.py; restgroep_scenario.py; website/src/components/restStudents2035.ts. Maak onderscheid tussen snapshots van studenten en afgestudeerden. De arbeidsmarktinstroom gebruikt de afgestudeerden.",
-          "Actuele publieksuitleg: website/src/components/Methodology.tsx, FutureSources.tsx en EducationAccountability.tsx. Onderzoeksverantwoording: research/onderwijs/, research/ai_exposure/, research/ai_complementarity/ en research/isco_sbi/. De oorspronkelijke hoofdstukken 2, 3 en 5 beschrijven de primaire databronnen."
+          "Actuele publieksuitleg: website/src/components/Methodology.tsx, FutureSources.tsx en EducationAccountability.tsx. Onderzoeksverantwoording: research/onderwijs/, research/ai_exposure/, research/ai_complementarity/ en research/isco_sbi/. De oorspronkelijke hoofdstukken 2, 3 en 5 beschrijven de primaire databronnen.",
+          "De ongestandaardiseerde algemene AI-score wordt gebruikt in de perceptuele kaart, de blootstellingsgrafiek en de beroepsprofielen. De referentiemedianen blijven gelijk wanneer de gebruiker zoekt of filtert."
         ]
       ],
       [

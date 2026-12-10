@@ -1,3 +1,6 @@
+import type { OccupationProfile } from '../atlas/model';
+import type { EmploymentRecord } from './SectorEmployment';
+import { sectorRecordRange } from './sectorTotals';
 import { SCENARIO_DEFAULTS } from './scenario2035';
 import type { Interval } from './scenario2035';
 import { projectGraduateScope } from './graduateScenario';
@@ -25,4 +28,21 @@ export function knownScenarioGraduateSources(
     SCENARIO_DEFAULTS.arrivalShare,
   );
   return localProjection !== null && outsideProjection !== null;
+}
+
+/** Browsing available sources must not require a complete default forecast.
+ * Activities without matching outflow are excluded from the calculation.
+ */
+export function scenarioProfileSelectable(
+  profile: Pick<OccupationProfile, 'cbs_relevance'>,
+  linkedCourseCount: number,
+  stockRecords: EmploymentRecord[],
+) {
+  return (
+    !profile.cbs_relevance &&
+    linkedCourseCount > 0 &&
+    stockRecords.some(
+      (row) => row.year === 2025 && sectorRecordRange(row, 'stock') !== null,
+    )
+  );
 }

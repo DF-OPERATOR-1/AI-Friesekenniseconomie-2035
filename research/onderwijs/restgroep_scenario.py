@@ -16,7 +16,7 @@ def summarize(rows):
     for row in rows:
         value = row[-1]
         if value == '<5':
-            lower += 1
+            # Dezelfde 0–4-bandbreedte als in de Friese onderwijsselectie.
             upper += 4
         elif value.isdigit():
             lower += int(value)

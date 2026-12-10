@@ -419,6 +419,8 @@ export type LabourInputs = {
   aiEffect: number | null;
 };
 export type MarketResult = {
+  stockRange?: Interval;
+  demandChangeRange?: Interval;
   demandRange?: Interval;
   replacementOnly?: boolean;
   supply: Interval;
@@ -562,7 +564,7 @@ export const SCENARIOS = [
     id: 3,
     title: 'Transformatie zonder groot banenverlies',
     mechanism:
-      'Bij hoge AI-blootstelling liggen vraag en aanbod binnen de ingestelde evenwichtsmarge. Ook de veronderstelde personeelsvraag blijft binnen die marge van de startomvang. Veranderingen kunnen vooral taken en benodigde vaardigheden raken.',
+      'Bij hoge AI-blootstelling zijn vraag en aanbod in evenwicht. Ook de veronderstelde personeelsvraag is gelijk aan de startomvang. Veranderingen kunnen vooral taken en benodigde vaardigheden raken.',
     policy:
       'Investeer in bijscholing, curriculumvernieuwing, samenwerking tussen onderwijs en werkgevers en functieherontwerp.',
   },
@@ -686,6 +688,10 @@ export function calculateScenarioMarket(
   };
   // Hetzelfde startaantal komt in aanbod én vraag voor: behoud die samenhang.
   const change = [(1 - factor) * stock.lower, (1 - factor) * stock.upper];
+  const demandChangeRange = {
+    lower: Math.min((factor - 1) * stock.lower, (factor - 1) * stock.upper),
+    upper: Math.max((factor - 1) * stock.lower, (factor - 1) * stock.upper),
+  };
   const gap = {
     lower: Math.min(...change) - outflow.upper + inflow.lower,
     upper: Math.max(...change) - outflow.lower + inflow.upper,
@@ -713,6 +719,8 @@ export function calculateScenarioMarket(
           : 'uncertain';
   return {
     stock: stock.lower,
+    stockRange: { ...stock },
+    demandChangeRange,
     outflow: outflow.lower,
     supply,
     demand: demandRange.lower,

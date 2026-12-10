@@ -1,4 +1,4 @@
-import { EducationInfo, RangeInfo } from './EducationInfo';
+import { EducationInfo, RangeInfo, EMPLOYMENT_RANGE_INFO } from './EducationInfo';
 import { selectedSectorTrend, sectorAnnualGrowth } from './sectorTrend';
 import { lazy, Suspense, type ReactNode } from 'react';
 const EmploymentChart = lazy(() =>
@@ -6,19 +6,19 @@ const EmploymentChart = lazy(() =>
     default: module.ScenarioEmploymentChart,
   })),
 );
-import { scenarioSectorSourceRows } from './sectorTotals';
 import type { SectorTotalsState } from './sectorTotals';
 import { sortEmploymentRows } from './Employment';
 import { useEffect, useState, useId } from 'react';
 import type { EmploymentData } from './SectorEmployment';
 import {
+  scenarioSectorSourceRows,
+  formatSectorTotal as formatInterval,
   selectedSectorTotals,
   sectorRecordRange,
-  completeScenarioSectorTotals,
+  matchingScenarioSectorGroups,
   allocateSectorTotals,
   scenarioStockKpi,
 } from './sectorTotals';
-import { formatSectorTotal as formatInterval } from './sectorTotals';
 export function ScenarioSectorTotals({
   activities,
   onTotalsChange,
@@ -57,7 +57,6 @@ export function ScenarioSectorTotals({
     return () => controller.abort();
   }, []);
   const [excluded, setExcluded] = useState<Record<string, boolean>>({});
-  const [estimates, setEstimates] = useState<Record<string, { outflow?: string }>>({});
   useEffect(() => {
     if (sourceData) {
       setData(sourceData);
@@ -79,22 +78,19 @@ export function ScenarioSectorTotals({
   }, [sourceData]);
   const sourceRows = scenarioSectorSourceRows(activities, data?.records ?? []);
   const rows = sortEmploymentRows(sourceRows.stock);
-  const selected = rows.filter((row) => !excluded[row.id]);
-  const allOutflow = sourceRows.outflow;
-  const sourceTotals = selectedSectorTotals(selected, allOutflow);
-  const selectionKey = selected
-    .map((row) => row.id + ':' + [...row.original_codes].sort().join(','))
-    .sort()
-    .join('|');
-  const manual = estimates[selectionKey] ?? {};
-  const totals = completeScenarioSectorTotals(sourceTotals, manual);
+  const allOutflow = sourceRows.outflow.filter(
+    (row) => sectorRecordRange(row, 'outflow') !== null,
+  );
+  const comparable = matchingScenarioSectorGroups(rows, allOutflow);
+  const groupsById = new Map(
+    comparable.groups.flatMap((group) => group.map((row) => [row.id, group] as const)),
+  );
+  const selected = comparable.rows.filter((row) => !excluded[row.id]);
+  const totals = selected.length
+    ? selectedSectorTotals(selected, allOutflow)
+    : { stock: null, outflow: null };
   const occupationTotals = allocateSectorTotals(totals, professionShare);
   const stockKpi = scenarioStockKpi(occupationTotals?.stock ?? null, annualGrowth);
-  const setEstimate = (key: 'outflow', value: string) =>
-    setEstimates((current) => ({
-      ...current,
-      [selectionKey]: { ...current[selectionKey], [key]: value },
-    }));
   const trend = selectedSectorTrend(selected, history?.records ?? []);
   const historicalGrowth = sectorAnnualGrowth(trend);
   useEffect(() => {
@@ -103,7 +99,7 @@ export function ScenarioSectorTotals({
       ready: Boolean(data && rows.length),
       selectedCount: selected.length,
       annualGrowth: historicalGrowth?.value ?? null,
-      estimatedOutflow: !sourceTotals.outflow && totals.outflow !== null,
+      estimatedOutflow: false,
     });
   }, [
     totals.stock?.lower,
@@ -115,8 +111,6 @@ export function ScenarioSectorTotals({
     selected.length,
     onTotalsChange,
     historicalGrowth?.value,
-    sourceTotals.stock === null,
-    sourceTotals.outflow === null,
   ]);
   return (
     <div className="scenario-sector-totals">
@@ -130,6 +124,12 @@ export function ScenarioSectorTotals({
         <p>Voor deze koppelingen zijn geen SBI-broncijfers beschikbaar.</p>
       ) : (
         <>
+          {selected.length === 0 && (
+            <p className="scenario-assumption" role="status">
+              Er zijn geen bedrijfsactiviteiten met werkenden én bijpassende uitstroom
+              geselecteerd. De arbeidsmarktbalans kan nog niet worden berekend.
+            </p>
+          )}
           <div className="scenario-profession-share">
             {children}
             <div className="scenario-growth-control">
@@ -196,7 +196,7 @@ export function ScenarioSectorTotals({
                     type="button"
                     onClick={() => setExcluded({})}
                   >
-                    Alles selecteren
+                    Alles met uitstroom selecteren
                   </button>
                   <button
                     className="text-button"
@@ -216,7 +216,7 @@ export function ScenarioSectorTotals({
                 );
               }) && (
                 <p className="source-caption">
-                  <RangeInfo />
+                  <RangeInfo text={EMPLOYMENT_RANGE_INFO} />
                 </p>
               )}
               <div className="sector-employment-table">
@@ -236,12 +236,18 @@ export function ScenarioSectorTotals({
                         <td>
                           <input
                             type="checkbox"
-                            checked={!excluded[row.id]}
+                            checked={groupsById.has(row.id) && !excluded[row.id]}
+                            disabled={!groupsById.has(row.id)}
                             aria-label={`Meenemen: ${row.label}`}
                             onChange={(event) =>
                               setExcluded((current) => ({
                                 ...current,
-                                [row.id]: !event.target.checked,
+                                ...Object.fromEntries(
+                                  (groupsById.get(row.id) ?? []).map((member) => [
+                                    member.id,
+                                    !event.target.checked,
+                                  ]),
+                                ),
                               }))
                             }
                           />
@@ -253,6 +259,17 @@ export function ScenarioSectorTotals({
                         </td>
                         <th scope="row">
                           {row.grouped ? row.label.split(' (')[0] : row.label}
+                          {!groupsById.has(row.id) && (
+                            <small className="scenario-sector-exclusion-note">
+                              Niet meegerekend: geen bijpassende uitstroomdata
+                            </small>
+                          )}
+                          {(groupsById.get(row.id)?.length ?? 0) > 1 && (
+                            <small>
+                              Wordt samen met de bijbehorende uitstroomgroep
+                              geselecteerd
+                            </small>
+                          )}
                           {row.grouped && (
                             <details className="employment-member-details">
                               <summary>Bekijk de bijbehorende SBI-codes</summary>
@@ -280,7 +297,7 @@ export function ScenarioSectorTotals({
             </div>
           )}
           <div
-            className={`scenario-labour-layout${sourceTotals.outflow && sourceTotals.stock ? ' scenario-labour-complete' : ''}`}
+            className={`scenario-labour-layout${totals.outflow && totals.stock ? ' scenario-labour-complete' : ''}`}
           >
             <div className="scenario-labour-overview">
               <div className="scenario-overview-cards">
@@ -295,7 +312,7 @@ export function ScenarioSectorTotals({
                   >
                     {stockKpi.value ? formatInterval(stockKpi.value) : '—'}
                   </p>
-                  <RangeInfo range={stockKpi.value} />
+                  <RangeInfo range={stockKpi.value} text={EMPLOYMENT_RANGE_INFO} />
                 </article>
                 <article className="education-summary-card">
                   <h3>Verwachte uitstroom in 2035</h3>
@@ -312,7 +329,10 @@ export function ScenarioSectorTotals({
                         ? formatInterval(occupationTotals.outflow)
                         : '—'}
                   </p>
-                  <RangeInfo range={occupationTotals?.outflow ?? null} />
+                  <RangeInfo
+                    range={occupationTotals?.outflow ?? null}
+                    text={EMPLOYMENT_RANGE_INFO}
+                  />
                   <p className="education-summary-scope">Tot 2035</p>
                 </article>
               </div>
@@ -323,51 +343,16 @@ export function ScenarioSectorTotals({
                     allOutflow={allOutflow}
                     professionShare={professionShare}
                     total={occupationTotals}
-                    ownOutflow={!sourceTotals.outflow && totals.outflow !== null}
+                    ownOutflow={false}
                   />
                 </Suspense>
               )}
             </div>
-            {(!sourceTotals.outflow || !sourceTotals.stock) && (
-              <div>
-                {selected.length > 0 && !sourceTotals.outflow && (
-                  <div className="scenario-input-grid scenario-labour-controls scenario-controls-panel">
-                    {selected.length > 0 && !sourceTotals.outflow && (
-                      <label className="scenario-field">
-                        <span>Verwachte uitstroom in 2035 (eigen invoer)</span>
-                        <input
-                          type="text"
-                          inputMode="decimal"
-                          value={manual.outflow ?? ''}
-                          onChange={(event) =>
-                            setEstimate('outflow', event.target.value)
-                          }
-                          placeholder="Aantal voor de hele SBI-selectie"
-                          aria-invalid={
-                            Boolean(manual.outflow?.trim() && !totals.outflow) ||
-                            undefined
-                          }
-                        />
-                        <small>
-                          De bron dekt deze selectie niet volledig. Vul een eigen raming
-                          in vóór toepassing van het beroepsaandeel.
-                        </small>
-                      </label>
-                    )}
-                  </div>
-                )}
-                {!sourceTotals.stock && selected.length > 0 && (
-                  <p className="scenario-assumption">
-                    De selectie bevat overlappende broncodes. Pas de selectie aan om
-                    dubbeltelling te voorkomen.
-                  </p>
-                )}
-                {!sourceTotals.outflow && totals.outflow && (
-                  <p className="source-caption">
-                    De berekening gebruikt je eigen uitstroomraming.
-                  </p>
-                )}
-              </div>
+            {!totals.stock && selected.length > 0 && (
+              <p className="scenario-assumption">
+                De selectie bevat overlappende broncodes. Pas de selectie aan om
+                dubbeltelling te voorkomen.
+              </p>
             )}
           </div>
         </>

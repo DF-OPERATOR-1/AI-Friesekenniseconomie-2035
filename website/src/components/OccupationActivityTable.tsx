@@ -1,4 +1,4 @@
-import { RangeInfo } from './EducationInfo';
+import { RangeInfo, EMPLOYMENT_RANGE_INFO } from './EducationInfo';
 import { useEffect, useState } from 'react';
 import type { EmploymentData, EmploymentRecord } from './SectorEmployment';
 import { isUsableSbiRecord } from './employmentEligibility';
@@ -142,7 +142,7 @@ export function OccupationActivityFigures({
         ].some((value) => value.includes('–')),
       ) && (
         <p className="source-caption">
-          <RangeInfo />
+          <RangeInfo text={EMPLOYMENT_RANGE_INFO} />
         </p>
       )}
       <div

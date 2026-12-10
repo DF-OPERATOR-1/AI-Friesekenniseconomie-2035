@@ -1,5 +1,3 @@
-import { EducationInfo } from './EducationInfo';
-
 export function HoSourceText() {
   return (
     <>
@@ -17,12 +15,7 @@ export function HoSourceText() {
 export function HoSource() {
   return (
     <p className="source-caption">
-      Bron opleidingskoppelingen{' '}
-      <EducationInfo
-        symbol="?"
-        text="Bron en verantwoording van de opleidingskoppelingen"
-        content={<HoSourceText />}
-      />
+      <HoSourceText />
     </p>
   );
 }
@@ -74,10 +67,9 @@ export function HoOccupations({
         );
       })}
       <p>
-        De koppelingen geven een indicatie. Afgestudeerden zijn niet automatisch voor
-        ieder gekoppeld beroep gekwalificeerd en komen daar niet automatisch terecht.
-        Afgeleide koppelingen zijn kandidaten via een ander opleidingsniveau binnen
-        dezelfde onderwijsrichting.
+        De koppelingen geven een indicatie. Een koppeling betekent niet automatisch dat
+        een afgestudeerde dit beroep gaat uitoefenen. Afgeleide koppelingen zijn
+        kandidaten via een ander opleidingsniveau binnen dezelfde onderwijsrichting.
       </p>
       <HoSource />
     </>

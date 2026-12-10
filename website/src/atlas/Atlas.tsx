@@ -105,7 +105,7 @@ function Search({ profiles }: { profiles: OccupationProfile[] }) {
     <div className="occupation-directory">
       <div className="research-controls" role="search">
         <label htmlFor={id}>
-          Zoek op beroep of ISCO-code:
+          Zoek op beroep of ISCO-08-code
           <input
             id={id}
             type="search"
@@ -217,7 +217,7 @@ export function QuickSearch({ profiles }: { profiles: OccupationProfile[] }) {
             );
         }}
       >
-        <label htmlFor={id}>Zoek op beroep of ISCO-code:</label>
+        <label htmlFor={id}>Zoek op beroep of ISCO-08-code</label>
         <div className="quick-search-field">
           <span aria-hidden="true">⌕</span>
           <input
@@ -325,8 +325,7 @@ export function Home({ profiles }: { profiles: OccupationProfile[] }) {
               Bekijk de verwachte instroom van nieuwe professionals, pensionering en
               mogelijke personeelstekorten richting 2035.
             </p>
-            <span className="card-action">Verken de toekomst</span>
-            <small className="discovery-note">In ontwikkeling</small>
+            <span className="card-action">Bereken scenario’s</span>
           </a>
           <a className="discovery-card" href="#beroepen">
             <TopicIcon name="skills" />

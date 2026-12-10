@@ -68,7 +68,7 @@ export function scenarioResultCopy(
     case 3:
       return {
         explanation:
-          'Vraag en aanbod zijn ongeveer in balans en de benodigde personeelsomvang blijft ongeveer gelijk aan 2025. De hoge AI-blootstelling wijst erop dat de inhoud van het werk kan veranderen.',
+          'Vraag en aanbod zijn in balans en de benodigde personeelsomvang blijft gelijk aan 2025. De hoge AI-blootstelling wijst erop dat de inhoud van het werk kan veranderen.',
         consequences:
           'Taken en benodigde vaardigheden kunnen veranderen terwijl de personeelsomvang ongeveer gelijk blijft. Bijscholing en aanpassing van functies kunnen daardoor belangrijker worden.',
         action:
@@ -112,7 +112,12 @@ export function scenarioBalanceDisplay(market: import('./scenario2035').MarketRe
   )
     return { label: 'Mogelijk overschot', value: market.gap };
   return {
-    label: market.balance === 'balanced' ? 'Ongeveer in evenwicht' : 'Balans onzeker',
+    label:
+      market.balance === 'balanced'
+        ? market.tolerance === 0
+          ? 'In evenwicht'
+          : 'Ongeveer in evenwicht'
+        : 'Balans onzeker',
     value: market.gap,
   };
 }

@@ -1,3 +1,4 @@
+import { EmploymentDisclaimer } from './EmploymentOccupations';
 import type { ReactNode } from 'react';
 import {
   STUDENT_RETENTION_INFO,
@@ -10,10 +11,9 @@ import { allocateSectorTotals } from './sectorTotals';
 import type { SectorTotalsState } from './sectorTotals';
 import { relevantActivityRows } from './OccupationSectors';
 import { ScenarioSectorTotals } from './ScenarioSectorTotals';
-import { knownScenarioGraduateSources } from './scenarioAvailability';
-import { knownScenarioEmploymentSources } from './sectorTotals';
+import { scenarioProfileSelectable } from './scenarioAvailability';
+import { scenarioSectorSourceRows } from './sectorTotals';
 import type { EmploymentData } from './SectorEmployment';
-import type { CountsState } from './EducationCounts';
 import { lazy, Suspense, useEffect, useMemo, useState, useCallback } from 'react';
 import { PerceptualChart } from './PerceptualChart';
 import type { OccupationProfile } from '../atlas/model';
@@ -379,91 +379,22 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
     [profiles, sources],
   );
   const availableProfiles = useMemo(() => {
-    if (
-      !sources ||
-      !restData ||
-      !employmentData ||
-      !graduateStates.every((state) => state.state === 'ready')
-    )
-      return [];
-    // Indexeer de grote DUO-tabellen eenmaal; zoek niet per beroep de hele CSV door.
-    const byCode = new Map<string, Map<string, CountsState['rows']>>();
-    (['mbo', 'hbo', 'wo'] as const).forEach((type, i) => {
-      const rows = new Map<string, CountsState['rows']>();
-      const field =
-        type === 'mbo' ? 'Erkende opleiding code' : 'OPLEIDINGSCODE ACTUEEL';
-      for (const row of graduateStates[i].rows) {
-        const code = row[field];
-        const values = rows.get(code) ?? [];
-        values.push(row);
-        rows.set(code, values);
-      }
-      byCode.set(type, rows);
+    if (!sources || !employmentData) return [];
+    return profiles.filter((profile) => {
+      const rows = scenarioSectorSourceRows(
+        relevantActivityRows(
+          profile.sectors ?? [],
+          profile.esco_sector_suggestions ?? [],
+        ),
+        employmentData.records,
+      );
+      return scenarioProfileSelectable(
+        profile,
+        (linkedByProfile.get(profile.isco_code) ?? []).length,
+        rows.stock,
+      );
     });
-    const courseCache = new Map<string, boolean>();
-    const hasInflow = (course: ReturnType<typeof linkedScenarioCourses>[number]) => {
-      const cached = courseCache.get(course.key);
-      if (cached !== undefined) return cached;
-      const year = Number(
-        Object.keys(restData.levels[course.type].years).sort().at(-1),
-      );
-      const outside = restCourseBaseline(restData, course, year);
-      const outsideFirst = restCourseBaseline(restData, course, 2021);
-      const codes = Array.isArray(course.countCodes)
-        ? course.countCodes
-        : [course.countCodes ?? course.code];
-      const rows = selectEducationPopulation(
-        codes.flatMap((code) => byCode.get(course.type)?.get(code) ?? []),
-        course.type,
-        course.countCodes ?? course.code,
-        course.countScopes,
-      );
-      const atYear = (value: number) =>
-        !course.localYear
-          ? { year: value, lower: 0, upper: 0 }
-          : educationCountsAtYear(
-              rows,
-              course.type,
-              course.countCodes ?? course.code,
-              value,
-              course.countPeriods,
-            );
-      const known = knownScenarioGraduateSources(
-        atYear(year),
-        atYear(2021),
-        outside,
-        outsideFirst,
-      );
-      courseCache.set(course.key, known);
-      return known;
-    };
-    return profiles.filter(
-      (profile) =>
-        !profile.cbs_relevance &&
-        profile.map_exposure !== null &&
-        profile.ai_complementarity.value !== null &&
-        knownScenarioEmploymentSources(
-          relevantActivityRows(
-            profile.sectors ?? [],
-            profile.esco_sector_suggestions ?? [],
-          ),
-          employmentData.records,
-        ) &&
-        (linkedByProfile.get(profile.isco_code) ?? []).some(hasInflow),
-    );
-  }, [
-    profiles,
-    sources,
-    restData,
-    employmentData,
-    linkedByProfile,
-    mbo[1].state,
-    mbo[1].rows,
-    hbo[1].state,
-    hbo[1].rows,
-    wo[1].state,
-    wo[1].rows,
-  ]);
+  }, [profiles, sources, employmentData, linkedByProfile]);
   const profile = availableProfiles.find((row) => row.isco_code === selected);
   const options = searchProfiles(availableProfiles, query).filter(
     (row) => !group || row.isco_code.startsWith(group),
@@ -654,7 +585,7 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
       : parseAssumption(settings.growth, -100, 100);
   const market =
     inflowReady && sourceReady
-      ? calculateScenarioMarket(stock, outflow, cumulative, growth, 5, 0, 'annual')
+      ? calculateScenarioMarket(stock, outflow, cumulative, growth, 0, 0, 'annual')
       : null;
   const ai = profile ? scenarioAI(profiles, profile) : null;
   const scenarios = ai
@@ -675,7 +606,7 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
         : !stock || !outflow
           ? !stock
             ? 'Controleer de SBI-selectie: er ontbreken werkendencijfers of er zijn overlappende broncodes.'
-            : 'Vul een eigen uitstroomraming in voor deze SBI-selectie.'
+            : 'Voor deze SBI-selectie zijn geen bijpassende uitstroomdata beschikbaar.'
           : growth === null
             ? 'Vul een jaarlijkse groei of afname tussen −100 en 100% in.'
             : 'De uitstroom kan niet groter zijn dan het aantal werkenden.';
@@ -688,7 +619,7 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
       <p className="scenario-intro">
         We combineren gegevens over opleidingen, arbeidsmarkt en AI om mogelijke
         ontwikkelingen richting 2035 in beeld te brengen. Je kunt alleen beroepen kiezen
-        waarvoor instroom- en uitstroomcijfers beschikbaar zijn.
+        waarvoor de verwachte instroom- en uitstroomcijfers beschikbaar zijn.
       </p>
       <div
         className="research-controls scenario-selection"
@@ -696,12 +627,12 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
         aria-label="Beroep kiezen"
       >
         <label htmlFor="scenario-occupation-search">
-          Zoek op beroep of ISCO-code:
+          Zoek op beroep of ISCO-08-code
           <input
             id="scenario-occupation-search"
             type="search"
             value={query}
-            placeholder="Zoek een beroep of ISCO-code"
+            placeholder="Bijvoorbeeld verpleegkundige of 2221"
             aria-expanded={searchOpen}
             aria-controls="scenario-occupation-results"
             autoComplete="off"
@@ -759,7 +690,7 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
               'Elementaire beroepen',
             ].map((name, index) => (
               <option key={index} value={index}>
-                {index} | {name}
+                {index} {name}
               </option>
             ))}
           </select>
@@ -803,8 +734,8 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
       )}
       {eligibilityReady && profiles.length > 0 && !availableProfiles.length && (
         <p role="status">
-          Er zijn geen beroepsgroepen waarvoor zowel instroom als uitstroom beschikbaar
-          is.
+          Er zijn geen beroepsgroepen met gekoppelde opleidingen en beschikbare
+          werkendencijfers voor aansluitende bedrijfsactiviteiten.
         </p>
       )}
       {!profile && (
@@ -1332,6 +1263,7 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
                 </h3>
               </div>
 
+              <EmploymentDisclaimer id="scenario-employment-scope" />
               {profile && (
                 <ScenarioSectorTotals
                   key={selected}
@@ -1388,6 +1320,7 @@ export function ScenarioExplorer({ profiles }: { profiles: OccupationProfile[] }
             market={market}
             inflow={cumulative}
             outflow={outflow}
+            annualGrowth={growth}
             ai={ai}
             scenarios={scenarios}
             reason={

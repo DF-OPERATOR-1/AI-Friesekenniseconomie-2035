@@ -59,6 +59,65 @@ export function selectedSectorTotals(
   };
 }
 
+/** Keep only complete, comparable source populations, including shared outflow groups. */
+export function matchingScenarioSectorGroups(
+  stock: EmploymentRecord[],
+  allOutflow: EmploymentRecord[],
+) {
+  const usableOutflow = allOutflow.filter(
+    (row) => row.original_codes.length && sectorRecordRange(row, 'outflow') !== null,
+  );
+  let rows = stock.filter(
+    (row) => row.original_codes.length && sectorRecordRange(row, 'stock') !== null,
+  );
+  // Removing an incomplete stock group can also invalidate a shared outflow group.
+  while (rows.length) {
+    const codes = new Set(rows.flatMap((row) => row.original_codes));
+    const matching = usableOutflow.filter((row) =>
+      row.original_codes.every((code) => codes.has(code)),
+    );
+    const covered = new Set(matching.flatMap((row) => row.original_codes));
+    const complete = rows.filter((row) =>
+      row.original_codes.every((code) => covered.has(code)),
+    );
+    if (complete.length === rows.length) break;
+    rows = complete;
+  }
+  const codes = new Set(rows.flatMap((row) => row.original_codes));
+  const matching = usableOutflow.filter((row) =>
+    row.original_codes.every((code) => codes.has(code)),
+  );
+  // Rows covered by one outflow aggregate must be selected or excluded together.
+  const remaining = new Set(rows);
+  const groups: EmploymentRecord[][] = [];
+  for (const row of rows) {
+    if (!remaining.delete(row)) continue;
+    const group = [row];
+    const members = new Set(row.original_codes);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const outflow of matching) {
+        if (outflow.original_codes.some((code) => members.has(code)))
+          for (const code of outflow.original_codes)
+            if (!members.has(code)) {
+              members.add(code);
+              changed = true;
+            }
+      }
+      for (const candidate of remaining)
+        if (candidate.original_codes.some((code) => members.has(code))) {
+          remaining.delete(candidate);
+          group.push(candidate);
+          candidate.original_codes.forEach((code) => members.add(code));
+          changed = true;
+        }
+    }
+    groups.push(group);
+  }
+  return { rows, groups, excludedCount: stock.length - rows.length };
+}
+
 export function formatSectorTotal(value: Interval | null) {
   if (!value) return 'Niet beschikbaar';
   const format = (number: number) =>

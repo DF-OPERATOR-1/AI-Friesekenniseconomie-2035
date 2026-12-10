@@ -1,4 +1,4 @@
-import { RangeInfo } from './EducationInfo';
+import { RangeInfo, GRAPH_RANGE_INFO } from './EducationInfo';
 import {
   Area,
   CartesianGrid,
@@ -42,7 +42,7 @@ export function ScenarioForecastChart({
     <figure className="education-trend scenario-forecast-chart">
       {range && (
         <p className="source-caption">
-          <RangeInfo text="De bandbreedte toont de laagste en hoogste berekende instroom. Afgeschermde DUO-aantallen (‘<5’) en de ingestelde aandelen en groei werken hierin door." />
+          <RangeInfo label="Bandbreedte door <5" text={GRAPH_RANGE_INFO} />
         </p>
       )}
       <div

@@ -1,3 +1,4 @@
+import { GRAPH_RANGE_INFO } from './EducationInfo';
 import { useId, useMemo, useState } from 'react';
 import {
   Area,
@@ -151,8 +152,7 @@ export function EducationTrend({
             {hasRanges && (
               <li>
                 <span className="education-trend-range-key" aria-hidden="true" />
-                Bandbreedte door &lt;5{' '}
-                <EducationInfo text="Afgeschermde aantallen worden weergegeven als bandbreedte." />
+                Bandbreedte door &lt;5 <EducationInfo text={GRAPH_RANGE_INFO} />
               </li>
             )}
           </ul>

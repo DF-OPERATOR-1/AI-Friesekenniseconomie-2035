@@ -1,4 +1,4 @@
-import { EducationInfo } from './EducationInfo';
+import { EducationInfo, EDUCATION_RANGE_INFO } from './EducationInfo';
 import { lazy, Suspense, useEffect, useId, useState } from 'react';
 import { educationChartTrend, trendSeries, includesCourse } from './educationTrendData';
 import type { CourseSelection, CodePeriod } from './educationTrendData';
@@ -206,16 +206,13 @@ export function EducationCountCard({
                 {total!.upper!.toLocaleString('nl-NL')}
               </p>
               <p className="education-summary-scope education-range-label">
-                Bandbreedte{' '}
-                <EducationInfo text="Een bandbreedte toont het minimum en maximum. Elk afgeschermd aantal ‘minder dan 5’ telt mee als 0 tot en met 4." />
+                Bandbreedte <EducationInfo text={EDUCATION_RANGE_INFO} />
               </p>
             </>
           ) : (
             <div className="education-summary-unavailable">
               {!selectCourseCounts(entry.rows, type, code, year).length ? (
-                <p className="education-summary-scope">
-                  Voor {year} bevat de bron geen cijfers voor deze opleiding.
-                </p>
+                <p className="education-summary-scope">Niet beschikbaar</p>
               ) : (
                 <p>Geen volledig totaal beschikbaar</p>
               )}

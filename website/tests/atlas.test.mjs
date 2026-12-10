@@ -2195,6 +2195,13 @@ test('werkgelegenheidsdetail toont drie onderwijsstijl-KPI’s en een tabel met 
   assert.match(summary, /Aansluitende beroepsgroepen/);
   assert.match(summary, /Werkenden in 2025/);
   const html = render(EmploymentOccupations, { matches });
+  assert.doesNotMatch(html, /type="search"|Zoek een beroepsgroep/);
+  assert.match(html, /employment-occupation-disclaimer/);
+  assert.match(html, /sectorcijfers zijn geen beroepsaantallen/);
+  assert.match(html, /accountants, HR-managers en administratief medewerkers/);
+  assert.match(html, /ziekenhuis/);
+  assert.match(html, /HR-managers/);
+  assert.doesNotMatch(html, /We vergelijken de werkzaamheden/);
   assert.match(html, /Bron:/);
   assert.match(html, /CompetentNL/);
   assert.match(html, /CBS \(SBI 2008\)/);
@@ -2810,4 +2817,62 @@ test('AI-blootstellingsbalken beginnen bij de mediaan en houden de oorspronkelij
   assert.deepEqual(exposureBarRange(6, 6), [6, 6]);
   assert.equal(exposureMedianScale([]).median, null);
   assert.equal(exposureMedianScale([-2, -1, 1, 2]).median, 0);
+});
+
+test('Accountants telt alleen bedrijfsactiviteiten met vergelijkbare uitstroom mee', async () => {
+  const { relevantActivityRows } = await import(
+    new URL('OccupationSectors.mjs', cache)
+  );
+  const {
+    scenarioSectorSourceRows,
+    matchingScenarioSectorGroups,
+    selectedSectorTotals,
+  } = await import(new URL('sectorTotals.mjs', cache));
+  const { ScenarioSectorTotals } = await import(
+    new URL('ScenarioSectorTotals.mjs', cache)
+  );
+  const data = JSON.parse(
+    await fs.readFile(
+      new URL('../public/data/atlas/microcbs_werkgelegenheid.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const accountants = profiles.find((row) => row.isco_code === '2411');
+  const activities = relevantActivityRows(
+    accountants.sectors ?? [],
+    accountants.esco_sector_suggestions ?? [],
+  );
+  const rows = scenarioSectorSourceRows(activities, data.records);
+  const comparable = matchingScenarioSectorGroups(rows.stock, rows.outflow);
+  assert.equal(rows.stock.length, 10);
+  assert.equal(comparable.excludedCount, 1);
+  assert.ok(!comparable.rows.some((row) => row.source_code === '80_overig'));
+  const totals = selectedSectorTotals(comparable.rows, rows.outflow);
+  assert.deepEqual(totals, {
+    stock: { lower: 3225, upper: 3288 },
+    outflow: { lower: 743, upper: 743 },
+  });
+  const html = render(ScenarioSectorTotals, { activities, sourceData: data });
+  assert.match(html, /9 van 10 bedrijfsactiviteiten geselecteerd/);
+  assert.doesNotMatch(html, /niet mee omdat er geen bijpassende uitstroomdata/);
+  assert.doesNotMatch(html, /eigen invoer|Vul een eigen raming/);
+  const unmatched = rows.stock.find((row) => row.source_code === '80_overig');
+  const empty = render(ScenarioSectorTotals, {
+    activities,
+    sourceData: { ...data, records: [unmatched] },
+  });
+  assert.match(empty, /0 van 1 bedrijfsactiviteiten geselecteerd/);
+  assert.match(empty, /arbeidsmarktbalans kan nog niet worden berekend/);
+});
+
+test('lege werkgelegenheidstrend heeft een duidelijke melding onder de leeftijdskeuze', async () => {
+  const { EmploymentTrend } = await import(new URL('EmploymentTrend.mjs', cache));
+  const html = render(EmploymentTrend, {
+    row: { original_codes: ['62010'] },
+    title: 'ICT',
+    historyData: { years: [2025], records: [] },
+  });
+  assert.match(html, /Voor deze selectie is er geen data beschikbaar/);
+  assert.match(html, /class="employment-trend-empty" role="status"/);
+  assert.doesNotMatch(html, /geen vergelijkbare jaarcijfers/);
 });

@@ -1454,7 +1454,7 @@ test('scenarioresultaten tonen hoofdscenario, aanvullende scenario’s en ontbre
   assert.match(html, /Aanvullend: De startersparadox/);
   assert.match(html, /Wat betekenen deze ontwikkelingen voor het beroep/);
   assert.match(html, /class="scenario-result-callout"/);
-  assert.match(html, /Bronnen en methodologische toelichting/);
+  assert.doesNotMatch(html, /class="scenario-methodology-link"/);
   assert.ok(
     html.indexOf('scenario-result-callout') < html.indexOf('scenario-balance-summary'),
   );
@@ -1881,7 +1881,7 @@ test('gecontroleerde mbo-koppelingen blijven standaard actief in de scenario’s
   );
 });
 
-test('beroepskeuze vereist volledige uitstroomdekking en bekende werkenden uit dezelfde bronselectie', async () => {
+test('volledige standaardberekening vereist uitstroomdekking en bekende werkenden uit dezelfde bronselectie', async () => {
   const { knownScenarioEmploymentSources } = await import(
     new URL('sectorTotals.mjs', cache)
   );
@@ -1956,7 +1956,7 @@ test('beroepskeuze vereist volledige uitstroomdekking en bekende werkenden uit d
   );
 });
 
-test('beroepskeuze vereist een berekenbare onderwijsinstroom en behoudt nul en bandbreedtes', async () => {
+test('controle van de standaardinstroom bewaart ontbrekende aannames, nul en bandbreedtes', async () => {
   const { knownScenarioGraduateSources } = await import(
     new URL('scenarioAvailability.mjs', cache)
   );
@@ -1969,4 +1969,282 @@ test('beroepskeuze vereist een berekenbare onderwijsinstroom en behoudt nul en b
   assert.equal(knownScenarioGraduateSources(latest, first, null, first), false);
   const zero = { year: 2024, lower: 0, upper: 0 };
   assert.equal(knownScenarioGraduateSources(zero, null, zero, null), true);
+});
+
+test('beroepskeuze toont beschikbare brongegevens ook zonder uitstroom of AI-score', async () => {
+  const { scenarioProfileSelectable } = await import(
+    new URL('scenarioAvailability.mjs', cache)
+  );
+  const profile = {
+    cbs_relevance: null,
+    map_exposure: null,
+    ai_complementarity: { value: null },
+  };
+  const stock = { year: 2025, count: 100 };
+  assert.equal(scenarioProfileSelectable(profile, 1, [stock]), true);
+  assert.equal(scenarioProfileSelectable(profile, 1, []), false);
+  assert.equal(scenarioProfileSelectable(profile, 0, [stock]), false);
+  assert.equal(
+    scenarioProfileSelectable(
+      { cbs_relevance: { note: 'Geen concrete beroepsgroep' } },
+      1,
+      [stock],
+    ),
+    false,
+  );
+  assert.equal(
+    scenarioProfileSelectable(profile, 1, [{ ...stock, year: 2024 }]),
+    false,
+  );
+  assert.equal(scenarioProfileSelectable(profile, 1, [{ year: 2025 }]), false);
+  assert.equal(scenarioProfileSelectable(profile, 1, [{ year: 2025, count: 0 }]), true);
+  assert.equal(
+    scenarioProfileSelectable(profile, 1, [
+      {
+        year: 2025,
+        ages: Object.fromEntries(
+          ['<20', '20-40', '40-65', '65+'].map((age) => [
+            age,
+            { value: null, display: '<10' },
+          ]),
+        ),
+      },
+    ]),
+    true,
+  );
+  // Selecting a profile does not invent the missing outflow or enable a balance.
+  assert.equal(
+    m.calculateScenarioMarket(
+      { lower: 100, upper: 100 },
+      null,
+      { lower: 10, upper: 10 },
+      0,
+      5,
+      0,
+      'annual',
+    ),
+    null,
+  );
+});
+
+test('scenario slaat werkenden zonder vergelijkbare uitstroom over en bewaart gezamenlijke bronpopulaties', () => {
+  const stock = (id, codes, count = 100) => ({
+    id,
+    original_codes: codes,
+    count,
+    year: 2025,
+  });
+  const outflow = (id, codes, value = 10) => ({
+    id,
+    original_codes: codes,
+    outflow: { value, display: String(value) },
+  });
+  const a = stock('a', ['a']),
+    b = stock('b', ['b']),
+    c = stock('c', ['c']);
+  const available = sectorTotals.matchingScenarioSectorGroups(
+    [a, b],
+    [outflow('oa', ['a'])],
+  );
+  assert.deepEqual(available.rows, [a]);
+  assert.equal(available.excludedCount, 1);
+  assert.deepEqual(
+    sectorTotals.selectedSectorTotals(available.rows, [outflow('oa', ['a'])]),
+    {
+      stock: { lower: 100, upper: 100 },
+      outflow: { lower: 10, upper: 10 },
+    },
+  );
+  const shared = outflow('oab', ['a', 'b'], 20);
+  const grouped = sectorTotals.matchingScenarioSectorGroups([a, b, c], [shared]);
+  assert.deepEqual(grouped.rows, [a, b]);
+  assert.deepEqual(grouped.groups, [[a, b]]);
+  assert.deepEqual(sectorTotals.selectedSectorTotals(grouped.rows, [shared]), {
+    stock: { lower: 200, upper: 200 },
+    outflow: { lower: 20, upper: 20 },
+  });
+  assert.equal(sectorTotals.matchingScenarioSectorGroups([a], [shared]).rows.length, 0);
+  // Een gelijknamige restgroep met andere leden is geen volledige dekking.
+  assert.equal(
+    sectorTotals.matchingScenarioSectorGroups(
+      [stock('same_name', ['a', 'b'])],
+      [outflow('same_name', ['a'])],
+    ).rows.length,
+    0,
+  );
+  // Na het verwijderen van een onvolledige groep kan ook een gedeelde raming vervallen.
+  assert.equal(
+    sectorTotals.matchingScenarioSectorGroups(
+      [stock('ab', ['a', 'b']), c],
+      [outflow('oac', ['a', 'c'])],
+    ).rows.length,
+    0,
+  );
+  assert.equal(sectorTotals.matchingScenarioSectorGroups([a], []).rows.length, 0);
+  assert.equal(
+    sectorTotals.matchingScenarioSectorGroups([a], [outflow('missing', ['a'], null)])
+      .rows.length,
+    0,
+  );
+  const suppressed = outflow('small', ['a'], null);
+  suppressed.outflow.display = '<10';
+  assert.deepEqual(sectorTotals.matchingScenarioSectorGroups([a], [suppressed]).rows, [
+    a,
+  ]);
+  assert.deepEqual(
+    sectorTotals.matchingScenarioSectorGroups([a], [outflow('zero', ['a'], 0)]).rows,
+    [a],
+  );
+});
+
+test('zichtbare berekening verklaart tekort door groei en overschot bij afname met dezelfde modelwaarden', async () => {
+  const { ScenarioCalculation } = await import(new URL('ScenarioResults.mjs', cache));
+  const stock = { lower: 1000, upper: 1000 };
+  const outflow = { lower: 200, upper: 200 };
+  const inflow = { lower: 100, upper: 100 };
+  const annualGrowth = (2 ** (1 / 10) - 1) * 100;
+  const shortage = m.calculateScenarioMarket(
+    stock,
+    outflow,
+    inflow,
+    annualGrowth,
+    5,
+    0,
+    'annual',
+  );
+  assert.deepEqual(shortage.stockRange, stock);
+  assert.ok(Math.abs(shortage.demandChangeRange.lower - 1000) < 1e-8);
+  const html = renderToStaticMarkup(
+    React.createElement(ScenarioCalculation, {
+      market: shortage,
+      inflow,
+      outflow,
+      annualGrowth,
+    }),
+  );
+  assert.match(html, /Hoe ontstaat dit tekort/);
+  assert.match(
+    html,
+    /<details class="scenario-calculation-details"><summary>Meer over de berekening/,
+  );
+  assert.match(html, /De getoonde aantallen zijn afgerond/);
+  assert.match(html, /Benodigde werkenden in 2035/);
+  assert.doesNotMatch(html, /<thead/);
+  assert.match(html, /Extra benodigde werkenden/);
+  assert.match(html, /samengesteld over tien jaar/);
+  assert.match(html, /Mogelijk tekort<\/th><td>1.100<\/td>/);
+  assert.match(html, /Instroom en uitstroom zijn cumulatieve aantallen/);
+  assert.ok(
+    html.indexOf('Uitstroom tot 2035') < html.indexOf('Extra benodigde werkenden'),
+  );
+  assert.ok(
+    html.indexOf('Extra benodigde werkenden') < html.indexOf('Instroom tot 2035'),
+  );
+  const rate = (0.5 ** (1 / 10) - 1) * 100;
+  const surplus = m.calculateScenarioMarket(
+    stock,
+    outflow,
+    inflow,
+    rate,
+    5,
+    0,
+    'annual',
+  );
+  const declining = renderToStaticMarkup(
+    React.createElement(ScenarioCalculation, {
+      market: surplus,
+      inflow,
+      outflow,
+      annualGrowth: rate,
+    }),
+  );
+  assert.match(declining, /Hoe ontstaat dit overschot/);
+  assert.match(
+    declining,
+    /Minder benodigde werkenden<\/th><td><span class="scenario-calculation-sign">\+<\/span>500/,
+  );
+  assert.match(declining, /Mogelijk overschot<\/th><td>400<\/td>/);
+});
+
+test('berekening bij nul groei bewaart bronbandbreedtes en toont geen negatieve nul', async () => {
+  const { ScenarioCalculation } = await import(new URL('ScenarioResults.mjs', cache));
+  const stock = { lower: 1000, upper: 1100 };
+  const outflow = { lower: 743, upper: 743 };
+  const inflow = { lower: 711, upper: 757 };
+  const market = m.calculateScenarioMarket(stock, outflow, inflow, 0, 5, 0, 'annual');
+  assert.deepEqual(market.demandChangeRange, { lower: 0, upper: 0 });
+  assert.deepEqual(market.gap, { lower: -32, upper: 14 });
+  const html = renderToStaticMarkup(
+    React.createElement(ScenarioCalculation, {
+      market,
+      inflow,
+      outflow,
+      annualGrowth: 0,
+    }),
+  );
+  assert.match(
+    html,
+    /Extra benodigde werkenden<\/th><td><span class="scenario-calculation-sign"><\/span>0/,
+  );
+  assert.match(html, /711–757/);
+  assert.match(html, /Hoe ontstaat deze balans/);
+  const missing = renderToStaticMarkup(
+    React.createElement(ScenarioCalculation, {
+      market,
+      inflow: null,
+      outflow,
+      annualGrowth: 0,
+    }),
+  );
+  assert.equal(missing, '');
+});
+
+test('scenario zonder marge onderscheidt kleine tekorten, overschotten, exact evenwicht en onzekerheid', () => {
+  const calculate = (inflow, growth = 0) =>
+    m.calculateScenarioMarket(
+      { lower: 1000, upper: 1000 },
+      { lower: 100, upper: 100 },
+      inflow,
+      growth,
+      0,
+      0,
+      'annual',
+    );
+  const shortage = calculate({ lower: 99, upper: 99 });
+  assert.equal(shortage.balance, 'shortage');
+  assert.equal(shortage.tolerance, 0);
+  assert.equal(presentation.scenarioBalanceDisplay(shortage).label, 'Mogelijk tekort');
+  const surplus = calculate({ lower: 101, upper: 101 });
+  assert.equal(surplus.balance, 'surplus');
+  const balanced = calculate({ lower: 100, upper: 100 });
+  assert.equal(balanced.balance, 'balanced');
+  assert.equal(presentation.scenarioBalanceDisplay(balanced).label, 'In evenwicht');
+  for (const inflow of [
+    { lower: 99, upper: 101 },
+    { lower: 100, upper: 101 },
+    { lower: 99, upper: 100 },
+  ])
+    assert.equal(calculate(inflow).balance, 'uncertain');
+  const growing = calculate({ lower: 100, upper: 100 }, 0.01);
+  assert.equal(growing.balance, 'shortage');
+  assert.equal(growing.stableDemand, false);
+  assert.equal(
+    m.selectScenarios(growing, high, { lower: 10, upper: 10 }, extra).main.id,
+    2,
+  );
+  const fractional = calculate({ lower: 99.5, upper: 99.5 });
+  assert.equal(fractional.balance, 'shortage');
+  const html = renderToStaticMarkup(
+    React.createElement(ScenarioResults, {
+      market: fractional,
+      inflow: { lower: 99.5, upper: 99.5 },
+      outflow: { lower: 100, upper: 100 },
+      annualGrowth: 0,
+      ai: null,
+      scenarios: null,
+      reason: '',
+    }),
+  );
+  assert.match(html, /Mogelijk tekort/);
+  assert.equal((html.match(/minder dan 1/g) ?? []).length, 2);
 });

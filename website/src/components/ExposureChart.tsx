@@ -1,3 +1,4 @@
+import { EducationInfo } from './EducationInfo';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   BarChart,
@@ -41,7 +42,7 @@ type SortOrder = 'descending' | 'ascending' | 'code';
 const sortLabels: Record<SortOrder, string> = {
   descending: 'Hoog naar laag',
   ascending: 'Laag naar hoog',
-  code: 'Beroepscode (oplopend)',
+  code: 'ISCO-08 code (oplopend)',
 };
 type Row = { code: string; occupation: string; occupation_names?: string[] } & Record<
   Metric,
@@ -57,6 +58,7 @@ export function ExposureChart() {
   const [selectedCode, setSelectedCode] = useState('');
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const suggestionsId = useId();
+  const variantId = useId();
   const searchInput = useRef<HTMLInputElement>(null);
   const chartScroll = useRef<HTMLDivElement>(null);
   const [sortOrder, setSortOrder] = useState<SortOrder>('descending');
@@ -143,12 +145,31 @@ export function ExposureChart() {
     exposureRange: exposureBarRange(row[metric]!, median ?? row[metric]!),
   }));
   const info = metrics[metric];
+  const variantInfo = mapExposureVariants[metric === 'exposure' ? 'raw' : metric];
   return (
-    <div className="chart-card">
+    <div className="chart-card exposure-card">
       <div className="research-controls exposure-controls">
-        <label>
-          AI-blootstellingvariant
+        <div className="map-variant-control">
+          <div className="map-variant-label">
+            <label htmlFor={variantId}>AI-blootstellingvariant</label>
+            <span className="map-variant-info">
+              <EducationInfo
+                symbol="?"
+                text={`${variantInfo.label}. ${variantInfo.note} Bron: ${variantInfo.source}.`}
+                content={
+                  <>
+                    <strong>{variantInfo.label}</strong>
+                    <span className="map-variant-help-note">{variantInfo.note}</span>
+                    <span className="map-variant-help-source">
+                      Bron: {variantInfo.source}
+                    </span>
+                  </>
+                }
+              />
+            </span>
+          </div>
           <select
+            id={variantId}
             value={metric}
             onChange={(event) => setMetric(event.target.value as Metric)}
           >
@@ -158,7 +179,7 @@ export function ExposureChart() {
               </option>
             ))}
           </select>
-        </label>
+        </div>
         <div
           className="map-search-field"
           onBlur={(event) => {
@@ -173,7 +194,7 @@ export function ExposureChart() {
           }}
         >
           <label>
-            Zoek beroep of code
+            Zoek op beroep of ISCO-08-code
             <input
               ref={searchInput}
               type="search"
@@ -242,7 +263,7 @@ export function ExposureChart() {
           )}
         </div>
         <label>
-          ISCO-hoofdgroep
+          Beroepshoofdgroep
           <select value={group} onChange={(event) => setGroup(event.target.value)}>
             <option value="">Alle hoofdgroepen</option>
             {[
@@ -258,7 +279,7 @@ export function ExposureChart() {
               'Elementaire beroepen',
             ].map((name, index) => (
               <option key={index} value={index}>
-                {index} | {name}
+                {index} {name}
               </option>
             ))}
           </select>
@@ -501,11 +522,12 @@ export function ExposureChart() {
           <p className="chart-source">
             Bron:{' '}
             {metric === 'exposure' ? 'Felten et al. (2021)' : 'Felten et al. (2023)'}.{' '}
-            Koppeling AI-blootstelling score naar ISCO-08: DataFryslân.{' '}
+            Koppeling AI-blootstelling score naar ISCO-08: DataFryslân.
+          </p>
+          <p className="chart-source exposure-methodology-link">
             <a href="#methodologie/methodologie-ai">
               Bronnen en methodologische toelichting
             </a>
-            .
           </p>
         </>
       )}

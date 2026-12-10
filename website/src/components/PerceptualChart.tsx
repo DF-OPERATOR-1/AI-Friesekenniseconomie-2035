@@ -1,3 +1,4 @@
+import { EducationInfo } from './EducationInfo';
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
@@ -201,37 +202,21 @@ export function PerceptualChart({
           <div className="map-variant-label">
             <label htmlFor={variantId}>AI-blootstellingvariant</label>
             {!compact && (
-              <details className="map-variant-info">
-                <summary aria-label="Uitleg over AI-blootstellingvariant">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <circle
-                      cx="10"
-                      cy="10"
-                      r="8"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                    />
-                    <circle cx="10" cy="6.3" r="1" fill="currentColor" />
-                    <path
-                      d="M10 9v5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </summary>
-                <div className="map-variant-info-content">
-                  <strong>{info.label}</strong>
-                  <p>{info.note}</p>
-                  <p className="source-caption">Bron: {info.source}.</p>
-                </div>
-              </details>
+              <span className="map-variant-info">
+                <EducationInfo
+                  symbol="?"
+                  text={`${info.label}. ${info.note} Bron: ${info.source}.`}
+                  content={
+                    <>
+                      <strong>{info.label}</strong>
+                      <span className="map-variant-help-note">{info.note}</span>
+                      <span className="map-variant-help-source">
+                        Bron: {info.source}
+                      </span>
+                    </>
+                  }
+                />
+              </span>
             )}
           </div>
           <select
@@ -276,7 +261,7 @@ export function PerceptualChart({
               }}
             >
               <label>
-                Zoek beroep of code
+                Zoek op beroep of ISCO-08-code
                 <input
                   ref={searchInput}
                   type="search"
@@ -375,7 +360,7 @@ export function PerceptualChart({
                   'Elementaire beroepen',
                 ].map((name, index) => (
                   <option key={index} value={index}>
-                    {index} | {name}
+                    {index} {name}
                   </option>
                 ))}
               </select>

@@ -381,3 +381,9 @@ test('Toekomst 2035 behoudt de uitklapstijl en verwijst naar de overige bronnen 
   );
   assert.doesNotMatch(visibleContent(future), /Verdringing en overschot/);
 });
+
+test('werkgelegenheidsmethodiek noemt expliciet SBI 2008 in plaats van SBI 2025', () => {
+  const html = renderToStaticMarkup(React.createElement(Methodology));
+  assert.match(html, /Welke SBI-indeling gebruiken we/);
+  assert.match(html, /<strong>SBI 2008<\/strong>, niet volgens SBI 2025/);
+});

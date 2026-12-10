@@ -33,7 +33,7 @@ def render(title, content):
     def footer(canvas, doc):
         canvas.setFont('Helvetica', 8)
         canvas.setFillColor(colors.HexColor('#154950'))
-        canvas.drawString(45, 28, 'DATAFRYSLÂN | Technische actualisatie | 8 december 2026')
+        canvas.drawString(45, 28, 'DATAFRYSLÂN | Technische actualisatie | 10 december 2026')
     SimpleDocTemplate(stream, pagesize=(595.28, 841.89), leftMargin=45, rightMargin=45,
                       topMargin=46, bottomMargin=48).build(story, onFirstPage=footer, onLaterPages=footer)
     stream.seek(0)
@@ -51,7 +51,7 @@ parts.append(('5. Verwerking van onderwijsgegevens', list(original.pages[10:13])
 for key in ['5a', '6', '7', '8', '9']:
     parts.append((sections[key]['title'], list(render(sections[key]['title'], sections[key]['content']).pages)))
 intro = [('Versie en afbakening', [
-    'Bijgewerkt op 8 december 2026 op basis van de aangeleverde PDF en de huidige website- en onderzoekscode. De oorspronkelijke hoofdstukken 1, 2, 3 en 5 zijn behouden. Hoofdstukken 4, 6, 7 en 8 zijn vervangen; hoofdstuk 5 is aangevuld. Hoofdstuk 9 bevat de technische leeswijzer en reproductie-instructies. De oorspronkelijke inhoudsopgave en de lege, niet bij dit onderzoek aansluitende bijlage over reistijdeisen zijn vervangen. De oorspronkelijke opmaak en gedrukte paginanummers blijven op de behouden pagina’s zichtbaar; onderstaande inhoudsopgave verwijst naar de daadwerkelijke PDF-pagina’s.',
+    'Bijgewerkt op 10 december 2026 op basis van de aangeleverde PDF en de huidige website- en onderzoekscode. De oorspronkelijke hoofdstukken 1, 2, 3 en 5 zijn behouden. Hoofdstukken 4, 6, 7 en 8 zijn vervangen; hoofdstuk 5 is aangevuld. Hoofdstuk 9 bevat de technische leeswijzer en reproductie-instructies. De oorspronkelijke inhoudsopgave en de lege, niet bij dit onderzoek aansluitende bijlage over reistijdeisen zijn vervangen. De oorspronkelijke opmaak en gedrukte paginanummers blijven op de behouden pagina’s zichtbaar; onderstaande inhoudsopgave verwijst naar de daadwerkelijke PDF-pagina’s.',
     'De uitstroomdata zijn volgens de toelichting van de opdrachtgever gebaseerd op de cumulatieve groei van het aantal personen met 2025 als basisjaar. Met die groei is al rekening gehouden bij het berekenen van de uitstroom voor 2035. De aangeleverde uitstroomraming wordt één keer verwerkt; zij wordt niet opnieuw met tien of met de scenariogroei vermenigvuldigd.',
 ])]
 # Inhoudsopgave heeft een vaste omvang van twee pagina’s of minder; bepaal paginaverwijzingen iteratief.
@@ -73,6 +73,6 @@ for title, pages in parts:
     writer.add_outline_item(title, len(writer.pages))
     for p in pages: writer.add_page(p)
 writer.add_page(original.pages[18])
-writer.add_metadata({'/Title': 'AI, Demografie en de Friese kenniseconomie 2035 — Technische documentatie', '/Subject': 'Geactualiseerde methodiek en cumulatieve uitstroom, 8 december 2026'})
+writer.add_metadata({'/Title': 'AI, Demografie en de Friese kenniseconomie 2035 — Technische documentatie', '/Subject': 'Geactualiseerde methodiek en cumulatieve uitstroom, 10 december 2026'})
 with OUTPUT.open('wb') as f: writer.write(f)
 print(f'{OUTPUT.name}: {len(writer.pages)} pagina’s')

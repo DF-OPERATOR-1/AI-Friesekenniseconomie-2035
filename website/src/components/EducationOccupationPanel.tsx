@@ -109,71 +109,45 @@ export function EducationOccupationPanel({
   error: boolean;
   qualifications: { code: string; name: string }[];
 }) {
-  const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
   const matchKey = matches.map((row) => `${row.code}:${row.kind}`).join('|');
   useEffect(() => setPage(0), [matchKey]);
-  const terms = query.toLocaleLowerCase('nl').trim().split(/\s+/).filter(Boolean);
-  const found = matches.filter((row) =>
-    terms.every((term) => row.name.toLocaleLowerCase('nl').includes(term)),
-  );
-  const pagination = educationOccupationPage(found, page);
+  const pagination = educationOccupationPage(matches, page);
   return (
     <section className="profile-section education-careers">
       <p className="eyebrow">Beroepsgroepen</p>
       <h2>Aansluitende beroepsgroepen</h2>
       <p className="profile-section-intro">
         Deze beroepsgroepen geven mogelijke beroepsrichtingen aan. Een koppeling
-        betekent niet automatisch dat een afgestudeerde voor ieder beroep gekwalificeerd
-        is.
+        betekent niet automatisch dat een afgestudeerde dit beroep gaat uitoefenen.
       </p>
-      {matches.length > 0 && (
-        <label className="education-profession-search">
-          Zoek een beroepsgroep
-          <input
-            type="search"
-            value={query}
-            placeholder="Zoek op beroepsnaam"
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setPage(0);
-            }}
-          />
-        </label>
-      )}
       {loading && <p role="status">Beroepskoppelingen laden…</p>}
       {error && <p role="alert">De beroepskoppelingen konden niet worden geladen.</p>}
       {!loading && !error && (
         <>
           {matches.length > 0 && (
             <p className="education-result-count" role="status">
-              {query
-                ? `${found.length} van ${matches.length} beroepsgroepen gevonden`
-                : `${matches.length} ${matches.length === 1 ? 'beroepsgroep' : 'beroepsgroepen'} gekoppeld aan deze opleiding`}
+              {matches.length}{' '}
+              {matches.length === 1 ? 'beroepsgroep' : 'beroepsgroepen'} gekoppeld aan
+              deze opleiding
             </p>
           )}
-          {matches.length > 0 && !found.length && (
-            <p>Geen beroepsgroepen gevonden voor deze zoekopdracht.</p>
-          )}
-          {found.length > 0 && (
+          {matches.length > 0 && (
             <div
               className="occupation-course-paged-list education-career-scroll education-career-paged-list"
               role="region"
               aria-label="Gekoppelde beroepsgroepen"
-              key={query}
             >
               {['DIRECT', 'KANDIDAAT', 'INHOUDELIJK', 'VOORSTEL'].map((kind) => {
                 const items = pagination.items.filter((row) => row.kind === kind);
                 if (!items.length) return null;
                 return (
                   <div className="education-career-group" key={kind}>
-                    {kind !== 'DIRECT' && (
+                    {kind !== 'DIRECT' && kind !== 'INHOUDELIJK' && (
                       <h3 className="occupation-course-list-label">
                         {kind === 'KANDIDAAT'
                           ? 'Afgeleide koppelingen'
-                          : kind === 'INHOUDELIJK'
-                            ? 'Inhoudelijke aansluiting'
-                            : 'Voorgestelde koppelingen'}
+                          : 'Voorgestelde koppelingen'}
                       </h3>
                     )}
                     <ul className="occupation-course-links">
@@ -194,18 +168,18 @@ export function EducationOccupationPanel({
               })}
             </div>
           )}
-          {found.length > 0 && (
+          {matches.length > 0 && (
             <footer className="occupation-course-footer">
               <p className="occupation-course-shown" role="status">
-                {pagination.start}–{pagination.end} van {found.length}{' '}
-                {found.length === 1 ? 'beroepsgroep' : 'beroepsgroepen'}
+                {pagination.start}–{pagination.end} van {matches.length}{' '}
+                {matches.length === 1 ? 'beroepsgroep' : 'beroepsgroepen'}
               </p>
               {pagination.pages > 1 && (
                 <EducationPagination
                   label="Paginering aansluitende beroepsgroepen"
                   page={pagination.page}
                   pages={pagination.pages}
-                  results={found.length}
+                  results={matches.length}
                   onChange={setPage}
                 />
               )}
